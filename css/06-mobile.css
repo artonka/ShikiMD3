@@ -549,4 +549,14 @@
   .fullwidth > .b-spoiler > .content > .inner {
     padding: var(--md-space-3);
   }
+
+  /* Вкладки отзывов на узких экранах */
+  .b-reviews_navigation .navigation-container {
+    flex-wrap: wrap;
+  }
+
+  .b-reviews_navigation .navigation-node {
+    padding: 6px 8px;
+    font-size: var(--md-sys-typescale-label-medium-size);
+  }
 }

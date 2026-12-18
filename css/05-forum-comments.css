@@ -1284,6 +1284,359 @@ code.b-code_inline {
 }
 
 /* --------------------------------------------------------------------------
+   7.1. Новый WYSIWYG-редактор (.b-shiki_editor-v2, .menubar, .ProseMirror)
+   -------------------------------------------------------------------------- */
+.b-shiki_editor-v2 .menubar,
+.ProseMirror-menubar {
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  color: var(--md-sys-color-on-surface-variant) !important;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-bottom: none;
+  border-radius: var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium) 0 0;
+  padding: 4px 8px;
+  margin-top: 0;
+}
+
+.b-shiki_editor-v2 .menubar .icons {
+  color: var(--md-sys-color-on-surface-variant) !important;
+  align-items: center;
+}
+
+.b-shiki_editor-v2 .menubar .menu_group {
+  align-items: center;
+  gap: 2px;
+}
+
+.b-shiki_editor-v2 .menubar .menu_group + .menu_group::before,
+.b-shiki_editor-v2 .menubar .menu_group .mobile_placeholder.is-active::after,
+.ProseMirror-menuseparator {
+  border-right-color: var(--md-sys-color-outline-variant) !important;
+}
+
+.b-shiki_editor-v2 .menubar .icon,
+.b-shiki_editor-v2 .menubar .menu_group > *,
+.ProseMirror-icon {
+  color: var(--md-sys-color-on-surface-variant) !important;
+  border-radius: var(--md-sys-shape-corner-small);
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-shiki_editor-v2 .menubar .icon:hover,
+.b-shiki_editor-v2 .menubar .menu_group > *:hover,
+.ProseMirror-icon:hover {
+  background-color: var(--md-state-on-surface-hover) !important;
+  color: var(--md-sys-color-primary) !important;
+}
+
+.b-shiki_editor-v2 .menubar .icon.is-active,
+.b-shiki_editor-v2 .menubar .menu_group > *.is-active,
+.ProseMirror-menu-active {
+  background-color: var(--md-sys-color-primary-container) !important;
+  color: var(--md-sys-color-on-primary-container) !important;
+  border-radius: var(--md-sys-shape-corner-small);
+}
+
+.ProseMirror-menubar-wrapper {
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Поле ввода WYSIWYG, режим BB-кода (textarea.ProseMirror) и предпросмотр */
+.ProseMirror,
+textarea.ProseMirror,
+.b-shiki_editor-v2 .editor-container .preview {
+  background-color: var(--md-sys-color-surface-container-highest) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-radius: 0 0 var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium);
+  padding: var(--md-space-3);
+  min-height: 112px;
+  font-family: var(--md-sys-typescale-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: 1.55;
+  caret-color: var(--md-sys-color-primary);
+  transition:
+    border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.ProseMirror-focused,
+.ProseMirror:focus,
+textarea.ProseMirror:focus {
+  border-color: var(--md-sys-color-primary) !important;
+}
+
+.ProseMirror-selectednode {
+  outline-color: var(--md-sys-color-primary) !important;
+}
+
+.ProseMirror-gapcursor::after {
+  border-top-color: var(--md-sys-color-primary) !important;
+}
+
+.ProseMirror-suggestion,
+.ProseMirror .b-mention::before {
+  color: var(--md-sys-color-primary);
+}
+
+.ProseMirror [data-image].ProseMirror-selectednode::before,
+.ProseMirror [data-video].ProseMirror-selectednode::before,
+.ProseMirror [data-image]:hover::before,
+.ProseMirror [data-video]:hover::before,
+.ProseMirror [data-link]:hover::before,
+.ProseMirror [data-div]:hover::before,
+.ProseMirror [data-span]:hover::before {
+  background-color: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+}
+
+/* Выпадающие меню, диалоги и служебные состояния ProseMirror */
+.ProseMirror-menu-dropdown-menu,
+.ProseMirror-menu-submenu,
+.ProseMirror-prompt {
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-radius: var(--md-sys-shape-corner-small);
+  box-shadow: var(--md-sys-elevation-2);
+}
+
+.ProseMirror-menu-dropdown-item:hover {
+  background-color: var(--md-state-on-surface-hover) !important;
+  color: var(--md-sys-color-on-surface);
+}
+
+.ProseMirror-prompt input[type="text"],
+.ProseMirror-prompt textarea {
+  background-color: var(--md-sys-color-surface-container-lowest) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-small);
+  padding: 6px 10px;
+}
+
+.ProseMirror-prompt-close {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-shiki_editor-v2 .unsaved-content {
+  background-color: var(--md-sys-color-secondary-container) !important;
+  color: var(--md-sys-color-on-secondary-container);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  padding: var(--md-space-2) var(--md-space-3);
+}
+
+.b-shiki_editor-v2 .editor-container.is-loading::before {
+  background-color: var(--md-sys-color-scrim) !important;
+}
+
+/* Плейсхолдер загрузки редактора (.app-placeholder) */
+.b-shiki_editor-v2 .app-placeholder .menubar {
+  background-color: var(--md-sys-color-surface-container-high) !important;
+}
+
+.b-shiki_editor-v2 .app-placeholder .icon::before,
+.b-shiki_editor-v2 .app-placeholder .icon-light::before {
+  background-color: var(--md-sys-color-surface-container-highest);
+  border-color: var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+}
+
+.b-shiki_editor-v2 .app-placeholder .textarea {
+  background-color: var(--md-sys-color-surface-container-highest) !important;
+  color: var(--md-sys-color-on-surface-variant) !important;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 0 0 var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium);
+}
+
+.b-shiki_editor-v2 footer .cancel:not(a),
+.b-shiki_editor-v2 footer .hide:not(a),
+.b-shiki_editor-v2 footer a.cancel,
+.b-shiki_editor-v2 footer a.hide {
+  color: var(--md-sys-color-primary);
+  border-bottom-color: var(--md-sys-color-outline-variant);
+}
+
+/* --------------------------------------------------------------------------
+   7.2. Навигация и карточки отзывов (.b-reviews_navigation, .b-review-topic)
+   -------------------------------------------------------------------------- */
+.b-reviews_navigation {
+  margin-top: var(--md-space-3);
+}
+
+.b-reviews_navigation .navigation-container {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  height: auto;
+  min-height: 40px;
+  padding: 4px;
+  margin-bottom: var(--md-space-3);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  line-height: 1.4;
+}
+
+.b-reviews_navigation .navigation-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  text-transform: none;
+  letter-spacing: 0.1px;
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-reviews_navigation .navigation-node .label {
+  align-items: center;
+  gap: 6px;
+}
+
+.b-reviews_navigation .navigation-node .count,
+.b-reviews_navigation .navigation-node .count::before,
+.b-reviews_navigation .navigation-node .count::after {
+  color: inherit;
+  opacity: 0.82;
+  font-size: var(--md-sys-typescale-label-medium-size);
+}
+
+.b-reviews_navigation .navigation-node:not(.is-active):not(.is-empty):hover {
+  background-color: var(--md-state-on-surface-hover) !important;
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-reviews_navigation .navigation-node:not(.is-active):not(.is-empty):active {
+  background-color: var(--md-state-on-surface-pressed) !important;
+}
+
+/* Семантические оттенки иконок вкладок отзывов */
+.b-reviews_navigation .navigation-node-positive:not(.is-empty) .label::before {
+  color: var(--shiki-status-completed);
+}
+
+.b-reviews_navigation .navigation-node-neutral:not(.is-empty) .label::before {
+  color: var(--shiki-status-watching);
+}
+
+.b-reviews_navigation .navigation-node-negative:not(.is-empty) .label::before {
+  color: var(--md-sys-color-error);
+}
+
+/* Активная вкладка отзывов (MD3 Tonal Pill) */
+.b-reviews_navigation .navigation-node.is-active {
+  text-transform: none;
+  font-weight: 500;
+}
+
+.b-reviews_navigation .navigation-node.is-active .label span,
+.b-reviews_navigation a.navigation-node.is-active:hover .label span {
+  text-decoration: none;
+}
+
+.b-reviews_navigation .navigation-node-all.is-active {
+  background-color: var(--md-sys-color-primary-container) !important;
+  color: var(--md-sys-color-on-primary-container) !important;
+}
+
+.b-reviews_navigation .navigation-node-positive.is-active {
+  background-color: var(--shiki-status-completed-container) !important;
+  color: var(--shiki-status-on-completed-container) !important;
+}
+
+.b-reviews_navigation .navigation-node-neutral.is-active {
+  background-color: var(--shiki-status-watching-container) !important;
+  color: var(--shiki-status-on-watching-container) !important;
+}
+
+.b-reviews_navigation .navigation-node-negative.is-active {
+  background-color: var(--md-sys-color-error-container) !important;
+  color: var(--md-sys-color-on-error-container) !important;
+}
+
+.b-reviews_navigation .navigation-node.is-active .label::before {
+  color: inherit;
+}
+
+/* Пустые вкладки отзывов (0) */
+.b-reviews_navigation .navigation-node.is-empty:not(.is-active),
+.b-reviews_navigation .navigation-node.is-empty:not(.is-active) .label {
+  color: var(--md-state-disabled-content) !important;
+}
+
+/* Детали и маркеры мнения в отзывах */
+.b-review-topic.is-review_review_author_details > .inner .review-details .name-url .name {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 500;
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-details .name-url .to-review,
+.b-review > .inner .review-details .name-url .to-review {
+  color: var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-small);
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-info .user-rate-label,
+.b-review > .inner .review-info .user-rate-label {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-details .opinion,
+.b-review-topic.is-review_review_author_details > .inner .review-info .opinion,
+.b-review_opinion_marker span {
+  border-radius: var(--md-sys-shape-corner-small);
+  border-color: var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-details .opinion.positive,
+.b-review-topic.is-review_review_author_details > .inner .review-info .opinion.positive,
+.b-review_opinion_marker.is-positive input:checked + span {
+  background-color: var(--shiki-status-completed-container) !important;
+  color: var(--shiki-status-on-completed-container) !important;
+  border-color: var(--shiki-status-completed) !important;
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-details .opinion.neutral,
+.b-review-topic.is-review_review_author_details > .inner .review-info .opinion.neutral,
+.b-review_opinion_marker.is-neutral input:checked + span {
+  background-color: var(--shiki-status-watching-container) !important;
+  color: var(--shiki-status-on-watching-container) !important;
+  border-color: var(--shiki-status-watching) !important;
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-details .opinion.negative,
+.b-review-topic.is-review_review_author_details > .inner .review-info .opinion.negative,
+.b-review_opinion_marker.is-negative input:checked + span {
+  background-color: var(--md-sys-color-error-container) !important;
+  color: var(--md-sys-color-on-error-container) !important;
+  border-color: var(--md-sys-color-error) !important;
+}
+
+.b-review_votes .votes-for {
+  background-color: var(--shiki-status-completed-container);
+  color: var(--shiki-status-on-completed-container);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.b-review_votes .votes-against {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+/* --------------------------------------------------------------------------
    8. Диалоги и личные сообщения (.p-dialogs, .p-messages, .b-dialog, .b-message)
    -------------------------------------------------------------------------- */
 .b-dialog,

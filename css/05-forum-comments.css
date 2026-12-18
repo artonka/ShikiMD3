@@ -761,8 +761,11 @@
   box-shadow: var(--md-sys-elevation-2);
 }
 
-/* Ограничитель высоты длинных комментариев/топиков (.b-height_shortener) */
+/* Ограничитель высоты длинных комментариев/топиков (.b-height_shortener)
+   Градиент плавно скрывает нижнюю строку, а текст и стрелка объединены в одну pill-кнопку. */
 .b-height_shortener .shade {
+  height: 28px;
+  margin-top: -28px;
   background: linear-gradient(
     to bottom,
     transparent 0%,
@@ -771,28 +774,45 @@
 }
 
 .b-height_shortener .expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px var(--md-space-3);
+  margin-top: var(--md-space-2);
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-primary);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  line-height: 1.25;
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-height_shortener .expand:hover {
+  background-color: var(--md-sys-color-surface-container-highest);
+  border-color: var(--md-sys-color-outline);
   color: var(--md-sys-color-primary);
 }
 
 .b-height_shortener .expand span {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px var(--md-space-3);
-  background-color: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-primary);
-  border-radius: var(--md-sys-shape-corner-full);
-  font-size: var(--md-sys-typescale-label-medium-size);
-  font-weight: var(--md-sys-typescale-label-medium-weight);
-  transition:
-    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+  display: inline;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
 }
 
-.b-height_shortener .expand:hover span {
-  background-image: linear-gradient(
-    var(--md-state-primary-hover),
-    var(--md-state-primary-hover)
-  );
+.b-height_shortener .expand::after,
+.b-height_shortener:hover .expand::after {
+  content: "↓";
+  display: inline-block;
+  margin-left: 0;
+  color: inherit;
+  font-size: 1em;
+  line-height: 1;
 }
 
 /* --------------------------------------------------------------------------
@@ -1575,26 +1595,166 @@ textarea.ProseMirror:focus {
   color: var(--md-state-disabled-content) !important;
 }
 
-/* Детали и маркеры мнения в отзывах */
+/* Шапка, детали и маркеры мнения в карточках отзывов (.b-review-topic) */
+.b-review-topic.is-review_review_author_details > .inner header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--md-space-3);
+  margin-bottom: var(--md-space-3);
+}
+
+.b-review-topic.is-review_review_author_details > .inner header .author-link {
+  flex-shrink: 0;
+}
+
+.b-review-topic.is-review_review_author_details > .inner header .author-link img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 0 !important;
+  border-radius: var(--md-sys-shape-corner-full);
+  object-fit: cover;
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  row-gap: var(--md-space-2);
+  column-gap: var(--md-space-3);
+  line-height: 1.35;
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-details .name-url {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-space-2);
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-details .name-url .name-inner {
+  margin-right: 0;
+}
+
 .b-review-topic.is-review_review_author_details > .inner .review-details .name-url .name {
   color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-title-small-size);
   font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-details .name-url .name:hover {
+  color: var(--md-sys-color-primary);
 }
 
 .b-review-topic.is-review_review_author_details > .inner .review-details .name-url .to-review,
 .b-review > .inner .review-details .name-url .to-review {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  margin: 0;
   color: var(--md-sys-color-primary);
-  border-radius: var(--md-sys-shape-corner-small);
+  border-radius: var(--md-sys-shape-corner-full);
+  font-size: var(--md-sys-typescale-label-small-size);
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-details .name-url .to-review:hover,
+.b-review > .inner .review-details .name-url .to-review:hover {
+  background-color: var(--md-state-primary-hover);
+  text-decoration: none;
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-details .b-status-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-space-2);
+  margin: 0 0 0 auto;
+  line-height: 1.35;
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-details .b-status-line .section {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-space-2);
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-info {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-space-2) var(--md-space-3);
+  margin-top: 0;
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-info .label {
+  margin: 0 0 2px;
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-info .label.positive {
+  color: var(--shiki-status-completed);
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-info .label.neutral {
+  color: var(--shiki-status-watching);
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-info .label.negative {
+  color: var(--md-sys-color-error);
 }
 
 .b-review-topic.is-review_review_author_details > .inner .review-info .user-rate-label,
 .b-review > .inner .review-info .user-rate-label {
   color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: 1.25;
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-info .user-rate {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-space-2);
+  margin: 0;
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-info .user-rate .b-rate {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-info .user-rate .b-add_to_list {
+  margin: 0;
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-info .user-rate .b-add_to_list .trigger {
+  min-height: 26px;
+  padding: 0 10px 0 6px;
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-info .user-rate .b-add_to_list .edit-trigger {
+  padding: 0;
+  gap: 4px;
 }
 
 .b-review-topic.is-review_review_author_details > .inner .review-details .opinion,
 .b-review-topic.is-review_review_author_details > .inner .review-info .opinion,
 .b-review_opinion_marker span {
+  margin-right: 0;
   border-radius: var(--md-sys-shape-corner-small);
   border-color: var(--md-sys-color-outline-variant);
   color: var(--md-sys-color-on-surface-variant);
@@ -1634,6 +1794,27 @@ textarea.ProseMirror:focus {
   background-color: var(--md-sys-color-error-container);
   color: var(--md-sys-color-on-error-container);
   border-radius: var(--md-sys-shape-corner-full);
+}
+
+/* Кнопки под списком отзывов («Все отзывы», «Написать отзыв»):
+   убираем нативный отрицательный margin-top: -15px и выравниваем пропорции. */
+.b-reviews_navigation .b-review-topic + .review-controls,
+.b-reviews_navigation .review-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-space-3);
+  margin-top: var(--md-space-4);
+}
+
+.b-reviews_navigation .review-controls .to-other-reviews,
+.b-reviews_navigation .review-controls .create-review,
+.b-reviews_navigation .review-controls .create-topic {
+  width: auto;
+  flex: 0 1 auto;
+  max-width: none;
+  margin: 0;
+  padding: 8px var(--md-space-5);
 }
 
 /* --------------------------------------------------------------------------

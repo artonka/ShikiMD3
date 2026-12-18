@@ -135,7 +135,7 @@
    2. СТАТИСТИКА СПИСКОВ, ВРЕМЯ И АКТИВНОСТЬ (.b-stats_bar, .lifetime, .activity)
    -------------------------------------------------------------------------- */
 .p-profiles .profile-head .c-info .c-lists-info .b-stats_bar {
-  padding: var(--md-space-3);
+  padding: var(--md-space-4);
   margin-bottom: var(--md-space-3);
   background-color: var(--md-sys-color-surface-container-low);
   border: 1px solid var(--md-sys-color-outline-variant);
@@ -146,6 +146,7 @@
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-title-small-size);
   font-weight: var(--md-sys-typescale-title-small-weight);
+  line-height: 24px;
   text-transform: none;
 }
 
@@ -153,6 +154,7 @@
   color: var(--md-sys-color-on-surface);
   font-size: var(--md-sys-typescale-title-medium-size);
   font-weight: var(--md-sys-typescale-title-medium-weight);
+  line-height: 24px;
   text-decoration: none;
 }
 
@@ -162,6 +164,9 @@
 }
 
 .b-stats_bar .bar {
+  height: 20px;
+  line-height: 20px;
+  margin: var(--md-space-3) 0 var(--md-space-2);
   border-radius: var(--md-sys-shape-corner-full);
   overflow: hidden;
   background-color: var(--md-sys-color-surface-container-highest);
@@ -170,6 +175,9 @@
 .b-stats_bar .bar .first,
 .b-stats_bar .bar .second,
 .b-stats_bar .bar .third {
+  height: 20px;
+  line-height: 20px;
+  vertical-align: top;
   font-size: var(--md-sys-typescale-label-small-size);
   font-weight: 500;
 }
@@ -199,11 +207,35 @@
   color: var(--md-sys-color-on-surface-variant);
 }
 
+/* Легенда статусов: -6px компенсирует левый padding ссылки для ровной левой оси */
+.b-stats_bar .stat_names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: var(--md-space-1);
+  margin: 0 0 0 -6px;
+  line-height: 1.4;
+}
+
+.b-stats_bar .stat_names .stat_name {
+  display: inline-flex;
+  align-items: center;
+}
+
+.b-stats_bar .stat_names .stat_name::after {
+  padding: 0 3px;
+  color: var(--md-sys-color-outline);
+}
+
 .b-stats_bar .stat_names .stat_name a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   padding: 2px 6px;
   border-radius: var(--md-sys-shape-corner-full);
   color: var(--md-sys-color-on-surface);
   font-size: var(--md-sys-typescale-body-small-size);
+  line-height: 18px;
   text-decoration: none;
   transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
               color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
@@ -218,28 +250,52 @@
 .b-stats_bar .stat_names .stat_name .size,
 .b-stats_bar .stat_names .stat_name .size::before,
 .b-stats_bar .stat_names .stat_name .size::after {
+  float: none;
   color: var(--md-sys-color-on-surface-variant);
 }
 
 .b-stats_bar .compatibility {
   color: var(--md-sys-color-on-surface-variant);
-  font-size: var(--md-sys-typescale-body-small-size);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  line-height: 24px;
+}
+
+.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar .compatibility a,
+.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar .compatibility span.link-replacement {
+  margin-top: 0;
+  font-size: var(--md-sys-typescale-label-medium-size);
+  line-height: 24px;
 }
 
 .b-stats_bar .compatibility a {
   color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.b-stats_bar .compatibility a:hover {
+  text-decoration: underline;
 }
 
 /* Шкала «Время за аниме и мангой» (.lifetime) */
 .p-profiles-show .lifetime {
-  padding: var(--md-space-3) var(--md-space-4);
+  padding: var(--md-space-4);
   margin-bottom: var(--md-space-4);
   background-color: var(--md-sys-color-surface-container-low);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-large);
 }
 
+.p-profiles-show .lifetime .title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--md-space-2);
+  margin-bottom: var(--md-space-2);
+}
+
 .p-profiles-show .lifetime .title .value {
+  float: none;
+  margin-top: 0;
   color: var(--md-sys-color-on-surface);
   font-size: var(--md-sys-typescale-title-medium-size);
   font-weight: var(--md-sys-typescale-title-medium-weight);
@@ -250,12 +306,25 @@
   font-size: var(--md-sys-typescale-body-small-size);
 }
 
+.p-profiles-show .lifetime .bar {
+  height: 8px;
+  line-height: 8px;
+  margin: var(--md-space-2) 0;
+}
+
 .b-stats_bar.lifetime .bar .first {
+  height: 8px;
+  line-height: 8px;
   background-color: var(--md-sys-color-primary);
 }
 
 .p-profiles-show .lifetime .cuts .cut {
+  height: 8px;
   background-color: var(--md-sys-color-outline-variant);
+}
+
+.p-profiles-show .lifetime .times {
+  margin-top: var(--md-space-2);
 }
 
 .p-profiles-show .lifetime .times .time {
@@ -270,7 +339,7 @@
 
 /* График «Активность на сайте» (.activity) */
 .p-profiles-show .profile-content .activity {
-  padding: var(--md-space-3) var(--md-space-4);
+  padding: var(--md-space-4);
   margin-bottom: var(--md-space-4);
   background-color: var(--md-sys-color-surface-container-low);
   border: 1px solid var(--md-sys-color-outline-variant);
@@ -278,6 +347,7 @@
 }
 
 .p-profiles-show .profile-content .activity .title {
+  margin-bottom: var(--md-space-3);
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-title-small-size);
   font-weight: 500;
@@ -513,7 +583,8 @@
 
 .b-table th,
 .p-user_rates-index .l-content .order-control {
-  padding: 8px 6px;
+  padding: 10px 8px;
+  vertical-align: middle;
   border-bottom: 1px solid var(--md-sys-color-outline-variant);
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-label-medium-size);
@@ -533,7 +604,8 @@
 }
 
 .b-table td {
-  padding: 8px 6px;
+  padding: 10px 8px;
+  vertical-align: middle;
   border-bottom: 1px solid var(--md-sys-color-outline-variant);
   color: var(--md-sys-color-on-surface);
   font-size: var(--md-sys-typescale-body-medium-size);
@@ -627,7 +699,11 @@
 
 /* Итоговая строка под группой списка (.summary.lines) */
 .p-user_rates-index .list-groups .summary.lines {
-  padding: var(--md-space-2) var(--md-space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-space-3);
+  padding: var(--md-space-3) var(--md-space-4);
   margin-top: var(--md-space-2);
   background-color: var(--md-sys-color-surface-container-low);
   border-radius: var(--md-sys-shape-corner-small);

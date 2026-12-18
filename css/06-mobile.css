@@ -201,6 +201,8 @@
 
   .l-top_menu-v2 .submenu > a {
     min-height: 44px;
+    padding: 8px var(--md-space-3);
+    gap: var(--md-space-3);
     display: flex;
     align-items: center;
   }
@@ -550,7 +552,7 @@
     padding: var(--md-space-3);
   }
 
-  /* Вкладки отзывов на узких экранах */
+  /* Вкладки и карточки отзывов на узких экранах */
   .b-reviews_navigation .navigation-container {
     flex-wrap: wrap;
   }
@@ -558,5 +560,31 @@
   .b-reviews_navigation .navigation-node {
     padding: 6px 8px;
     font-size: var(--md-sys-typescale-label-medium-size);
+  }
+
+  .b-review-topic.is-review_review_author_details > .inner header {
+    gap: var(--md-space-2);
+  }
+
+  .b-review-topic.is-review_review_author_details > .inner header .author-link img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .b-review-topic.is-review_review_author_details > .inner .review-details .b-status-line {
+    margin-left: 0;
+  }
+
+  .b-reviews_navigation .review-controls .to-other-reviews,
+  .b-reviews_navigation .review-controls .create-review,
+  .b-reviews_navigation .review-controls .create-topic {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  /* Компактная карточка статистики на узком экране */
+  .p-profiles .profile-head .c-info .c-lists-info .b-stats_bar,
+  .p-profiles-show .lifetime {
+    padding: var(--md-space-3);
   }
 }

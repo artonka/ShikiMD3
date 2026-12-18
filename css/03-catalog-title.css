@@ -59,6 +59,7 @@
 
 .b-catalog_entry .cover .misc,
 .b-catalog_entry .cover .misc span {
+  margin-top: 2px;
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-body-small-size);
   line-height: var(--md-sys-typescale-body-small-line);
@@ -101,18 +102,23 @@
 .b-anime_status_tag {
   display: inline-flex;
   align-items: center;
+  vertical-align: middle;
   padding: 2px 8px;
   border: 0;
   border-radius: var(--md-sys-shape-corner-small);
   font-family: var(--md-sys-typescale-font);
   font-size: var(--md-sys-typescale-label-medium-size);
   font-weight: var(--md-sys-typescale-label-medium-weight);
-  line-height: var(--md-sys-typescale-label-medium-line);
+  line-height: 1.35;
   letter-spacing: var(--md-sys-typescale-label-medium-tracking);
   background-color: var(--md-sys-color-surface-container-highest);
   color: var(--md-sys-color-on-surface);
   transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
               color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-anime_status_tag.hidden {
+  display: none !important;
 }
 
 .b-anime_status_tag.released {
@@ -381,6 +387,8 @@ a.b-tag:hover,
 
 .b-collection-filters .c-filter-select,
 .b-collection-filters .c-ms-control {
+  min-height: 36px;
+  padding: 6px 10px;
   background-color: var(--md-sys-color-surface-container-low);
   border: 1px solid var(--md-sys-color-outline);
   border-radius: var(--md-sys-shape-corner-small);
@@ -422,6 +430,7 @@ a.b-tag:hover,
 }
 
 .b-collection-filters .c-ms-option {
+  padding: 6px 10px;
   border-radius: var(--md-sys-shape-corner-small);
   color: var(--md-sys-color-on-surface);
   transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
@@ -485,6 +494,10 @@ a.b-tag:hover,
   color: var(--md-sys-color-on-surface);
   font-size: var(--md-sys-typescale-body-medium-size);
   line-height: 1.6;
+}
+
+.b-entry-info .line {
+  margin-bottom: var(--md-space-1);
 }
 
 .b-entry-info .line .key {
@@ -654,13 +667,26 @@ a.b-tag:hover,
 }
 
 /* Горизонтальные полосы графиков оценок и списков */
+.bar.horizontal .line {
+  margin-bottom: 6px;
+}
+
+.bar.horizontal .line:last-child {
+  margin-bottom: 0;
+}
+
 .bar.horizontal .line .x_label {
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-label-medium-size);
   font-weight: 500;
+  line-height: 18px;
 }
 
 .bar.horizontal .line .bar-container .bar {
+  min-height: 18px;
+  line-height: 18px;
+  padding: 0 6px;
+  box-sizing: border-box;
   background-color: var(--md-sys-color-primary-container);
   border-radius: var(--md-sys-shape-corner-extra-small);
   color: var(--md-sys-color-on-primary-container);

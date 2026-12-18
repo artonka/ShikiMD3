@@ -260,9 +260,14 @@ header.head h2 a.back:hover {
 .headline .misc-links,
 .midheadline .misc-links,
 .subheadline .misc-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
   font-size: var(--md-sys-typescale-label-medium-size);
   font-weight: var(--md-sys-typescale-label-medium-weight);
   letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+  line-height: 1.3;
   color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -272,6 +277,8 @@ header.head h2 a.back:hover {
 .headline .misc-links > a,
 .midheadline .misc-links > a,
 .subheadline .misc-links > a {
+  display: inline-flex;
+  align-items: center;
   padding: 2px 8px;
   border-radius: var(--md-sys-shape-corner-full);
   color: var(--md-sys-color-primary);
@@ -403,11 +410,40 @@ header.head h2 a.back:hover {
   color: var(--md-sys-color-on-surface);
 }
 
-/* Круглые аватары в шапке */
+/* Круглые аватары и выравнивание триггера профиля в шапке */
+.l-top_menu-v2 .menu-dropdown.profile > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-space-2);
+  padding: 0 var(--md-space-3);
+}
+
 .l-top_menu-v2 .menu-dropdown.profile > span img,
 .l-top_menu-v2 .icon-avatar img,
 .avatar > img {
   border-radius: var(--md-sys-shape-corner-full);
+}
+
+.l-top_menu-v2 .menu-dropdown.profile > span img {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.l-top_menu-v2 .menu-dropdown.profile > span .nickname,
+.l-top_menu-v2 .menu-dropdown.profile > span > span {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.l-top_menu-v2 .menu-dropdown .submenu-triangle::after {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 2px;
+  line-height: 1;
 }
 
 /* Индикаторы непрочитанных уведомлений / писем (MD3 Badge) */
@@ -423,7 +459,7 @@ header.head h2 a.back:hover {
   font-weight: 700;
 }
 
-/* Выпадающее подменю (.submenu) — MD3 Menu */
+/* Выпадающее подменю (.submenu) — MD3 Menu с единой левой осью 12px */
 .l-top_menu-v2 .submenu {
   padding: var(--md-space-2);
   background-color: var(--md-sys-color-surface-container-high);
@@ -436,25 +472,95 @@ header.head h2 a.back:hover {
 
 .l-top_menu-v2 .submenu > .legend {
   padding: var(--md-space-2) var(--md-space-3) var(--md-space-1);
+  margin-top: var(--md-space-2);
   border-bottom: 0;
   color: var(--md-sys-color-primary);
   font-size: var(--md-sys-typescale-label-medium-size);
   font-weight: var(--md-sys-typescale-label-medium-weight);
   letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+  line-height: var(--md-sys-typescale-label-medium-line);
   text-transform: none;
 }
 
+.l-top_menu-v2 .submenu > .legend:first-child {
+  margin-top: 0;
+}
+
 .l-top_menu-v2 .submenu > a {
+  display: flex;
+  align-items: center;
+  gap: var(--md-space-3);
+  height: auto;
+  min-height: 36px;
+  padding: 6px var(--md-space-3);
+  margin: 1px 0;
   border-radius: var(--md-sys-shape-corner-small);
   color: var(--md-sys-color-on-surface);
   font-size: var(--md-sys-typescale-label-large-size);
   font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: 1.3;
   transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
               color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
 }
 
+/* Фиксированная колонка 24px под иконку: убирает нативный разрыв 50px и центрирует узкие глифы */
 .l-top_menu-v2 .submenu > a::before {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 24px;
+  width: 24px !important;
+  height: 22px;
+  margin: 0 !important;
+  padding: 0;
+  line-height: 1;
+  text-align: center;
   color: var(--md-sys-color-on-surface-variant);
+}
+
+.l-top_menu-v2 .submenu > a.icon-anime::before,
+.l-top_menu-v2 .submenu > a.icon-manga::before,
+.l-top_menu-v2 .submenu > a.icon-ranobe::before {
+  font-size: 9px;
+  letter-spacing: -0.5px;
+}
+
+.l-top_menu-v2 .submenu > a.icon-characters::before {
+  width: 20px !important;
+  height: 20px;
+  margin: 0 2px !important;
+  flex: 0 0 20px;
+}
+
+/* Вложенный пункт «Топ» под «Аниме»: выравниваем текст по общей оси и рисуем ветку └ */
+.l-top_menu-v2 .submenu > a.icon-top {
+  padding-left: calc(var(--md-space-3) + 24px + var(--md-space-3));
+}
+
+.l-top_menu-v2 .submenu > a.icon-top::before {
+  position: absolute;
+  left: 22px;
+  top: 8px;
+  width: 10px !important;
+  height: 12px;
+  border-left: 1px solid var(--md-sys-color-outline);
+  border-bottom: 1px solid var(--md-sys-color-outline);
+  border-bottom-left-radius: 3px;
+}
+
+.l-top_menu-v2 .submenu > a.icon-avatar img {
+  width: 22px;
+  height: 22px;
+  margin: 0 1px !important;
+  flex-shrink: 0;
+}
+
+.l-top_menu-v2 .submenu > a.icon-mail span.text {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-space-2);
+  min-width: 0;
 }
 
 .l-top_menu-v2 .submenu > a:hover {
@@ -563,6 +669,8 @@ header.head h2 a.back:hover {
 .l-top_menu-v2 .global-search .search-results .search-mode,
 .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item,
 .l-top_menu-v2 .global-search .search-results .nothing_found {
+  padding: var(--md-space-2) var(--md-space-3);
+  margin: 2px 0;
   border: 0;
   border-radius: var(--md-sys-shape-corner-medium);
   color: var(--md-sys-color-on-surface);
@@ -622,6 +730,7 @@ a.b-button + .b-js-link,
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--md-space-2);
   min-height: 36px;
   padding: 6px 18px;
   border: 0;
@@ -953,6 +1062,9 @@ body[data-locale] .b-feedback > .marker-positioner:hover > .marker-text,
    6. ВЫПАДАЮЩИЙ СПИСОК СТАТУСА ТАЙТЛА (.b-add_to_list) — MD3 Split Dropdown
    -------------------------------------------------------------------------- */
 .b-add_to_list .trigger {
+  display: flex;
+  align-items: stretch;
+  min-height: 36px;
   background-color: var(--md-sys-color-primary-container);
   border: 0;
   border-radius: var(--md-sys-shape-corner-medium);
@@ -966,6 +1078,20 @@ body[data-locale] .b-feedback > .marker-positioner:hover > .marker-text,
 
 .b-add_to_list.expanded .trigger {
   border-radius: var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium) 0 0;
+}
+
+.b-add_to_list .trigger .add-trigger,
+.b-add_to_list .trigger .edit-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+}
+
+.b-add_to_list .trigger-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .b-add_to_list .trigger .add-trigger,
@@ -1000,6 +1126,11 @@ body[data-locale] .b-feedback > .marker-positioner:hover > .marker-text,
 }
 
 .b-add_to_list .expanded-options .option {
+  display: flex;
+  align-items: center;
+  gap: var(--md-space-2);
+  padding: 8px var(--md-space-3);
+  line-height: 1.3;
   background-color: var(--md-sys-color-surface-container-high);
   border: 0;
   color: var(--md-sys-color-on-surface);
@@ -1347,13 +1478,56 @@ input[type="radio"],
   color: var(--md-sys-color-on-surface);
 }
 
-/* Шторка сокращённого текста (.b-height_shortener .shade) */
+/* Шторка и кнопка сокращённого текста (.b-height_shortener) — цельная pill-кнопка со стрелкой внутри */
 .b-height_shortener .shade {
+  height: 28px;
+  margin-top: -28px;
   background-image: linear-gradient(to bottom, transparent, var(--md-sys-color-surface));
 }
 
 .tooltip .b-height_shortener .shade {
   background-image: linear-gradient(to bottom, transparent, var(--md-sys-color-surface-container-high));
+}
+
+.b-height_shortener .expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px var(--md-space-3);
+  margin-top: var(--md-space-2);
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-primary);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  line-height: 1.25;
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-height_shortener .expand:hover {
+  background-color: var(--md-sys-color-surface-container-highest);
+  border-color: var(--md-sys-color-outline);
+  color: var(--md-sys-color-primary);
+}
+
+.b-height_shortener .expand span {
+  display: inline;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+}
+
+.b-height_shortener .expand::after,
+.b-height_shortener:hover .expand::after {
+  content: "↓";
+  display: inline-block;
+  margin-left: 0;
+  color: inherit;
+  font-size: 1em;
+  line-height: 1;
 }
 
 /* Короткие подсказки (.tipsy) — MD3 Plain Tooltip (4px, инверсная поверхность) */

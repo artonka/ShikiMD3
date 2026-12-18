@@ -1,0 +1,742 @@
+/* ==========================================================================
+   ShikiMD3 — Этап 3: Карточки аниме/манги, теги, фильтры каталога и страница тайтла
+   Зависит от: 01-tokens.css, 02-base-header-controls.css
+   Все селекторы проверены по эталонам (shiki-theme, E-design) и живому DOM shikimori.io.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. КАРТОЧКИ АНИМЕ И МАНГИ (.b-catalog_entry)
+   -------------------------------------------------------------------------- */
+.b-catalog_entry {
+  padding: var(--md-space-1);
+  border-radius: var(--md-sys-shape-corner-medium);
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-catalog_entry:hover {
+  background-color: var(--md-state-on-surface-hover);
+}
+
+.b-catalog_entry .cover {
+  text-decoration: none;
+}
+
+.b-catalog_entry .cover .image-decor {
+  border-radius: var(--md-sys-shape-corner-medium);
+  overflow: hidden;
+}
+
+.b-catalog_entry .cover .image-cutter {
+  border-radius: var(--md-sys-shape-corner-medium);
+  overflow: hidden;
+  background-color: var(--md-sys-color-surface-container-high);
+}
+
+.b-catalog_entry .cover .image-decor img,
+.b-catalog_entry .cover .image-cutter img {
+  border-radius: var(--md-sys-shape-corner-medium);
+  transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+}
+
+.b-catalog_entry:hover .cover .image-cutter img {
+  transform: scale(1.03);
+}
+
+.b-catalog_entry .cover .title {
+  margin-top: var(--md-space-2);
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-title-small-size);
+  font-weight: var(--md-sys-typescale-title-small-weight);
+  line-height: var(--md-sys-typescale-title-small-line);
+  letter-spacing: var(--md-sys-typescale-title-small-tracking);
+  transition: color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-catalog_entry .cover:hover .title {
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.b-catalog_entry .cover .misc,
+.b-catalog_entry .cover .misc span {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line);
+}
+
+/* Тональная подсветка карточек, уже добавленных в список пользователя */
+.b-catalog_entry.planned {
+  background-color: var(--md-sys-color-surface-container-low);
+  box-shadow: inset 0 0 0 1px var(--shiki-status-planned-container);
+}
+
+.b-catalog_entry.watching {
+  background-color: var(--md-sys-color-surface-container-low);
+  box-shadow: inset 0 0 0 1px var(--shiki-status-watching-container);
+}
+
+.b-catalog_entry.rewatching {
+  background-color: var(--md-sys-color-surface-container-low);
+  box-shadow: inset 0 0 0 1px var(--shiki-status-rewatching-container);
+}
+
+.b-catalog_entry.completed {
+  background-color: var(--md-sys-color-surface-container-low);
+  box-shadow: inset 0 0 0 1px var(--shiki-status-completed-container);
+}
+
+.b-catalog_entry.on_hold {
+  background-color: var(--md-sys-color-surface-container-low);
+  box-shadow: inset 0 0 0 1px var(--shiki-status-on-hold-container);
+}
+
+.b-catalog_entry.dropped {
+  background-color: var(--md-sys-color-surface-container-low);
+  box-shadow: inset 0 0 0 1px var(--shiki-status-dropped-container);
+}
+
+/* --------------------------------------------------------------------------
+   2. СТАТУС-БЕЙДЖИ (.b-anime_status_tag) И ЧИПЫ-ТЕГИ (.b-tag, .tag-link)
+   -------------------------------------------------------------------------- */
+.b-anime_status_tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-small);
+  font-family: var(--md-sys-typescale-font);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  line-height: var(--md-sys-typescale-label-medium-line);
+  letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+  background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-anime_status_tag.released {
+  background-color: var(--shiki-status-completed-container);
+  border-color: transparent;
+  color: var(--shiki-status-on-completed-container);
+}
+
+.b-anime_status_tag.ongoing,
+.b-anime_status_tag.episode,
+.b-anime_status_tag.opened-collection,
+.b-anime_status_tag.is_written_before_release {
+  background-color: var(--shiki-status-watching-container);
+  border-color: transparent;
+  color: var(--shiki-status-on-watching-container);
+}
+
+.b-anime_status_tag.anons,
+.b-anime_status_tag.news,
+.b-anime_status_tag.article,
+.b-anime_status_tag.promo {
+  background-color: var(--shiki-status-on-hold-container);
+  border-color: transparent;
+  color: var(--shiki-status-on-on-hold-container);
+}
+
+.b-anime_status_tag.paused,
+.b-anime_status_tag.other,
+.b-anime_status_tag.review,
+.b-anime_status_tag.review-neutral,
+.b-anime_status_tag.unpublished-collection,
+.b-anime_status_tag.collection-tag {
+  background-color: var(--md-sys-color-surface-container-highest);
+  border-color: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-anime_status_tag.discontinued,
+.b-anime_status_tag.review-negative,
+.b-anime_status_tag.spoilers,
+.b-anime_status_tag.censored,
+.b-anime_status_tag.ignored {
+  background-color: var(--md-sys-color-error-container);
+  border-color: transparent;
+  color: var(--md-sys-color-on-error-container);
+}
+
+.b-anime_status_tag.review-positive,
+.b-anime_status_tag.collection {
+  background-color: var(--shiki-status-completed-container);
+  border-color: transparent;
+  color: var(--shiki-status-on-completed-container);
+}
+
+.b-anime_status_tag.studio,
+.b-anime_status_tag.contest,
+.b-anime_status_tag.summary,
+.b-anime_status_tag.private-collection {
+  background-color: var(--md-sys-color-primary-container);
+  border-color: transparent;
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.b-anime_status_tag.critique,
+.b-anime_status_tag.offtopic,
+.b-anime_status_tag.broadcast,
+.b-anime_status_tag.cosplay {
+  background-color: var(--md-sys-color-tertiary-container);
+  border-color: transparent;
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.b-anime_status_tag[href]:hover {
+  background-image: linear-gradient(var(--md-state-on-surface-hover), var(--md-state-on-surface-hover));
+  text-decoration: none;
+}
+
+/* Жанровые и тематические чипы (.b-tag) — MD3 Assist Chips */
+.b-tag,
+a.b-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  margin: 2px 4px 2px 0;
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  line-height: 18px;
+  text-decoration: none;
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+a.b-tag:hover,
+.b-tag[href]:hover,
+.b-tag[href]:focus-visible,
+.b-tag:hover {
+  background-color: var(--md-sys-color-secondary-container);
+  border-color: transparent;
+  color: var(--md-sys-color-on-secondary-container);
+  text-decoration: none;
+}
+
+/* Теги-чипы на главной (.f-tags .tag-link: Аниме / Манга / Ранобэ) */
+.f-tags .tags .tag-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  margin: 3px 4px 3px 0;
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  line-height: 18px;
+  text-decoration: none;
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.f-tags .tags .tag-link::before {
+  color: var(--md-sys-color-primary);
+}
+
+.f-tags .tags .tag-link:hover {
+  background-color: var(--md-sys-color-primary-container);
+  border-color: transparent;
+  color: var(--md-sys-color-on-primary-container);
+  text-decoration: none;
+}
+
+.f-tags .tags .tag-link.manga-tag:hover {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.f-tags .tags .tag-link.ranobe-tag:hover {
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+/* --------------------------------------------------------------------------
+   3. КАТАЛОГ И ФИЛЬТРЫ (.b-collection-filters, .b-header_filters, .b-block_list)
+   -------------------------------------------------------------------------- */
+.b-collection-filters .block {
+  padding: var(--md-space-3);
+  margin-bottom: var(--md-space-3);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+}
+
+.b-collection-filters .block .subheadline {
+  margin-bottom: var(--md-space-2);
+  background-color: transparent;
+  padding: 2px 4px;
+  color: var(--md-sys-color-primary);
+  font-size: var(--md-sys-typescale-title-small-size);
+}
+
+.b-block_list li {
+  padding: 4px 10px;
+  margin: 2px 0;
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: 22px;
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-block_list li:hover {
+  background-color: var(--md-state-on-surface-hover);
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-block_list li.selected {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 500;
+}
+
+.b-block_list li.excluded {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.b-block_list li a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.b-block_list li .filter {
+  color: var(--md-sys-color-primary);
+}
+
+/* Верхние фильтры (рекомендации, разделы каталога) */
+.b-header_filters {
+  padding: var(--md-space-3) var(--md-space-4);
+  margin-bottom: var(--md-space-4);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+}
+
+.b-header_filters .filter-line .title {
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 500;
+}
+
+.b-header_filters .filter-line a {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.b-header_filters .filter-line a:hover {
+  background-color: var(--md-state-primary-hover);
+}
+
+.b-header_filters .filter-line a.current {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 500;
+}
+
+/* Переключатели вида списка (плитка / строки / список) */
+.b-list_switchers .switcher {
+  padding: 4px 6px;
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface-variant);
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-list_switchers .switcher:hover {
+  background-color: var(--md-state-on-surface-hover);
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-list_switchers .switcher.selected {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+/* Современные мультиселект-фильтры каталога Shikimori (.c-ms-field, .c-ms) */
+.b-collection-filters .c-ms-field {
+  margin-bottom: var(--md-space-3);
+}
+
+.b-collection-filters .c-ms-title {
+  margin-bottom: var(--md-space-1);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+}
+
+.b-collection-filters .c-filter-select,
+.b-collection-filters .c-ms-control {
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface);
+  transition: border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-collection-filters .c-ms-control:hover {
+  border-color: var(--md-sys-color-on-surface);
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.b-collection-filters .c-ms-control:focus,
+.b-collection-filters .c-ms-control[aria-expanded="true"] {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 1px var(--md-sys-color-primary) inset;
+  outline: none;
+}
+
+.b-collection-filters .c-ms-placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-collection-filters .c-ms-caret {
+  border-top-color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-collection-filters .c-ms-dropdown {
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  box-shadow: var(--md-sys-elevation-2);
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-collection-filters .c-ms-options {
+  padding: var(--md-space-1);
+}
+
+.b-collection-filters .c-ms-option {
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface);
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-collection-filters .c-ms-option:hover {
+  background-color: var(--md-state-on-surface-hover);
+}
+
+.b-collection-filters .c-ms-option[aria-selected="true"] {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+/* Поиск по коллекции */
+.b-collection_search .field input {
+  height: 40px;
+  padding: 6px 36px 6px 16px;
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.b-collection_search .field .clear {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-collection_search .field .clear:hover {
+  color: var(--md-sys-color-on-surface);
+}
+
+/* --------------------------------------------------------------------------
+   4. СТРАНИЦА ТАЙТЛА (.b-db_entry, .p-animes-show, .p-mangas-show, .p-ranobe-show)
+   -------------------------------------------------------------------------- */
+/* Постер тайтла */
+.b-db_entry .c-poster img,
+.b-db_entry > .c-image img {
+  border-radius: var(--md-sys-shape-corner-large);
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+/* Кнопки действий под постером (избранное, редактировать, загрузить и т. д.) */
+.b-subposter-action {
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface-variant);
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-subposter-action:hover {
+  background-color: var(--md-state-on-surface-hover);
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.b-subposter-action.favoured,
+.b-subposter-action.active {
+  color: var(--md-sys-color-primary);
+}
+
+/* Информационные строки (.b-entry-info) */
+.b-entry-info {
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: 1.6;
+}
+
+.b-entry-info .line .key {
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 500;
+}
+
+.b-entry-info .line .value {
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-db_entry > .c-about .additional-links .key {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-db_entry > .c-about .additional-links .line-container > a,
+.b-db_entry > .c-about .additional-links .line-container > .link {
+  color: var(--md-sys-color-primary);
+}
+
+/* Кнопки «Другие названия» / «Подробнее» на странице тайтла */
+.p-animes-show .other-names,
+.p-mangas-show .other-names,
+.p-ranobe-show .other-names,
+.p-animes-show .more-info,
+.p-mangas-show .more-info,
+.p-ranobe-show .more-info {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-primary);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  cursor: pointer;
+}
+
+.p-animes-show .other-names:hover,
+.p-mangas-show .other-names:hover,
+.p-ranobe-show .other-names:hover,
+.p-animes-show .more-info:hover,
+.p-mangas-show .more-info:hover,
+.p-ranobe-show .more-info:hover {
+  background-color: var(--md-sys-color-secondary-container);
+  border-color: transparent;
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+/* Блок рейтинга (.b-rate) */
+.b-rate .score-value {
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-font);
+  font-weight: 500;
+}
+
+.b-rate .score-notice {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+.b-rate .stars.background {
+  color: var(--md-sys-color-outline-variant);
+}
+
+.b-rate .stars.score {
+  color: var(--md-sys-color-primary);
+}
+
+.b-rate .stars.hover {
+  color: var(--md-sys-color-tertiary);
+}
+
+/* Блок описания (.c-description) */
+.b-db_entry > .c-description .text,
+.b-text_with_paragraphs {
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: 1.65;
+}
+
+/* Кадры и видео (.b-image, .b-video) */
+.b-image img,
+.b-video img,
+.b-video .video-link {
+  border-radius: var(--md-sys-shape-corner-medium);
+  overflow: hidden;
+}
+
+.b-video .name,
+.b-video .marker,
+.b-image .marker {
+  background-color: var(--md-sys-color-surface-container-highest);
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-label-small-size);
+}
+
+/* Списки связанных тайтлов и заметок (.b-db_entry-variant-list_item, .b-db_entry-note) */
+.b-db_entry-variant-list_item {
+  padding: var(--md-space-2);
+  border-radius: var(--md-sys-shape-corner-medium);
+  border-color: var(--md-sys-color-outline-variant);
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-db_entry-variant-list_item:hover {
+  background-color: var(--md-state-on-surface-hover);
+}
+
+.b-db_entry-variant-list_item .image img {
+  border-radius: var(--md-sys-shape-corner-small);
+}
+
+.b-db_entry-variant-list_item > .info .name .b-link {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 500;
+}
+
+.b-db_entry-variant-list_item > .info .name .b-link:hover {
+  color: var(--md-sys-color-primary);
+}
+
+.b-db_entry-variant-list_item > .info .line .key {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-db_entry-note {
+  border-color: var(--md-sys-color-outline-variant);
+}
+
+.b-db_entry-note .name-container .name {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 500;
+}
+
+.b-db_entry-note .name-container .note .relation,
+.b-db_entry-note .name-container .note .additional {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* --------------------------------------------------------------------------
+   5. ГРАФИКИ ОЦЕНОК/СТАТУСОВ (.bar.horizontal) И САЙДБАР ТАЙТЛА (.b-animes-menu)
+   -------------------------------------------------------------------------- */
+.b-animes-menu .block,
+.b-animes-menu .b-favoured {
+  padding: var(--md-space-3);
+  margin-bottom: var(--md-space-3);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+}
+
+.b-animes-menu .block .subheadline,
+.b-animes-menu .b-favoured .subheadline {
+  margin-bottom: var(--md-space-2);
+  padding: 2px 4px;
+  background-color: transparent;
+  color: var(--md-sys-color-primary);
+  font-size: var(--md-sys-typescale-title-small-size);
+}
+
+.b-animes-menu .total-rates {
+  margin-top: var(--md-space-2);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+/* Горизонтальные полосы графиков оценок и списков */
+.bar.horizontal .line .x_label {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: 500;
+}
+
+.bar.horizontal .line .bar-container .bar {
+  background-color: var(--md-sys-color-primary-container);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  color: var(--md-sys-color-on-primary-container);
+  transition: opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.bar.horizontal .line .bar-container .bar:hover {
+  opacity: 0.9;
+}
+
+.bar.horizontal .line .bar-container .bar.s0 {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.bar.horizontal .line .bar-container .bar.s1 {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.bar.horizontal .line .bar-container .bar.s2 {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.bar.horizontal .line .bar-container .bar.s3 {
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.bar.horizontal .line .bar-container .value {
+  color: inherit;
+  font-size: var(--md-sys-typescale-label-small-size);
+  font-weight: 500;
+}
+
+/* Оценки друзей и списки топиков/коллекций в сайдбаре тайтла */
+.b-animes-menu .friend-rate .status,
+.b-animes-menu .menu-topics-block .date {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+.b-animes-menu .menu-topics-block a.entry {
+  display: block;
+  padding: 6px 8px;
+  border-radius: var(--md-sys-shape-corner-small);
+  text-decoration: none;
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-animes-menu .menu-topics-block a.entry:hover {
+  background-color: var(--md-state-on-surface-hover);
+}
+
+.b-animes-menu .menu-topics-block a.entry .name {
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-animes-menu .menu-topics-block a.entry:hover .name {
+  color: var(--md-sys-color-primary);
+}
+
+.b-animes-menu .b-clubs-menu .b-club .logo img,
+.b-animes-menu .b-menu_logo img {
+  border-radius: var(--md-sys-shape-corner-small);
+}
+
+/* Пользовательская оценка / карточка статуса тайтла */
+.b-user_rate .rate-show .rate-number {
+  color: var(--md-sys-color-on-surface);
+}
+
+.p-animes-show .c-info-right .watch-online .kind,
+.p-mangas-show .c-info-right .watch-online .kind,
+.p-ranobe-show .c-info-right .watch-online .kind {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}

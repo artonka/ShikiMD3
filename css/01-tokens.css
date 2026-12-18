@@ -1,0 +1,348 @@
+/* ==========================================================================
+   ShikiMD3 — Этап 1: Палитра (тёмная по умолчанию), типографика и токены MD3
+   Seed-цвет: #6750A4 (Material Design 3 Baseline)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Подключение шрифта Roboto (кириллица + латиница, начертания 400 и 500)
+      Используются проверенные woff2-ресурсы fonts.gstatic.com.
+      @font-face вместо @import позволяет вставлять код в любое место CSS.
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Roboto"), local("Roboto-Regular"),
+       url("https://fonts.gstatic.com/s/roboto/v18/KFOmCnqEu92Fr1Mu5mxKOzY.woff2") format("woff2");
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Roboto"), local("Roboto-Regular"),
+       url("https://fonts.gstatic.com/s/roboto/v18/KFOmCnqEu92Fr1Mu4mxK.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+                 U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+                 U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: local("Roboto Medium"), local("Roboto-Medium"),
+       url("https://fonts.gstatic.com/s/roboto/v18/KFOlCnqEu92Fr1MmEU9fABc4EsA.woff2") format("woff2");
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: local("Roboto Medium"), local("Roboto-Medium"),
+       url("https://fonts.gstatic.com/s/roboto/v18/KFOlCnqEu92Fr1MmEU9fBBc4.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+                 U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+                 U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local("Roboto Bold"), local("Roboto-Bold"),
+       local("Roboto Medium"), local("Roboto-Medium"),
+       url("https://fonts.gstatic.com/s/roboto/v18/KFOlCnqEu92Fr1MmEU9fABc4EsA.woff2") format("woff2");
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local("Roboto Bold"), local("Roboto-Bold"),
+       local("Roboto Medium"), local("Roboto-Medium"),
+       url("https://fonts.gstatic.com/s/roboto/v18/KFOlCnqEu92Fr1MmEU9fBBc4.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+                 U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+                 U+FEFF, U+FFFD;
+}
+
+/* --------------------------------------------------------------------------
+   2. ЕДИНЫЙ БЛОК ПАЛИТРЫ MD3 (Тёмная тема по умолчанию)
+      Seed-цвет: #6750A4.
+      Все пары текст/фон проверены на соответствие WCAG AA (контраст >= 4.5:1).
+      Для смены расцветки достаточно заменить этот блок (или подключить theme-light.css).
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+
+  /* --- Основные акценты (Primary) --- */
+  --md-sys-color-primary: #D0BCFF;
+  --md-sys-color-on-primary: #381E72;
+  --md-sys-color-primary-container: #4F378B;
+  --md-sys-color-on-primary-container: #EADDFF;
+
+  /* --- Вторичные акценты (Secondary) --- */
+  --md-sys-color-secondary: #CCC2DC;
+  --md-sys-color-on-secondary: #332D41;
+  --md-sys-color-secondary-container: #4A4458;
+  --md-sys-color-on-secondary-container: #E8DEF8;
+
+  /* --- Третичные акценты (Tertiary) --- */
+  --md-sys-color-tertiary: #EFB8C8;
+  --md-sys-color-on-tertiary: #492532;
+  --md-sys-color-tertiary-container: #633B48;
+  --md-sys-color-on-tertiary-container: #FFD8E4;
+
+  /* --- Ошибки (Error) --- */
+  --md-sys-color-error: #F2B8B5;
+  --md-sys-color-on-error: #601410;
+  --md-sys-color-error-container: #8C1D18;
+  --md-sys-color-on-error-container: #F9DEDC;
+
+  /* --- Иерархия поверхностей (Surface & Surface Containers) --- */
+  --md-sys-color-surface: #141218;
+  --md-sys-color-surface-dim: #141218;
+  --md-sys-color-surface-bright: #3B383E;
+  --md-sys-color-surface-container-lowest: #0F0D13;
+  --md-sys-color-surface-container-low: #1D1B20;
+  --md-sys-color-surface-container: #211F26;
+  --md-sys-color-surface-container-high: #2B2930;
+  --md-sys-color-surface-container-highest: #36343B;
+
+  /* --- Текст и иконки на поверхностях (On-Surface) --- */
+  --md-sys-color-on-surface: #E6E0E9;
+  --md-sys-color-on-surface-variant: #CAC4D0;
+
+  /* --- Контуры и разделители (Outline) --- */
+  --md-sys-color-outline: #938F99;
+  --md-sys-color-outline-variant: #49454F;
+
+  /* --- Инверсные роли (для снэкбаров, тултипов, уведомлений) --- */
+  --md-sys-color-inverse-surface: #E6E0E9;
+  --md-sys-color-inverse-on-surface: #322F35;
+  --md-sys-color-inverse-primary: #6750A4;
+
+  /* --- Затемнение модальных окон и цвет тени --- */
+  --md-sys-color-scrim: rgba(0, 0, 0, 0.56);
+  --md-sys-color-shadow: #000000;
+
+  /* --- Полупрозрачные слои состояний (State Layers: 8% / 12% / 12% / 16%) --- */
+  --md-state-on-surface-hover: rgba(230, 224, 233, 0.08);
+  --md-state-on-surface-focus: rgba(230, 224, 233, 0.12);
+  --md-state-on-surface-pressed: rgba(230, 224, 233, 0.12);
+  --md-state-on-surface-dragged: rgba(230, 224, 233, 0.16);
+
+  --md-state-primary-hover: rgba(208, 188, 255, 0.08);
+  --md-state-primary-focus: rgba(208, 188, 255, 0.12);
+  --md-state-primary-pressed: rgba(208, 188, 255, 0.12);
+
+  --md-state-on-primary-hover: rgba(56, 30, 114, 0.08);
+  --md-state-on-primary-focus: rgba(56, 30, 114, 0.12);
+  --md-state-on-primary-pressed: rgba(56, 30, 114, 0.12);
+
+  --md-state-on-primary-container-hover: rgba(234, 221, 255, 0.08);
+  --md-state-on-primary-container-focus: rgba(234, 221, 255, 0.12);
+  --md-state-on-primary-container-pressed: rgba(234, 221, 255, 0.12);
+
+  --md-state-on-secondary-container-hover: rgba(232, 222, 248, 0.08);
+  --md-state-on-secondary-container-focus: rgba(232, 222, 248, 0.12);
+  --md-state-on-secondary-container-pressed: rgba(232, 222, 248, 0.12);
+
+  --md-state-error-hover: rgba(242, 184, 181, 0.08);
+  --md-state-error-focus: rgba(242, 184, 181, 0.12);
+  --md-state-error-pressed: rgba(242, 184, 181, 0.12);
+
+  /* --- Состояние disabled по спецификации MD3 (38% контент, 12% контейнер) --- */
+  --md-state-disabled-content: rgba(230, 224, 233, 0.38);
+  --md-state-disabled-container: rgba(230, 224, 233, 0.12);
+
+  /* --- Семантические статусы списков и бейджей Shikimori (гармонизированы под MD3) --- */
+  --shiki-status-watching: #9ECAFF;
+  --shiki-status-watching-container: #00497D;
+  --shiki-status-on-watching-container: #D1E4FF;
+
+  --shiki-status-completed: #A6D388;
+  --shiki-status-completed-container: #2B4F19;
+  --shiki-status-on-completed-container: #C1F0A2;
+
+  --shiki-status-planned: #D0BCFF;
+  --shiki-status-planned-container: #4F378B;
+  --shiki-status-on-planned-container: #EADDFF;
+
+  --shiki-status-on-hold: #EBC16C;
+  --shiki-status-on-hold-container: #5D4200;
+  --shiki-status-on-on-hold-container: #FFDEA1;
+
+  --shiki-status-dropped: #F2B8B5;
+  --shiki-status-dropped-container: #8C1D18;
+  --shiki-status-on-dropped-container: #F9DEDC;
+
+  --shiki-status-rewatching: #80D5D4;
+  --shiki-status-rewatching-container: #004F50;
+  --shiki-status-on-rewatching-container: #9CF1F0;
+
+  /* --- Маркеры комментариев/форума (оффтоп, новое, спойлер) --- */
+  --shiki-marker-offtop: #EFB8C8;
+  --shiki-marker-offtop-bg: rgba(239, 184, 200, 0.14);
+  --shiki-marker-new: #9ECAFF;
+  --shiki-marker-new-bg: rgba(158, 202, 255, 0.14);
+
+  /* --- Лёгкие тени (только для всплывающих меню, диалогов и тултипов) --- */
+  --md-sys-elevation-0: none;
+  --md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.30), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --md-sys-elevation-2: 0 1px 2px rgba(0, 0, 0, 0.30), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --md-sys-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.30);
+
+  /* --- Фильтр для нативного белого SVG-логотипа Shikimori в шапке --- */
+  --shiki-logo-filter: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. СИСТЕМНЫЕ ТОКЕНЫ MD3 (не зависят от светлой/тёмной палитры)
+      Шкала скруглений, типографика, отступы, переходы, z-index.
+   -------------------------------------------------------------------------- */
+:root {
+  /* --- Нативные переменные шрифтов Shikimori --- */
+  --font-main: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-alt: var(--font-main);
+  --font-alt-text-letter-spacing: normal;
+
+  /* --- Шкала скруглений MD3 (Shape) --- */
+  --md-sys-shape-corner-none: 0px;
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* --- Типографика MD3 (Type Scale) --- */
+  --md-sys-typescale-font: var(--font-main);
+  --md-sys-typescale-font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Display */
+  --md-sys-typescale-display-large-size: 3.5625rem;   /* 57px */
+  --md-sys-typescale-display-large-line: 4rem;        /* 64px */
+  --md-sys-typescale-display-large-weight: 400;
+  --md-sys-typescale-display-large-tracking: -0.25px;
+
+  --md-sys-typescale-display-medium-size: 2.8125rem;  /* 45px */
+  --md-sys-typescale-display-medium-line: 3.25rem;    /* 52px */
+  --md-sys-typescale-display-medium-weight: 400;
+  --md-sys-typescale-display-medium-tracking: 0px;
+
+  --md-sys-typescale-display-small-size: 2.25rem;     /* 36px */
+  --md-sys-typescale-display-small-line: 2.75rem;     /* 44px */
+  --md-sys-typescale-display-small-weight: 400;
+  --md-sys-typescale-display-small-tracking: 0px;
+
+  /* Headline */
+  --md-sys-typescale-headline-large-size: 2rem;       /* 32px */
+  --md-sys-typescale-headline-large-line: 2.5rem;     /* 40px */
+  --md-sys-typescale-headline-large-weight: 400;
+  --md-sys-typescale-headline-large-tracking: 0px;
+
+  --md-sys-typescale-headline-medium-size: 1.75rem;   /* 28px */
+  --md-sys-typescale-headline-medium-line: 2.25rem;   /* 36px */
+  --md-sys-typescale-headline-medium-weight: 400;
+  --md-sys-typescale-headline-medium-tracking: 0px;
+
+  --md-sys-typescale-headline-small-size: 1.5rem;     /* 24px */
+  --md-sys-typescale-headline-small-line: 2rem;       /* 32px */
+  --md-sys-typescale-headline-small-weight: 400;
+  --md-sys-typescale-headline-small-tracking: 0px;
+
+  /* Title */
+  --md-sys-typescale-title-large-size: 1.375rem;      /* 22px */
+  --md-sys-typescale-title-large-line: 1.75rem;       /* 28px */
+  --md-sys-typescale-title-large-weight: 400;
+  --md-sys-typescale-title-large-tracking: 0px;
+
+  --md-sys-typescale-title-medium-size: 1rem;         /* 16px */
+  --md-sys-typescale-title-medium-line: 1.5rem;       /* 24px */
+  --md-sys-typescale-title-medium-weight: 500;
+  --md-sys-typescale-title-medium-tracking: 0.15px;
+
+  --md-sys-typescale-title-small-size: 0.875rem;      /* 14px */
+  --md-sys-typescale-title-small-line: 1.25rem;       /* 20px */
+  --md-sys-typescale-title-small-weight: 500;
+  --md-sys-typescale-title-small-tracking: 0.1px;
+
+  /* Body */
+  --md-sys-typescale-body-large-size: 1rem;           /* 16px */
+  --md-sys-typescale-body-large-line: 1.5rem;         /* 24px */
+  --md-sys-typescale-body-large-weight: 400;
+  --md-sys-typescale-body-large-tracking: 0.5px;
+
+  --md-sys-typescale-body-medium-size: 0.875rem;      /* 14px */
+  --md-sys-typescale-body-medium-line: 1.25rem;       /* 20px */
+  --md-sys-typescale-body-medium-weight: 400;
+  --md-sys-typescale-body-medium-tracking: 0.25px;
+
+  --md-sys-typescale-body-small-size: 0.75rem;        /* 12px */
+  --md-sys-typescale-body-small-line: 1rem;           /* 16px */
+  --md-sys-typescale-body-small-weight: 400;
+  --md-sys-typescale-body-small-tracking: 0.4px;
+
+  /* Label */
+  --md-sys-typescale-label-large-size: 0.875rem;      /* 14px */
+  --md-sys-typescale-label-large-line: 1.25rem;       /* 20px */
+  --md-sys-typescale-label-large-weight: 500;
+  --md-sys-typescale-label-large-tracking: 0.1px;
+
+  --md-sys-typescale-label-medium-size: 0.75rem;      /* 12px */
+  --md-sys-typescale-label-medium-line: 1rem;         /* 16px */
+  --md-sys-typescale-label-medium-weight: 500;
+  --md-sys-typescale-label-medium-tracking: 0.5px;
+
+  --md-sys-typescale-label-small-size: 0.6875rem;     /* 11px */
+  --md-sys-typescale-label-small-line: 1rem;          /* 16px */
+  --md-sys-typescale-label-small-weight: 500;
+  --md-sys-typescale-label-small-tracking: 0.5px;
+
+  /* --- Сетка и отступы (шаг 4px / 8px) --- */
+  --md-space-1: 4px;
+  --md-space-2: 8px;
+  --md-space-3: 12px;
+  --md-space-4: 16px;
+  --md-space-5: 20px;
+  --md-space-6: 24px;
+  --md-space-8: 32px;
+  --md-layout-max-width: 1200px;
+  --md-topbar-height: 56px;
+
+  /* --- Анимации и переходы MD3 (Motion) --- */
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-decelerate: cubic-bezier(0, 0, 0, 1);
+  --md-sys-motion-easing-accelerate: cubic-bezier(0.3, 0, 1, 1);
+
+  --md-sys-motion-duration-short: 150ms;
+  --md-sys-motion-duration-medium: 250ms;
+  --md-sys-motion-duration-long: 400ms;
+
+  /* --- Уровни прозрачности State Layers (справочные токены) --- */
+  --md-sys-state-hover-opacity: 0.08;
+  --md-sys-state-focus-opacity: 0.12;
+  --md-sys-state-pressed-opacity: 0.12;
+  --md-sys-state-dragged-opacity: 0.16;
+}
+
+/* Отключение плавных переходов при включённой настройке системы */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --md-sys-motion-duration-short: 0ms;
+    --md-sys-motion-duration-medium: 0ms;
+    --md-sys-motion-duration-long: 0ms;
+  }
+}

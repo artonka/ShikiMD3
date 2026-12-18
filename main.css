@@ -1,0 +1,13 @@
+/* ==========================================================================
+   ShikiMD3 — Точка входа (подключение через @import url())
+   По умолчанию активна тёмная тема MD3 (Seed #6750A4).
+   Для включения светлой темы добавьте последним импортом:
+   @import url("./css/theme-light.css");
+   ========================================================================== */
+
+@import url("./css/01-tokens.css");
+@import url("./css/02-base-header-controls.css");
+@import url("./css/03-catalog-title.css");
+@import url("./css/04-profile-lists.css");
+@import url("./css/05-forum-comments.css");
+@import url("./css/06-mobile.css");

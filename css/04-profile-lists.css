@@ -1,0 +1,712 @@
+/* ==========================================================================
+   ShikiMD3 — Этап 4: Профиль пользователя, статистика, достижения и списки
+   Зависит от: 01-tokens.css, 02-base-header-controls.css, 03-catalog-title.css
+   Без обложки профиля и фонового изображения — чистая иерархия поверхностей MD3.
+   Все селекторы проверены по эталонам (shiki-theme, E-design) и живому DOM shikimori.io.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. ШАПКА ПРОФИЛЯ, АВАТАР, ДЕЙСТВИЯ И ИСТОРИЯ (.p-profiles .profile-head)
+   -------------------------------------------------------------------------- */
+.p-profiles .profile-head .c-brief .avatar img {
+  border: 2px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.p-profiles .profile-head .c-brief header.head .misc,
+.p-profiles .profile-head .c-brief header.head .notice {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line);
+}
+
+.p-profiles .profile-head .c-brief header.head .notice a {
+  color: var(--md-sys-color-primary);
+}
+
+/* Иконки действий в профиле (сообщение, друзья, игнор, настройки, бан) */
+.profile-actions > a {
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface-variant);
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.profile-actions > a:hover {
+  background-color: var(--md-state-on-surface-hover);
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.profile-actions > a:active {
+  background-color: var(--md-state-on-surface-pressed);
+}
+
+.profile-actions .fav-remove::before {
+  color: var(--md-sys-color-primary);
+}
+
+.profile-actions .ignore-remove::before,
+.profile-actions .ban::before {
+  color: var(--md-sys-color-error);
+}
+
+/* Дополнительные ссылки активности (.c-additionals: комментарии, обзоры, правки) */
+.p-profiles .profile-head .c-info .c-additionals {
+  padding: var(--md-space-2) var(--md-space-3);
+  margin-top: var(--md-space-2);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+.p-profiles .profile-head .c-info .c-additionals b {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 500;
+}
+
+.p-profiles .profile-head .c-info .c-additionals div a {
+  color: var(--md-sys-color-primary);
+}
+
+/* Колонка недавней истории в шапке профиля (.c-history) */
+.p-profiles .profile-head .c-history {
+  padding: var(--md-space-3);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  box-sizing: border-box;
+}
+
+.p-profiles .profile-head .c-history .subheadline {
+  padding: 2px 4px;
+  margin-bottom: var(--md-space-2);
+  background-color: transparent;
+  font-size: var(--md-sys-typescale-title-small-size);
+}
+
+.p-profiles .profile-head .c-history .subheadline > a {
+  color: var(--md-sys-color-primary);
+}
+
+.p-profiles .profile-head .c-history .entry {
+  padding: 6px 8px;
+  margin: 0;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.p-profiles .profile-head .c-history .entry:first-child {
+  border-top: 0;
+}
+
+.p-profiles .profile-head .c-history .entry:hover {
+  background-color: var(--md-state-on-surface-hover);
+}
+
+.p-profiles .profile-head .c-history .entry img {
+  border-radius: var(--md-sys-shape-corner-small);
+}
+
+.p-profiles .profile-head .c-history .entry .title {
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  font-weight: 500;
+}
+
+.p-profiles .profile-head .c-history .entry:hover .title {
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.p-profiles .profile-head .c-history .entry .misc {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+.p-profiles .profile-head .c-history .entry .misc.date {
+  color: var(--md-sys-color-outline);
+}
+
+/* --------------------------------------------------------------------------
+   2. СТАТИСТИКА СПИСКОВ, ВРЕМЯ И АКТИВНОСТЬ (.b-stats_bar, .lifetime, .activity)
+   -------------------------------------------------------------------------- */
+.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar {
+  padding: var(--md-space-3);
+  margin-bottom: var(--md-space-3);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+}
+
+.b-stats_bar .title {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-title-small-size);
+  font-weight: var(--md-sys-typescale-title-small-weight);
+  text-transform: none;
+}
+
+.b-stats_bar a.title {
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+  text-decoration: none;
+}
+
+.b-stats_bar a.title:hover {
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.b-stats_bar .bar {
+  border-radius: var(--md-sys-shape-corner-full);
+  overflow: hidden;
+  background-color: var(--md-sys-color-surface-container-highest);
+}
+
+.b-stats_bar .bar .first,
+.b-stats_bar .bar .second,
+.b-stats_bar .bar .third {
+  font-size: var(--md-sys-typescale-label-small-size);
+  font-weight: 500;
+}
+
+.b-stats_bar.anime .bar .first {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.b-stats_bar.anime .bar .second {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.b-stats_bar.manga .bar .first {
+  background-color: var(--md-sys-color-tertiary);
+  color: var(--md-sys-color-on-tertiary);
+}
+
+.b-stats_bar.manga .bar .second {
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.b-stats_bar .bar .third {
+  background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-stats_bar .stat_names .stat_name a {
+  padding: 2px 6px;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-body-small-size);
+  text-decoration: none;
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-stats_bar .stat_names .stat_name a:hover {
+  background-color: var(--md-state-on-surface-hover);
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.b-stats_bar .stat_names .stat_name .size,
+.b-stats_bar .stat_names .stat_name .size::before,
+.b-stats_bar .stat_names .stat_name .size::after {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-stats_bar .compatibility {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+.b-stats_bar .compatibility a {
+  color: var(--md-sys-color-primary);
+}
+
+/* Шкала «Время за аниме и мангой» (.lifetime) */
+.p-profiles-show .lifetime {
+  padding: var(--md-space-3) var(--md-space-4);
+  margin-bottom: var(--md-space-4);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+}
+
+.p-profiles-show .lifetime .title .value {
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+}
+
+.p-profiles-show .lifetime .title .label {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+.b-stats_bar.lifetime .bar .first {
+  background-color: var(--md-sys-color-primary);
+}
+
+.p-profiles-show .lifetime .cuts .cut {
+  background-color: var(--md-sys-color-outline-variant);
+}
+
+.p-profiles-show .lifetime .times .time {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-small-size);
+}
+
+.p-profiles-show .lifetime .times .time.checked {
+  color: var(--md-sys-color-primary);
+  font-weight: 500;
+}
+
+/* График «Активность на сайте» (.activity) */
+.p-profiles-show .profile-content .activity {
+  padding: var(--md-space-3) var(--md-space-4);
+  margin-bottom: var(--md-space-4);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+}
+
+.p-profiles-show .profile-content .activity .title {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-title-small-size);
+  font-weight: 500;
+  text-transform: none;
+}
+
+.activity .bar.vertical .line .bar {
+  background-color: var(--md-sys-color-primary-container);
+  border-radius: var(--md-sys-shape-corner-extra-small) var(--md-sys-shape-corner-extra-small) 0 0;
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.activity .bar.vertical .line .bar:hover {
+  background-color: var(--md-sys-color-primary);
+}
+
+.bar.vertical .line .x_label {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-small-size);
+}
+
+/* --------------------------------------------------------------------------
+   3. ДРУЗЬЯ, КЛУБЫ, «ОБО МНЕ» И ДОСТИЖЕНИЯ (.b-user, .b-club, .b-achievement)
+   -------------------------------------------------------------------------- */
+.b-user.named_avatar img,
+.b-user.avatar img,
+.b-user.detailed .info .image-name .image,
+.b-user16 img {
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.b-user.named_avatar .name,
+.b-user.detailed .info .image-name {
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-body-small-size);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.b-user.named_avatar:hover .name,
+.b-user.detailed .info .image-name:hover {
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.b-user.detailed {
+  padding: var(--md-space-3);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+
+.b-user.detailed .info .last-online,
+.b-user.detailed .history .line .date {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-club .logo img {
+  border-radius: var(--md-sys-shape-corner-small);
+}
+
+.b-club .name {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 500;
+}
+
+.b-club .info {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+/* Раздел «Обо мне» */
+.p-profiles-show .about {
+  color: var(--md-sys-color-on-surface);
+  line-height: 1.65;
+}
+
+/* Достижения и значки (.b-achievement, .b-badge) */
+.b-achievement {
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  overflow: hidden;
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-achievement:hover {
+  background-color: var(--md-sys-color-surface-container);
+  border-color: var(--md-sys-color-outline);
+}
+
+.b-achievement .c-image .inner a .border {
+  border: 0;
+}
+
+.b-achievement .c-about .title,
+.b-achievement .c-about a.title {
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-title-small-size);
+  font-weight: var(--md-sys-typescale-title-small-weight);
+}
+
+.b-achievement .c-about a.title:hover {
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.b-achievement .c-about .percent,
+.b-achievement .c-about .hint,
+.b-achievement .c-about .text {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+.b-achievement .c-about .progress {
+  height: 6px;
+  background-color: var(--md-sys-color-surface-container-highest);
+  border-radius: var(--md-sys-shape-corner-full);
+  overflow: hidden;
+}
+
+.b-achievement .c-about .progress .bar {
+  background-color: var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.b-badge img,
+.b-badge .no-image {
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+
+/* Уведомления о достижениях (.b-achievements_notifier) */
+.b-achievements_notifier .achievement {
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  box-shadow: var(--md-sys-elevation-3);
+  color: var(--md-sys-color-on-surface);
+}
+
+/* --------------------------------------------------------------------------
+   4. СПИСКИ ПОЛЬЗОВАТЕЛЯ (.p-user_rates-index, .b-table, .list-lines, .list-posters)
+   -------------------------------------------------------------------------- */
+/* Сайдбар страницы списка (.l-menu) — без двойной рамки вокруг .mini-charts */
+.p-user_rates-index .l-menu > .block:not(.mini-charts),
+.p-user_rates-index .l-menu .mini-charts > .block {
+  padding: var(--md-space-3);
+  margin-bottom: var(--md-space-3);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+}
+
+.p-user_rates-index .l-menu > .block.mini-charts {
+  padding: 0;
+  margin-bottom: 0;
+  background-color: transparent;
+  border: 0;
+}
+
+.p-user_rates-index .l-menu .block .subheadline {
+  padding: 2px 4px;
+  margin-bottom: var(--md-space-2);
+  background-color: transparent;
+  color: var(--md-sys-color-primary);
+  font-size: var(--md-sys-typescale-title-small-size);
+}
+
+.p-user_rates-index .l-menu .avatar img {
+  border: 2px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+/* Облако жанров и категорий в сайдбаре списка (.stat-categories) */
+.p-user_rates-index .stat-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.p-user_rates-index .stat-categories .category {
+  display: inline-flex;
+  align-items: center;
+  height: auto;
+  padding: 2px 8px;
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-label-small-size);
+  line-height: 18px;
+  text-decoration: none;
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.p-user_rates-index .stat-categories .category:hover {
+  background-color: var(--md-state-on-surface-hover);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.p-user_rates-index .stat-categories .category.active {
+  background-color: var(--md-sys-color-secondary-container);
+  border-color: transparent;
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 500;
+}
+
+/* Таблицы (.b-table и .list-lines) — MD3 Data Table */
+.b-table {
+  color: var(--md-sys-color-on-surface);
+  border-collapse: collapse;
+}
+
+.b-table th,
+.p-user_rates-index .l-content .order-control {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+  transition: color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.p-user_rates-index .l-content .order-control:hover {
+  background-color: var(--md-state-on-surface-hover);
+  color: var(--md-sys-color-on-surface);
+}
+
+.p-user_rates-index .l-content .order-control.active {
+  color: var(--md-sys-color-primary);
+}
+
+.b-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line);
+}
+
+.b-table tr.border {
+  border-color: var(--md-sys-color-outline-variant);
+}
+
+.p-user_rates-index .list-lines .selectable {
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.p-user_rates-index .list-lines .selectable:hover {
+  background-color: var(--md-state-on-surface-hover);
+}
+
+.p-user_rates-index .list-lines tr .index {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-medium-size);
+}
+
+.p-user_rates-index .list-lines tr .name a {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.p-user_rates-index .list-lines tr .name a:hover {
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.p-user_rates-index .list-lines tr td .rate-text,
+.p-user_rates-index .list-lines tr td .episodes_total {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+.p-user_rates-index .list-lines tr td .anime-status,
+.p-user_rates-index .list-lines tr td .anime-remove {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.p-user_rates-index .list-lines tr td .anime-status:hover {
+  color: var(--md-sys-color-primary);
+}
+
+.p-user_rates-index .list-lines tr td .anime-remove:hover {
+  color: var(--md-sys-color-error);
+}
+
+/* Статус-бейджи внутри строк списка (анонс, онгоинг, пересмотры) */
+.p-user_rates-index .list-lines tr td .anons,
+.p-user_rates-index .list-lines tr td .ongoing,
+.p-user_rates-index .list-lines tr td .rewatches:not(:empty) {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  margin-left: 6px;
+  border-radius: var(--md-sys-shape-corner-small);
+  font-size: var(--md-sys-typescale-label-small-size);
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.p-user_rates-index .list-lines tr td .anons {
+  background-color: var(--shiki-status-on-hold-container);
+  color: var(--shiki-status-on-on-hold-container);
+}
+
+.p-user_rates-index .list-lines tr td .ongoing {
+  background-color: var(--shiki-status-watching-container);
+  color: var(--shiki-status-on-watching-container);
+}
+
+.p-user_rates-index .list-lines tr td .rewatches:not(:empty) {
+  background-color: var(--shiki-status-rewatching-container);
+  color: var(--shiki-status-on-rewatching-container);
+}
+
+/* Встроенная форма редактирования строки списка */
+.p-user_rates-index .list-lines tr.edit-form form {
+  padding: var(--md-space-4);
+  margin: var(--md-space-2) 0;
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+
+/* Итоговая строка под группой списка (.summary.lines) */
+.p-user_rates-index .list-groups .summary.lines {
+  padding: var(--md-space-2) var(--md-space-3);
+  margin-top: var(--md-space-2);
+  background-color: var(--md-sys-color-surface-container-low);
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+.p-user_rates-index .list-groups .summary.lines .stat-value {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 500;
+}
+
+/* Плиточный режим списка (.list-posters) */
+.p-user_rates-index .list-posters .user_rate > .text {
+  padding: var(--md-space-2);
+  background-color: var(--md-sys-color-surface-container-high);
+  border-radius: 0 0 var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium);
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+/* --------------------------------------------------------------------------
+   5. СРАВНЕНИЕ СПИСКОВ (.p-userlist_comparer) И НАСТРОЙКИ (.p-profiles-edit)
+   -------------------------------------------------------------------------- */
+.p-userlist_comparer .comparer table .selectable:hover {
+  background-color: var(--md-state-on-surface-hover);
+}
+
+.p-userlist_comparer .comparer table .name a {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 500;
+}
+
+.p-userlist_comparer .comparer table .name a:hover {
+  color: var(--md-sys-color-primary);
+}
+
+.p-userlist_comparer .comparer table .exact-same,
+.p-userlist_comparer .legend .exact-same {
+  background-color: var(--shiki-status-completed-container);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  color: var(--shiki-status-on-completed-container);
+}
+
+.p-userlist_comparer .comparer table .almost-same,
+.p-userlist_comparer .legend .almost-same {
+  background-color: var(--shiki-status-watching-container);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  color: var(--shiki-status-on-watching-container);
+}
+
+.p-userlist_comparer .comparer table .slightly-difr,
+.p-userlist_comparer .legend .slightly-difr {
+  background-color: var(--shiki-status-on-hold-container);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  color: var(--shiki-status-on-on-hold-container);
+}
+
+.p-userlist_comparer .comparer table .abslt-difr,
+.p-userlist_comparer .legend .abslt-difr {
+  background-color: var(--md-sys-color-error-container);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  color: var(--md-sys-color-on-error-container);
+}
+
+/* Настройки профиля (.p-profiles-edit) */
+.p-profiles-edit .account .change-password a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 16px;
+  background-color: var(--md-sys-color-secondary-container);
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-secondary-container);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  text-decoration: none;
+}
+
+.p-profiles-edit .account .change-password a:hover {
+  background-image: linear-gradient(
+    var(--md-state-on-secondary-container-hover),
+    var(--md-state-on-secondary-container-hover)
+  );
+  text-decoration: none;
+}
+
+.p-profiles-edit .list .profile-action a:not(.b-button) {
+  padding: 4px 10px;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-primary);
+}
+
+.p-profiles-edit .list .profile-action a:not(.b-button):hover {
+  background-color: var(--md-state-primary-hover);
+  text-decoration: none;
+}

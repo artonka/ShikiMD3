@@ -1,0 +1,131 @@
+/* ==========================================================================
+   ShikiMD3 — Светлая тема (отдельный подключаемый файл)
+   Seed-цвет: #6750A4 (Material Design 3 Baseline Light)
+   Подключать ПОСЛЕ 01-tokens.css (или в конце пользовательского CSS).
+   Все пары текст/фон проверены на соответствие WCAG AA (контраст >= 4.5:1).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* --- Основные акценты (Primary) --- */
+  --md-sys-color-primary: #6750A4;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #EADDFF;
+  --md-sys-color-on-primary-container: #21005D;
+
+  /* --- Вторичные акценты (Secondary) --- */
+  --md-sys-color-secondary: #625B71;
+  --md-sys-color-on-secondary: #FFFFFF;
+  --md-sys-color-secondary-container: #E8DEF8;
+  --md-sys-color-on-secondary-container: #1D192B;
+
+  /* --- Третичные акценты (Tertiary) --- */
+  --md-sys-color-tertiary: #7D5260;
+  --md-sys-color-on-tertiary: #FFFFFF;
+  --md-sys-color-tertiary-container: #FFD8E4;
+  --md-sys-color-on-tertiary-container: #31111D;
+
+  /* --- Ошибки (Error) --- */
+  --md-sys-color-error: #B3261E;
+  --md-sys-color-on-error: #FFFFFF;
+  --md-sys-color-error-container: #F9DEDC;
+  --md-sys-color-on-error-container: #410E0B;
+
+  /* --- Иерархия поверхностей (Surface & Surface Containers) --- */
+  --md-sys-color-surface: #FEF7FF;
+  --md-sys-color-surface-dim: #DED8E1;
+  --md-sys-color-surface-bright: #FEF7FF;
+  --md-sys-color-surface-container-lowest: #FFFFFF;
+  --md-sys-color-surface-container-low: #F7F2FA;
+  --md-sys-color-surface-container: #F3EDF7;
+  --md-sys-color-surface-container-high: #ECE6F0;
+  --md-sys-color-surface-container-highest: #E6E0E9;
+
+  /* --- Текст и иконки на поверхностях (On-Surface) --- */
+  --md-sys-color-on-surface: #1D1B20;
+  --md-sys-color-on-surface-variant: #49454F;
+
+  /* --- Контуры и разделители (Outline) --- */
+  --md-sys-color-outline: #79747E;
+  --md-sys-color-outline-variant: #CAC4D0;
+
+  /* --- Инверсные роли --- */
+  --md-sys-color-inverse-surface: #322F35;
+  --md-sys-color-inverse-on-surface: #F5EFF7;
+  --md-sys-color-inverse-primary: #D0BCFF;
+
+  /* --- Затемнение модальных окон и цвет тени --- */
+  --md-sys-color-scrim: rgba(0, 0, 0, 0.36);
+  --md-sys-color-shadow: #000000;
+
+  /* --- Полупрозрачные слои состояний (State Layers: 8% / 12% / 12% / 16%) --- */
+  --md-state-on-surface-hover: rgba(29, 27, 32, 0.08);
+  --md-state-on-surface-focus: rgba(29, 27, 32, 0.12);
+  --md-state-on-surface-pressed: rgba(29, 27, 32, 0.12);
+  --md-state-on-surface-dragged: rgba(29, 27, 32, 0.16);
+
+  --md-state-primary-hover: rgba(103, 80, 164, 0.08);
+  --md-state-primary-focus: rgba(103, 80, 164, 0.12);
+  --md-state-primary-pressed: rgba(103, 80, 164, 0.12);
+
+  --md-state-on-primary-hover: rgba(255, 255, 255, 0.08);
+  --md-state-on-primary-focus: rgba(255, 255, 255, 0.12);
+  --md-state-on-primary-pressed: rgba(255, 255, 255, 0.12);
+
+  --md-state-on-primary-container-hover: rgba(33, 0, 93, 0.08);
+  --md-state-on-primary-container-focus: rgba(33, 0, 93, 0.12);
+  --md-state-on-primary-container-pressed: rgba(33, 0, 93, 0.12);
+
+  --md-state-on-secondary-container-hover: rgba(29, 25, 43, 0.08);
+  --md-state-on-secondary-container-focus: rgba(29, 25, 43, 0.12);
+  --md-state-on-secondary-container-pressed: rgba(29, 25, 43, 0.12);
+
+  --md-state-error-hover: rgba(179, 38, 30, 0.08);
+  --md-state-error-focus: rgba(179, 38, 30, 0.12);
+  --md-state-error-pressed: rgba(179, 38, 30, 0.12);
+
+  /* --- Состояние disabled по спецификации MD3 --- */
+  --md-state-disabled-content: rgba(29, 27, 32, 0.38);
+  --md-state-disabled-container: rgba(29, 27, 32, 0.12);
+
+  /* --- Семантические статусы списков и бейджей Shikimori --- */
+  --shiki-status-watching: #0061A4;
+  --shiki-status-watching-container: #D1E4FF;
+  --shiki-status-on-watching-container: #001D36;
+
+  --shiki-status-completed: #3B6926;
+  --shiki-status-completed-container: #C1F0A2;
+  --shiki-status-on-completed-container: #0A2000;
+
+  --shiki-status-planned: #6750A4;
+  --shiki-status-planned-container: #EADDFF;
+  --shiki-status-on-planned-container: #21005D;
+
+  --shiki-status-on-hold: #79590C;
+  --shiki-status-on-hold-container: #FFDEA1;
+  --shiki-status-on-on-hold-container: #261900;
+
+  --shiki-status-dropped: #B3261E;
+  --shiki-status-dropped-container: #F9DEDC;
+  --shiki-status-on-dropped-container: #410E0B;
+
+  --shiki-status-rewatching: #006A6A;
+  --shiki-status-rewatching-container: #9CF1F0;
+  --shiki-status-on-rewatching-container: #002020;
+
+  /* --- Маркеры комментариев/форума --- */
+  --shiki-marker-offtop: #7D5260;
+  --shiki-marker-offtop-bg: rgba(125, 82, 96, 0.12);
+  --shiki-marker-new: #0061A4;
+  --shiki-marker-new-bg: rgba(0, 97, 164, 0.12);
+
+  /* --- Лёгкие тени для светлой темы --- */
+  --md-sys-elevation-0: none;
+  --md-sys-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.14), 0 1px 3px 1px rgba(0, 0, 0, 0.08);
+  --md-sys-elevation-2: 0 1px 2px rgba(0, 0, 0, 0.16), 0 2px 6px 2px rgba(0, 0, 0, 0.09);
+  --md-sys-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.10), 0 1px 3px rgba(0, 0, 0, 0.18);
+
+  /* --- Перекрашивание белого SVG-логотипа Shikimori под светлую шапку --- */
+  --shiki-logo-filter: brightness(0) opacity(0.88);
+}

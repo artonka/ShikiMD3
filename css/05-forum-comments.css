@@ -1,0 +1,1257 @@
+/* ==========================================================================
+   ShikiMD3 — Этап 5: Форум, новости, комментарии, BB-коды, редактор и диалоги
+   Все цвета и размеры берутся из токенов MD3 (01-tokens.css / theme-light.css).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Заголовок форума и навигация по разделам (.p-topics, .b-forums)
+   -------------------------------------------------------------------------- */
+.p-topics header.head h1 a.reload {
+  color: var(--md-sys-color-on-surface-variant);
+  border-color: var(--md-sys-color-outline-variant);
+  transition:
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.p-topics header.head h1 a.reload:hover {
+  color: var(--md-sys-color-primary);
+}
+
+/* Блок разделов форума в боковой панели */
+.p-topics .l-menu .b-forums,
+.p-topics .l-menu .block2 {
+  padding: var(--md-space-3) var(--md-space-4);
+  margin-bottom: var(--md-space-4);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+
+.p-topics .l-menu .block2 .subheadline {
+  margin-bottom: var(--md-space-2);
+}
+
+.b-forums {
+  margin-bottom: var(--md-space-3);
+  line-height: var(--md-sys-typescale-body-medium-line);
+}
+
+.b-forums .forum {
+  position: relative;
+  min-height: 32px;
+  padding: 4px var(--md-space-2);
+  margin: 2px 0;
+  border-radius: var(--md-sys-shape-corner-small);
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-forums .forum:hover {
+  background-color: var(--md-state-on-surface-hover);
+}
+
+.b-forums .forum:active {
+  background-color: var(--md-state-on-surface-pressed);
+}
+
+.b-forums .forum .link-with-input .link {
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-forums .forum:hover .link-with-input .link,
+.b-forums .forum .link-with-input .link:hover {
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.b-forums .forum input:checked + .link {
+  color: var(--md-sys-color-primary);
+}
+
+.b-forums .forum .topics {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-small-size);
+  line-height: var(--md-sys-typescale-label-small-line);
+}
+
+.b-forums .reload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 36px;
+  margin-top: var(--md-space-2);
+  padding: 0 var(--md-space-4);
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border: none;
+  border-radius: var(--md-sys-shape-corner-full);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  text-decoration: none;
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-forums .reload:hover {
+  background-image: linear-gradient(
+    var(--md-state-on-secondary-container-hover),
+    var(--md-state-on-secondary-container-hover)
+  );
+  color: var(--md-sys-color-on-secondary-container);
+  text-decoration: none;
+}
+
+/* Боковые списки форума: клубы, прикреплённое, рецензии, календарь, турниры */
+.p-topics .l-menu .clubs .entry,
+.p-topics .l-menu .sticky-topics .topic,
+.p-topics .l-menu .reviews .entry,
+.p-topics .l-menu .calendar .entry,
+.p-topics .l-menu .contests .contest {
+  padding: var(--md-space-2);
+  margin: 0 calc(var(--md-space-2) * -1);
+  border: none;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.p-topics .l-menu .clubs .entry:last-child,
+.p-topics .l-menu .sticky-topics .topic:last-child,
+.p-topics .l-menu .reviews .entry:last-child,
+.p-topics .l-menu .calendar .entry:last-child,
+.p-topics .l-menu .contests .contest:last-child {
+  border-bottom: none;
+}
+
+.p-topics .l-menu .clubs .entry:hover,
+.p-topics .l-menu .sticky-topics .topic:hover,
+.p-topics .l-menu .reviews .entry:hover,
+.p-topics .l-menu .calendar .entry:hover,
+.p-topics .l-menu .contests .contest:hover {
+  background-color: var(--md-state-on-surface-hover);
+}
+
+.p-topics .l-menu .clubs .entry .title,
+.p-topics .l-menu .sticky-topics .topic .title,
+.p-topics .l-menu .reviews .entry .title,
+.p-topics .l-menu .calendar .entry .title {
+  color: var(--md-sys-color-on-surface);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.p-topics .l-menu .clubs .entry:hover .title,
+.p-topics .l-menu .sticky-topics .topic:hover .title,
+.p-topics .l-menu .reviews .entry:hover .title,
+.p-topics .l-menu .calendar .entry:hover .title {
+  color: var(--md-sys-color-primary);
+}
+
+.p-topics .l-menu .clubs .entry .misc,
+.p-topics .l-menu .sticky-topics .topic .notice,
+.p-topics .l-menu .sticked-topics .topic .notice,
+.p-topics .l-menu .reviews .entry .misc,
+.p-topics .l-menu .calendar .entry .misc,
+.p-topics .l-menu .contests .contest .notice {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line);
+}
+
+.p-topics .l-menu .clubs .entry img,
+.p-topics .l-menu .reviews .entry img {
+  border-radius: var(--md-sys-shape-corner-small);
+}
+
+/* --------------------------------------------------------------------------
+   2. Топики и превью тем на форуме (.b-topic, .b-topic-preview, .b-status-line)
+   -------------------------------------------------------------------------- */
+/* Контейнер топика: на странице темы (.p-topics-show) он оборачивает также .b-comments,
+   поэтому карточкой оформляем превью, свёрнутые топики и тело открытого топика (.inner). */
+.b-topic {
+  border-top: none !important;
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-topic.b-topic-preview,
+.b-topic.b-topic-minified,
+.p-topics-show .b-topic > .inner {
+  padding: var(--md-space-4);
+  margin: 0 0 var(--md-space-3);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  color: var(--md-sys-color-on-surface);
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-topic.b-topic-preview:hover,
+.b-topic.b-topic-minified:hover {
+  background-color: var(--md-sys-color-surface-container);
+  border-color: var(--md-sys-color-outline);
+}
+
+.b-topic.b-topic-preview > .inner,
+.b-topic.b-topic-minified > .inner {
+  padding: 0;
+}
+
+.b-topic > .inner header {
+  margin-bottom: var(--md-space-2);
+}
+
+.b-topic > .inner header .poster img,
+.b-topic > .inner header img {
+  border-radius: var(--md-sys-shape-corner-small);
+}
+
+.b-topic > .inner header .name-date a.name,
+.b-topic > .inner header .topic-title,
+.b-topic > .inner header a.topic-title {
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+  line-height: var(--md-sys-typescale-title-medium-line);
+  text-decoration: none;
+  transition:
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-topic > .inner header .name-date a.name:hover,
+.b-topic > .inner header .topic-title:hover,
+.b-topic > .inner header a.topic-title:hover {
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.b-topic > .inner header .name-date .time,
+.b-topic > .inner header .name-date .time time {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line);
+}
+
+.b-topic > .inner .body {
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.b-topic > .inner .was_updated {
+  margin-top: var(--md-space-2);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+/* Статус-строка топика (.b-status-line) */
+.b-status-line,
+.b-topic-minified > .inner .status-line,
+.b-topic-preview > .inner .status-line {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line);
+}
+
+.b-status-line .section,
+.b-status-line .section time,
+.b-status-line .section .comments,
+.b-status-line .section .collection-size,
+.b-status-line .section .is-pinned {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-status-line .section a,
+.b-status-line .section .author a {
+  color: var(--md-sys-color-primary);
+}
+
+.b-status-line .section.main .comments::before,
+.b-status-line .section.created_at time::before,
+.b-status-line .section.changed_at time::before,
+.b-status-line .section.main .collection-size::before,
+.b-status-line .section.main .is-pinned::before,
+.b-topic-minified > .inner .status-line .additional .comments::before,
+.b-topic-minified > .inner .status-line .time.changed_at::before {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-topic-minified > .inner .status-line .additional {
+  border-color: var(--md-sys-color-outline-variant);
+}
+
+.b-review-topic .review-votes_count {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+/* Голосование за полезность отзыва / новости (.b-footer_vote, .footer-vote) */
+.b-footer_vote,
+.b-topic .footer-vote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-space-2);
+  padding: var(--md-space-3) var(--md-space-4);
+  margin-top: var(--md-space-4);
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-footer_vote .notice,
+.b-topic .footer-vote .notice {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-medium-size);
+}
+
+.b-footer_vote .vote-group .vote,
+.b-topic .footer-vote .vote-group .vote {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 var(--md-space-3);
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  cursor: pointer;
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-footer_vote .vote-group .vote span {
+  border: none;
+  color: inherit;
+}
+
+.b-footer_vote .vote-group .vote.yes:hover,
+.b-footer_vote .vote-group .vote.yes.selected,
+.b-topic .footer-vote .vote-group .vote.yes:hover,
+.b-topic .footer-vote .vote-group .vote.yes.selected {
+  background-color: var(--shiki-status-completed-container);
+  color: var(--shiki-status-on-completed-container);
+  border-color: var(--shiki-status-completed);
+}
+
+.b-footer_vote .vote-group .vote.no:hover,
+.b-footer_vote .vote-group .vote.no.selected,
+.b-topic .footer-vote .vote-group .vote.no:hover,
+.b-topic .footer-vote .vote-group .vote.no.selected {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+  border-color: var(--md-sys-color-error);
+}
+
+/* --------------------------------------------------------------------------
+   3. Новости на главной и в ленте (.b-news_wall-topic, .b-news_line-topic)
+      Исправляет нечитаемый тёмно-синий цвет заголовков в тёмной теме.
+   -------------------------------------------------------------------------- */
+.b-news_wall-topic > a[href] {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  overflow: hidden;
+  color: var(--md-sys-color-on-surface);
+  text-decoration: none;
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-news_wall-topic > a[href]:hover {
+  background-color: var(--md-sys-color-surface-container);
+  border-color: var(--md-sys-color-outline);
+  text-decoration: none;
+}
+
+.b-news_wall-topic > a[href]:active {
+  background-color: var(--md-sys-color-surface-container-high);
+}
+
+.b-news_wall-topic .poster {
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.b-news_wall-topic .title {
+  padding: var(--md-space-2) var(--md-space-3) var(--md-space-3);
+  color: var(--md-sys-color-on-surface) !important;
+  font-size: var(--md-sys-typescale-title-small-size);
+  font-weight: var(--md-sys-typescale-title-small-weight);
+  line-height: var(--md-sys-typescale-title-small-line);
+  transition:
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-news_wall-topic > a[href]:hover .title {
+  color: var(--md-sys-color-primary) !important;
+}
+
+.b-news_wall-topic .status-line {
+  padding: var(--md-space-2) var(--md-space-3) 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+.b-news_wall-topic .status-line time,
+.b-news_wall-topic .status-line .comments,
+.b-news_wall-topic .status-line .is-pinned {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Строчные новости (.b-news_line-topic) */
+.b-news_line-topic > a[href] {
+  padding: var(--md-space-2) var(--md-space-3);
+  margin-bottom: var(--md-space-2);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface);
+  text-decoration: none;
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-news_line-topic > a[href]:hover {
+  background-color: var(--md-sys-color-surface-container);
+  border-color: var(--md-sys-color-outline);
+  text-decoration: none;
+}
+
+.b-news_line-topic .title {
+  color: var(--md-sys-color-on-surface) !important;
+  font-size: var(--md-sys-typescale-body-medium-size);
+  font-weight: 500;
+}
+
+.b-news_line-topic > a[href]:hover .title {
+  color: var(--md-sys-color-primary) !important;
+}
+
+.b-news_line-topic .status-line,
+.b-news_line-topic .status-line time,
+.b-news_line-topic .status-line .comments {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+.b-news_line-topic .status-line .author img {
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.p-dashboards-show .cc-news .c-news_topics .b-topic,
+.p-dashboards-show .cc-news .c-generated_news .b-topic {
+  padding: var(--md-space-3);
+  margin: var(--md-space-2) 0;
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+
+/* --------------------------------------------------------------------------
+   4. Комментарии, упоминания, ответы и загрузчики (.b-comments, .b-comment)
+   -------------------------------------------------------------------------- */
+.b-comments {
+  color: var(--md-sys-color-on-surface);
+  line-height: 1.55;
+}
+
+.b-comment {
+  position: relative;
+  padding: var(--md-space-3) var(--md-space-4);
+  margin: 0 0 var(--md-space-2);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+/* Внутри превью топика на форуме комментарии разделяются тонкой линией без вложенных рамок */
+.b-topic-preview .b-comment {
+  padding: var(--md-space-3) 0;
+  margin: 0;
+  background-color: transparent;
+  border: none;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 0;
+}
+
+/* Внутри тултипа комментарий без рамки и лишних отступов */
+.tooltip .b-comment,
+.tooltip-details .b-comment {
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.b-comment > .inner {
+  padding: 0;
+}
+
+.b-comment > .inner header {
+  min-height: 36px;
+  margin-bottom: var(--md-space-1);
+}
+
+.b-comment > .inner header img,
+.b-message > .inner header img,
+.b-dialog > .inner header img {
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-surface-container-high);
+}
+
+.b-comment > .inner header .name-date a.name,
+.b-comment > .inner .name-date .name,
+.b-message > .inner header .name-date a.name,
+.b-dialog > .inner header .name-date a.name {
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-title-small-size);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-comment > .inner header .name-date a.name .normal,
+.b-message > .inner header .name-date a.name .normal,
+.b-dialog > .inner header .name-date a.name .normal {
+  color: inherit;
+}
+
+.b-comment > .inner header .name-date a.name:hover,
+.b-comment > .inner .name-date .name:hover,
+.b-message > .inner header .name-date a.name:hover,
+.b-dialog > .inner header .name-date a.name:hover {
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.b-comment > .inner header .name-date .time,
+.b-comment > .inner header .name-date .time time,
+.b-message > .inner header .name-date .time,
+.b-dialog > .inner header .name-date .time {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line);
+}
+
+.b-comment header .hash {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-comment header .hash:hover {
+  color: var(--md-sys-color-primary);
+}
+
+.b-comment > .inner .body,
+.b-comment > .inner div.body,
+.b-message > .inner .body,
+.b-dialog > .inner .body {
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.b-prgrph,
+.b-spoiler_prgrph {
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-comment > .inner .was_updated,
+.b-message > .inner .was_updated,
+.b-dialog > .inner .was_updated {
+  margin-top: var(--md-space-2);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+.b-comment > .inner .was_updated:hover,
+.b-message > .inner .was_updated:hover,
+.b-dialog > .inner .was_updated:hover {
+  color: var(--md-sys-color-primary);
+}
+
+.b-comment-info {
+  padding: var(--md-space-2) var(--md-space-3);
+  margin-bottom: var(--md-space-2);
+  background-color: var(--md-sys-color-surface-container);
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+/* Предупреждения/баны внутри комментария */
+.b-comment .inner .body .ban .resolution,
+.b-comment .inner .body .ban .resolution a,
+.b-message .inner .body .ban .resolution,
+.b-message .inner .body .ban .resolution a,
+.b-dialog .inner .body .ban .resolution,
+.b-dialog .inner .body .ban .resolution a {
+  color: var(--md-sys-color-error);
+}
+
+/* Кнопки действий комментария (цитировать, ответить, пожаловаться и т.д.) */
+.b-comment > .inner aside.buttons,
+.b-topic > .inner aside.buttons,
+.b-message > .inner aside.buttons,
+.b-dialog > .inner aside.buttons {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-comment > .inner aside.buttons > *,
+.b-topic > .inner aside.buttons > *,
+.b-message > .inner aside.buttons > *,
+.b-dialog > .inner aside.buttons > * {
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface-variant);
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-comment > .inner aside.buttons > *:hover,
+.b-topic > .inner aside.buttons > *:hover,
+.b-message > .inner aside.buttons > *:hover,
+.b-dialog > .inner aside.buttons > *:hover {
+  background-color: var(--md-state-on-surface-hover);
+  color: var(--md-sys-color-primary);
+}
+
+.aside-expanded.b-comment > .inner aside.buttons,
+.aside-expanded.b-topic > .inner aside.buttons,
+.aside-expanded.b-message > .inner aside.buttons,
+.aside-expanded.b-dialog > .inner aside.buttons {
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+
+/* Упоминания и блок ответов (.b-mention, .b-replies) */
+.b-mention,
+.b-mention s,
+.b-mention span {
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+  transition:
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-mention {
+  padding: 1px 4px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+}
+
+.b-mention:hover,
+.b-mention:hover s,
+.b-mention:hover span {
+  background-color: var(--md-state-primary-hover);
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.b-replies {
+  padding-top: var(--md-space-2);
+  margin-top: var(--md-space-2);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+/* Загрузчики, скрытие и раскрытие комментариев.
+   Свойство display не задаём, чтобы не ломать нативное скрытие неактивных кнопок. */
+.b-comments .comments-loader,
+.b-comments .comments-hider,
+.b-comments .comments-expander,
+.b-comments .faye-loader,
+.b-comments .messages-postloader,
+.b-forum .faye-loader,
+.b-topic .faye-loader,
+.collapsed,
+.collapsed + .spoiler .hide-expanded {
+  padding: var(--md-space-2) var(--md-space-4);
+  margin: var(--md-space-2) 0;
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border: none;
+  border-radius: var(--md-sys-shape-corner-full);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-comments .comments-loader:hover,
+.b-comments .comments-hider:hover,
+.b-comments .comments-expander:hover,
+.b-comments .faye-loader:hover,
+.b-comments .messages-postloader:hover,
+.b-forum .faye-loader:hover,
+.b-topic .faye-loader:hover,
+.collapsed:hover,
+.collapsed + .spoiler .hide-expanded:hover {
+  background-image: linear-gradient(
+    var(--md-state-on-secondary-container-hover),
+    var(--md-state-on-secondary-container-hover)
+  );
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.b-comments .comments-loader:active,
+.b-comments .comments-hider:active,
+.b-comments .comments-expander:active,
+.b-comments .faye-loader:active,
+.b-comments .messages-postloader:active,
+.collapsed:active,
+.collapsed + .spoiler .hide-expanded:active {
+  background-image: linear-gradient(
+    var(--md-state-on-secondary-container-pressed),
+    var(--md-state-on-secondary-container-pressed)
+  );
+}
+
+.b-comments .comments-collapser {
+  color: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+}
+
+.b-comments .comments-collapser:hover {
+  background-color: var(--md-state-primary-hover);
+  color: var(--md-sys-color-primary);
+}
+
+.b-comments .comments-loaded,
+.b-message .comments-loaded {
+  border-bottom-color: var(--md-sys-color-outline-variant);
+}
+
+/* Плавающий счётчик новых комментариев */
+.b-comments-notifier {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-radius: var(--md-sys-shape-corner-full);
+  box-shadow: var(--md-sys-elevation-2);
+}
+
+/* Ограничитель высоты длинных комментариев/топиков (.b-height_shortener) */
+.b-height_shortener .shade {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--md-sys-color-surface-container-low) 92%
+  ) !important;
+}
+
+.b-height_shortener .expand {
+  color: var(--md-sys-color-primary);
+}
+
+.b-height_shortener .expand span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px var(--md-space-3);
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-full);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-height_shortener .expand:hover span {
+  background-image: linear-gradient(
+    var(--md-state-primary-hover),
+    var(--md-state-primary-hover)
+  );
+}
+
+/* --------------------------------------------------------------------------
+   5. Маркеры комментариев и топиков
+      Нативно текст рендерится в ::before через content: attr(data-text).
+   -------------------------------------------------------------------------- */
+body[data-locale] .b-new_marker,
+body[data-locale] .b-offtopic_marker,
+body[data-locale] .b-summary_marker,
+body[data-locale] .b-spoiler_marker,
+body[data-locale] .b-abuse_marker,
+body[data-locale] .b-broadcast_marker {
+  border-radius: var(--md-sys-shape-corner-small);
+  font-size: var(--md-sys-typescale-label-small-size);
+  font-weight: var(--md-sys-typescale-label-small-weight);
+  line-height: 1.4;
+}
+
+body[data-locale] .b-new_marker::before,
+body[data-locale] .b-offtopic_marker::before,
+body[data-locale] .b-summary_marker::before,
+body[data-locale] .b-spoiler_marker::before,
+body[data-locale] .b-abuse_marker::before,
+body[data-locale] .b-broadcast_marker::before {
+  padding: 2px 8px;
+  border-radius: var(--md-sys-shape-corner-small);
+  border: 1px solid transparent;
+  font-size: var(--md-sys-typescale-label-small-size);
+  font-weight: var(--md-sys-typescale-label-small-weight);
+  line-height: 1.4;
+}
+
+body[data-locale] .b-new_marker::before {
+  background-color: var(--shiki-marker-new-bg);
+  color: var(--shiki-marker-new);
+  border-color: var(--shiki-marker-new);
+}
+
+body[data-locale] .b-offtopic_marker::before,
+body[data-locale] .b-offtopic_marker.active::before {
+  background-color: var(--shiki-marker-offtop-bg);
+  color: var(--shiki-marker-offtop);
+  border-color: var(--shiki-marker-offtop);
+}
+
+body[data-locale] .b-offtopic_marker.off::before,
+body[data-locale] .b-offtopic_marker.active.off::before {
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  border-color: var(--md-sys-color-outline-variant);
+}
+
+body[data-locale] .b-summary_marker::before {
+  background-color: var(--shiki-status-completed-container);
+  color: var(--shiki-status-on-completed-container);
+  border-color: var(--shiki-status-completed);
+}
+
+body[data-locale] .b-spoiler_marker::before {
+  background-color: var(--shiki-status-on-hold-container);
+  color: var(--shiki-status-on-on-hold-container);
+  border-color: var(--shiki-status-on-hold);
+}
+
+body[data-locale] .b-abuse_marker::before {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+  border-color: var(--md-sys-color-error);
+}
+
+body[data-locale] .b-broadcast_marker::before {
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+  border-color: var(--md-sys-color-tertiary);
+}
+
+/* --------------------------------------------------------------------------
+   6. BB-коды: цитаты, спойлеры, код, опросы
+   -------------------------------------------------------------------------- */
+
+/* Цитаты (.b-quote, .b-quote-v2) */
+.b-quote,
+.b-quote-v2 {
+  padding: var(--md-space-3) var(--md-space-4);
+  margin: var(--md-space-2) 0;
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-left: 3px solid var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-small);
+  font-style: normal;
+}
+
+/* Вложенные цитаты получают более глубокую поверхность */
+.b-quote .b-quote,
+.b-quote-v2 .b-quote-v2,
+.b-quote .b-quote-v2,
+.b-quote-v2 .b-quote {
+  background-color: var(--md-sys-color-surface-container);
+  border-left-color: var(--md-sys-color-secondary);
+}
+
+.b-quote .quoteable,
+.b-quote-v2 .quoteable {
+  margin-bottom: var(--md-space-1);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+}
+
+.b-quote .quoteable::before,
+.b-quote-v2::before {
+  color: var(--md-sys-color-primary);
+}
+
+.b-quote .quoteable img,
+.b-quote-v2 .quoteable img {
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+/* Инлайн-спойлер (.b-spoiler) */
+.b-spoiler label {
+  display: inline-block;
+  padding: 1px 8px;
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-primary);
+  border: 1px dashed var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-small);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  cursor: pointer;
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-spoiler label:hover {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-color: var(--md-sys-color-primary);
+}
+
+.b-spoiler .content .before,
+.b-spoiler .content .after {
+  color: var(--md-sys-color-primary);
+}
+
+/* Блочный спойлер (.b-spoiler_block) */
+.b-spoiler_block {
+  margin: var(--md-space-2) 0;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  overflow: hidden;
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.b-spoiler_block > span {
+  display: block;
+  padding: var(--md-space-2) var(--md-space-3);
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-primary);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  cursor: pointer;
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-spoiler_block > span:hover {
+  background-image: linear-gradient(
+    var(--md-state-primary-hover),
+    var(--md-state-primary-hover)
+  );
+}
+
+.b-spoiler_block > div {
+  padding: var(--md-space-3);
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+/* Код (инлайн и блок) */
+code.b-code_inline {
+  padding: 2px 6px;
+  background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  font-family: var(--md-sys-typescale-font-mono);
+  font-size: 0.85em;
+}
+
+.b-code-v2 {
+  padding: var(--md-space-3) var(--md-space-4);
+  margin: var(--md-space-2) 0;
+  background-color: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  font-family: var(--md-sys-typescale-font-mono);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+/* Опросы (.b-poll) */
+.b-poll {
+  padding: var(--md-space-4);
+  margin: var(--md-space-3) 0;
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-poll .poll-variant label,
+.b-spoiler .b-poll label {
+  background: transparent;
+  border: none;
+  color: var(--md-sys-color-on-surface);
+  font-weight: 400;
+}
+
+.b-poll .poll-actions .vote {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border: none;
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.b-poll .poll-actions .abstain {
+  background-color: transparent;
+  color: var(--md-sys-color-primary);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+/* --------------------------------------------------------------------------
+   7. Редактор комментариев и тем (.b-shiki_editor, .b-shiki_editor-v2)
+   -------------------------------------------------------------------------- */
+.b-shiki_editor,
+.b-shiki_editor-v2 {
+  padding: var(--md-space-4);
+  margin: var(--md-space-3) 0;
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-large);
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-shiki_editor aside.buttons,
+.b-shiki_editor .editor-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: var(--md-space-2);
+  margin-bottom: var(--md-space-2);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.b-shiki_editor aside.buttons > *,
+.b-shiki_editor .editor-controls .b-tooltipped {
+  color: var(--md-sys-color-on-surface-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-shiki_editor aside.buttons > *:hover,
+.b-shiki_editor .editor-controls .b-tooltipped:hover {
+  background-color: var(--md-state-on-surface-hover);
+  color: var(--md-sys-color-primary);
+}
+
+.b-shiki_editor .body .editor textarea,
+.editor textarea.b-comment,
+.editor textarea.b-message {
+  width: 100%;
+  min-height: 112px;
+  padding: var(--md-space-3);
+  background-color: var(--md-sys-color-surface-container-highest) !important;
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-medium);
+  font-family: var(--md-sys-typescale-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: 1.5;
+  transition:
+    border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-shiki_editor .body .editor textarea:focus,
+.editor textarea.b-comment:focus,
+.editor textarea.b-message:focus {
+  border-color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -1px;
+}
+
+.b-shiki_editor .body .preview {
+  padding: var(--md-space-3);
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-shiki_editor.previewed .body .preview .b-comment,
+.b-shiki_editor.previewed .body .preview .b-message {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Всплывающие панели вставки ссылок/картинок/цитат в редакторе */
+.b-shiki_editor .links,
+.b-shiki_editor .images,
+.b-shiki_editor .quotes,
+.b-shiki_editor .upload {
+  padding: var(--md-space-3);
+  margin-bottom: var(--md-space-2);
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+}
+
+.b-shiki_editor .links .b-button.ok,
+.b-shiki_editor .images .b-button.ok,
+.b-shiki_editor .quotes .b-button.ok,
+.b-shiki_editor .upload .b-button.ok {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.b-shiki_editor footer {
+  padding-top: var(--md-space-2);
+}
+
+.b-shiki_editor footer .about-bb_codes {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+.b-shiki_editor footer .about-bb_codes:hover {
+  color: var(--md-sys-color-primary);
+}
+
+.b-shiki_editor footer .cancel,
+.b-shiki_editor footer .unpreview,
+.b-shiki_editor footer .preview,
+.b-shiki_editor footer .hide,
+.b-shiki_editor-v2 .hide,
+.b-topic-preview > .editor-container .hide {
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+/* --------------------------------------------------------------------------
+   8. Диалоги и личные сообщения (.p-dialogs, .p-messages, .b-dialog, .b-message)
+   -------------------------------------------------------------------------- */
+.b-dialog,
+.b-message {
+  position: relative;
+  padding: var(--md-space-3) var(--md-space-4);
+  margin: 0 0 var(--md-space-2);
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  color: var(--md-sys-color-on-surface);
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-dialog:hover {
+  background-color: var(--md-sys-color-surface-container);
+  border-color: var(--md-sys-color-outline);
+}
+
+/* Вложенное последнее сообщение внутри карточки диалога */
+.b-dialog .b-message {
+  padding: var(--md-space-2) 0 0;
+  margin: var(--md-space-2) 0 0;
+  background-color: transparent;
+  border: none;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 0;
+}
+
+.b-dialog .to_dialog {
+  color: var(--md-sys-color-primary);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  text-decoration: none;
+}
+
+.b-dialog .to_dialog:hover {
+  color: var(--md-sys-color-primary);
+  text-decoration: underline;
+}
+
+.b-message header .broadcast-by {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+.tooltip .b-message,
+.tooltip-details .b-message {
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+  border: none;
+}
+
+/* Вкладки и массовые действия в сообщениях/диалогах */
+.p-dialogs .b-options-floated,
+.p-messages .b-options-floated {
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  margin-bottom: var(--md-space-3);
+}
+
+.p-dialogs .b-options-floated > a,
+.p-messages .b-options-floated > a {
+  color: var(--md-sys-color-on-surface-variant);
+  border-radius: var(--md-sys-shape-corner-small) var(--md-sys-shape-corner-small) 0 0;
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.p-dialogs .b-options-floated > a:hover,
+.p-messages .b-options-floated > a:hover {
+  background-color: var(--md-state-on-surface-hover);
+  color: var(--md-sys-color-on-surface);
+  text-decoration: none;
+}
+
+.p-dialogs .b-options-floated > a.selected,
+.p-messages .b-options-floated > a.selected {
+  color: var(--md-sys-color-primary);
+  border-bottom: 2px solid var(--md-sys-color-primary);
+}
+
+.p-dialogs .misc-links > a,
+.p-messages .mass-actions .action a {
+  color: var(--md-sys-color-on-surface-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.p-dialogs .misc-links > a:hover,
+.p-messages .mass-actions .action a:hover {
+  background-color: var(--md-state-on-surface-hover);
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+}

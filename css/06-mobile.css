@@ -1,0 +1,540 @@
+/* ==========================================================================
+   ShikiMD3 — Этап 6: Мобильная и планшетная адаптация (@media)
+   Брейкпоинты синхронизированы с нативной сеткой Shikimori:
+   1024px (планшеты/меню) -> 959px (боковая панель) -> 767px (смартфоны) -> 480px (узкие экраны).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Планшеты и узкие окна (до 1024px)
+      Выдвижное меню, мобильный поиск, адаптация шапки и слайдеров главной.
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 1024px) {
+  body {
+    background-color: var(--md-sys-color-surface) !important;
+  }
+
+  /* Мобильный оверлей глобального поиска */
+  .l-top_menu-v2.is-search-mobile .global-search {
+    background-color: var(--md-sys-color-surface-container) !important;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .l-top_menu-v2.is-search-mobile .global-search input {
+    background-color: var(--md-sys-color-surface-container-highest) !important;
+    color: var(--md-sys-color-on-surface) !important;
+    border-color: var(--md-sys-color-primary);
+    border-radius: var(--md-sys-shape-corner-full);
+  }
+
+  .l-top_menu-v2.is-search-mobile .global-search .search-marker,
+  .l-top_menu-v2.is-search-mobile .global-search .clear {
+    color: var(--md-sys-color-on-surface-variant) !important;
+  }
+
+  .l-top_menu-v2.is-search-mobile .global-search .hotkey-marker {
+    display: none;
+  }
+
+  .l-top_menu-v2.is-search-mobile .global-search .search-results {
+    background-color: var(--md-sys-color-surface-container-high) !important;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 0 0 var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large);
+    box-shadow: var(--md-sys-elevation-3);
+  }
+
+  /* Кнопка открытия выдвижного бокового меню (.menu-toggler) */
+  .l-page .menu-toggler {
+    z-index: 20;
+  }
+
+  .l-page .menu-toggler .toggler {
+    background-color: var(--md-sys-color-primary-container) !important;
+    color: var(--md-sys-color-on-primary-container) !important;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-small) 0 0 var(--md-sys-shape-corner-small);
+    box-shadow: var(--md-sys-elevation-2);
+    transition:
+      background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+  }
+
+  .l-page .menu-toggler .toggler::before,
+  .l-page .menu-toggler .toggler::after {
+    color: var(--md-sys-color-on-primary-container) !important;
+  }
+
+  /* Выдвижная боковая панель (Navigation Drawer MD3) */
+  .l-page .menu-slide-outer .l-menu,
+  .l-page.menu-expanded .l-menu {
+    background-color: var(--md-sys-color-surface-container) !important;
+    border-left: 1px solid var(--md-sys-color-outline-variant);
+    box-shadow: var(--md-sys-elevation-3);
+    padding: var(--md-space-4);
+  }
+
+  /* Градиенты боковых кнопок мобильных слайдеров на главной (убирают белые полосы в тёмной теме) */
+  .p-dashboards-show .v2 .mobile-slider-prev::before {
+    background: linear-gradient(90deg, var(--md-sys-color-surface), transparent) !important;
+  }
+
+  .p-dashboards-show .v2 .mobile-slider-next::before {
+    background: linear-gradient(90deg, transparent, var(--md-sys-color-surface)) !important;
+  }
+
+  .p-dashboards-show .v2 .mobile-slider-prev::after,
+  .p-dashboards-show .v2 .mobile-slider-next::after {
+    color: var(--md-sys-color-on-surface) !important;
+    text-shadow: none !important;
+  }
+
+  /* Мобильные кнопки действий на комментариях/топиках */
+  .b-comment .item-mobile,
+  .b-topic .item-mobile,
+  .b-message .item-mobile,
+  .b-dialog .item-mobile,
+  .b-comment .item-quote-mobile,
+  .b-topic .item-quote-mobile,
+  .b-message .item-quote-mobile,
+  .b-dialog .item-quote-mobile {
+    border-radius: var(--md-sys-shape-corner-full);
+    color: var(--md-sys-color-on-surface-variant);
+    transition:
+      background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+      color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+  }
+
+  .b-comment .item-mobile:hover,
+  .b-comment .item-mobile:active,
+  .b-topic .item-mobile:hover,
+  .b-message .item-mobile:hover,
+  .b-dialog .item-mobile:hover,
+  .b-comment .item-quote-mobile:active {
+    background-color: var(--md-state-on-surface-hover);
+    color: var(--md-sys-color-primary);
+  }
+
+  .b-topic > .inner aside.markers,
+  .b-comment > .inner aside.markers,
+  .b-message > .inner aside.markers,
+  .b-dialog > .inner aside.markers {
+    padding-right: 44px;
+  }
+
+  /* Запас справа, чтобы ярлык выдвижного меню не перекрывал вкладки категорий списка */
+  .p-user_rates-index .b-options-floated {
+    padding-right: 36px;
+  }
+
+  .b-topic > .inner.is-editing aside.markers,
+  .b-comment > .inner.is-editing aside.markers,
+  .b-message > .inner.is-editing aside.markers,
+  .b-dialog > .inner.is-editing aside.markers {
+    padding-right: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Средние экраны и перестройка колонок (до 959px)
+      Профиль, избранное и горизонтальная прокрутка ленты онгоингов.
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 959px) {
+  .p-profiles .profile-head {
+    padding: var(--md-space-4);
+  }
+
+  .p-profiles .profile-head .c-history {
+    margin-top: var(--md-space-3);
+  }
+
+  .p-profiles-show .cc-favourites {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: var(--md-space-1);
+  }
+
+  .p-dashboards-show .cc-ongoings {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Смартфоны (до 767px)
+      Компактная типографика, удобные зоны нажатия, карточки, списки и форум.
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 767px) {
+  /* Холст и базовые отступы */
+  .l-page {
+    padding-left: var(--md-space-3);
+    padding-right: var(--md-space-3);
+    overflow-x: clip;
+  }
+
+  /* Заголовки страниц и секций */
+  header.head h1 {
+    font-size: var(--md-sys-typescale-title-large-size);
+    line-height: var(--md-sys-typescale-title-large-line);
+  }
+
+  header.head h2 {
+    font-size: var(--md-sys-typescale-title-medium-size);
+    line-height: var(--md-sys-typescale-title-medium-line);
+  }
+
+  .headline,
+  .midheadline,
+  .subheadline {
+    padding: 6px var(--md-space-3);
+  }
+
+  /* Шапка и выпадающее меню на смартфоне */
+  .l-top_menu-v2 {
+    padding-left: var(--md-space-2);
+    padding-right: var(--md-space-2);
+  }
+
+  .l-top_menu-v2 .submenu {
+    border-radius: 0 0 var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large);
+    max-height: calc(100vh - var(--md-topbar-height));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .l-top_menu-v2 .submenu > a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .l-top_menu-v2 .menu-dropdown.main > span {
+    background-color: transparent;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .l-top_menu-v2 .menu-dropdown.profile > span {
+    padding: 0 var(--md-space-2);
+  }
+
+  /* Темы дня: горизонтальная лента без разрыва строки */
+  .b-hot_topics-v2 {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--md-space-2);
+    height: auto !important;
+    max-height: none;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+    padding: var(--md-space-2) var(--md-space-3);
+  }
+
+  .b-hot_topics-v2 .b-link {
+    flex: 0 0 auto;
+  }
+
+  /* Убираем боковой ярлык обратной связи на узких экранах, чтобы не перекрывал контент */
+  .b-feedback {
+    display: none !important;
+  }
+
+  /* Кнопка «Наверх» */
+  .b-to-top {
+    width: 44px;
+    right: var(--md-space-3);
+    bottom: var(--md-space-3);
+  }
+
+  /* Модальные окна и всплывающие подсказки */
+  .b-modal > .inner {
+    width: auto !important;
+    max-width: calc(100vw - 24px);
+    padding: var(--md-space-4);
+    border-radius: var(--md-sys-shape-corner-large);
+  }
+
+  .tooltip-inner {
+    max-width: calc(100vw - 24px);
+  }
+
+  /* Кнопки и элементы форм — комфортная высота нажатия */
+  .b-button,
+  .b-link_button,
+  .b-form input[type="submit"],
+  .b-form .cancel,
+  .b-add_to_list .trigger {
+    min-height: 40px;
+  }
+
+  /* Пагинация */
+  .pagination {
+    flex-wrap: wrap;
+    gap: var(--md-space-2);
+    padding: var(--md-space-2);
+  }
+
+  /* Каталог, фильтры и поиск */
+  .b-header_filters {
+    padding: var(--md-space-2) var(--md-space-3);
+  }
+
+  .b-header_filters .filter-line {
+    flex-wrap: wrap;
+    gap: var(--md-space-1);
+  }
+
+  .b-catalog_entry {
+    padding: var(--md-space-1);
+  }
+
+  .b-catalog_entry .cover .title {
+    font-size: var(--md-sys-typescale-body-small-size);
+    line-height: 1.3;
+  }
+
+  /* Страница тайтла (.b-db_entry) */
+  .b-db_entry > .c-image {
+    margin-bottom: var(--md-space-3);
+  }
+
+  .b-db_entry .b-add_to_list {
+    width: 100%;
+  }
+
+  .b-rate {
+    padding: var(--md-space-3);
+  }
+
+  /* Профиль пользователя (.p-profiles) */
+  .p-profiles .profile-head {
+    padding: var(--md-space-3);
+    border-radius: var(--md-sys-shape-corner-medium);
+  }
+
+  .p-profiles .profile-head .c-brief header .misc {
+    padding: var(--md-space-2) 0;
+  }
+
+  .profile-actions > a {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .p-profiles-show .lifetime,
+  .p-profiles-show .profile-content .activity,
+  .p-profiles-show .about {
+    padding: var(--md-space-3);
+  }
+
+  /* Вкладки настроек, диалогов и сообщений — горизонтальный скролл */
+  .p-profiles-edit .b-options-floated,
+  .p-dialogs .b-options-floated,
+  .p-messages .b-options-floated {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+    gap: var(--md-space-1);
+  }
+
+  .p-profiles-edit .b-options-floated > a,
+  .p-dialogs .b-options-floated > a,
+  .p-messages .b-options-floated > a {
+    flex: 0 0 auto;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Списки аниме и манги (.p-user_rates-index) */
+  .p-user_rates-index .list-groups {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .p-user_rates-index .list-lines tr th,
+  .p-user_rates-index .list-lines tr td {
+    padding: 8px 6px;
+    font-size: var(--md-sys-typescale-body-small-size);
+  }
+
+  .p-user_rates-index .list-lines tr.edit-form form {
+    padding: var(--md-space-3);
+  }
+
+  /* Форум, топики, комментарии и диалоги */
+  .b-topic.b-topic-preview,
+  .b-topic.b-topic-minified,
+  .p-topics-show .b-topic > .inner,
+  .b-comment,
+  .b-dialog,
+  .b-message {
+    padding: var(--md-space-3);
+    border-radius: var(--md-sys-shape-corner-medium);
+  }
+
+  .b-topic-preview .b-comment {
+    padding: var(--md-space-2) 0;
+  }
+
+  .b-comment > .inner header img,
+  .b-message > .inner header img,
+  .b-dialog > .inner header img {
+    width: 36px !important;
+    height: 36px !important;
+    min-height: 36px;
+    margin-right: var(--md-space-3) !important;
+  }
+
+  .b-comment > .inner .body,
+  .b-topic > .inner .body,
+  .b-message > .inner .body,
+  .b-dialog > .inner .body {
+    clear: none;
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: 1.5;
+  }
+
+  .b-quote,
+  .b-quote-v2 {
+    padding: var(--md-space-2) var(--md-space-3);
+  }
+
+  .b-code-v2 {
+    padding: var(--md-space-2) var(--md-space-3);
+    font-size: 0.75rem;
+  }
+
+  /* Редактор комментариев на мобильном */
+  .b-shiki_editor,
+  .b-shiki_editor-v2 {
+    padding: var(--md-space-3);
+    border-radius: var(--md-sys-shape-corner-medium);
+  }
+
+  .b-shiki_editor aside.buttons,
+  .b-shiki_editor .editor-controls {
+    gap: 2px;
+  }
+
+  .b-shiki_editor .links > span,
+  .b-shiki_editor .images > span,
+  .b-shiki_editor .quotes > span,
+  .b-shiki_editor .upload > span {
+    display: none;
+  }
+
+  .b-shiki_editor footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--md-space-2);
+    align-items: center;
+  }
+
+  /* Новостные карточки на главной */
+  .b-news_wall-topic .title {
+    padding: var(--md-space-2);
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: 1.35;
+  }
+
+  .b-news_wall-topic .status-line {
+    padding: var(--md-space-2) var(--md-space-2) 0;
+  }
+
+  /* Подвал */
+  .l-footer {
+    padding: var(--md-space-4) var(--md-space-3);
+    text-align: center;
+  }
+
+  .l-footer .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--md-space-2);
+    margin-bottom: var(--md-space-2);
+  }
+
+  .l-footer .links a {
+    padding: 6px var(--md-space-2);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Узкие смартфоны (до 480px)
+      Максимальная экономия горизонтального пространства без потери читаемости.
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 480px) {
+  .l-page {
+    padding-left: var(--md-space-2);
+    padding-right: var(--md-space-2);
+  }
+
+  header.head h1 {
+    font-size: 1.25rem;
+    line-height: 1.625rem;
+  }
+
+  /* Профиль на узких экранах */
+  .p-profiles .profile-head .c-brief .avatar {
+    float: none;
+    margin: 0 auto var(--md-space-3);
+  }
+
+  .p-profiles .profile-head .c-brief header {
+    text-align: center;
+  }
+
+  /* Кнопки действий под постером тайтла на всю ширину */
+  .b-subposter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--md-space-1);
+  }
+
+  .b-subposter-action {
+    min-height: 40px;
+    border-radius: var(--md-sys-shape-corner-full);
+  }
+
+  /* Комментарии и цитаты на узком экране */
+  .b-topic.b-topic-preview,
+  .b-topic.b-topic-minified,
+  .p-topics-show .b-topic > .inner,
+  .b-comment,
+  .b-dialog,
+  .b-message {
+    padding: var(--md-space-2) var(--md-space-3);
+  }
+
+  .b-quote,
+  .b-quote-v2 {
+    padding: var(--md-space-2);
+    margin: var(--md-space-1) 0;
+  }
+
+  /* Кнопки в футере редактора и голосования */
+  .b-footer_vote,
+  .b-topic .footer-vote {
+    padding: var(--md-space-3);
+  }
+
+  .b-footer_vote .vote-group {
+    width: 100%;
+    display: flex;
+    gap: var(--md-space-2);
+  }
+
+  .b-footer_vote .vote-group .vote {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 40px;
+  }
+
+  /* Таблицы списков: минимальные отступы ячеек */
+  .p-user_rates-index .list-lines tr th,
+  .p-user_rates-index .list-lines tr td {
+    padding: 6px 4px;
+  }
+}

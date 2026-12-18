@@ -279,12 +279,18 @@ header.head h2 a.back:hover {
 .subheadline .misc-links > a {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
+  padding: 2px 10px;
   border-radius: var(--md-sys-shape-corner-full);
   color: var(--md-sys-color-primary);
   text-decoration: none;
   transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
               color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+/* Убираем нативный разделитель "/" из ::after, чтобы он не попадал внутрь pill-вкладки */
+.b-options-floated a::after,
+.b-options-floated .link::after {
+  display: none;
 }
 
 .b-options-floated a:hover,
@@ -1184,13 +1190,69 @@ body[data-locale] .b-feedback > .marker-positioner:hover > .marker-text,
 /* --------------------------------------------------------------------------
    7. ПОЛЯ ВВОДА, SELECT, ЧЕКБОКСЫ И ФОРМЫ (.b-input, .b-form) — MD3 Outlined
    -------------------------------------------------------------------------- */
+.b-input {
+  display: block;
+  margin-bottom: var(--md-space-3);
+}
+
 .b-input label {
-  display: inline-block;
+  display: block;
   margin-bottom: var(--md-space-1);
   color: var(--md-sys-color-on-surface);
   font-size: var(--md-sys-typescale-body-medium-size);
   font-weight: 500;
   line-height: var(--md-sys-typescale-body-medium-line);
+}
+
+/* Строки чекбоксов и переключателей (в т. ч. /edit/notifications):
+   каждый пункт — отдельная flex-строка с ровным центрированием галочки и текста */
+.b-input.boolean,
+.b-input .checkbox,
+.b-input .radio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-space-2);
+  margin-bottom: var(--md-space-2);
+}
+
+.b-input.boolean label,
+.b-input .checkbox label,
+.b-input .radio label,
+.b-input label:has(> input[type="checkbox"]),
+.b-input label:has(> input[type="radio"]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--md-space-1);
+  padding: 4px var(--md-space-2);
+  border-radius: var(--md-sys-shape-corner-small);
+  font-weight: 400;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-input label:has(> input[type="checkbox"]),
+.b-input label:has(> input[type="radio"]) {
+  margin-left: calc(var(--md-space-2) * -1);
+}
+
+.b-input.boolean label {
+  margin-bottom: 0;
+}
+
+.b-input.boolean label:hover,
+.b-input .checkbox label:hover,
+.b-input .radio label:hover,
+.b-input label:has(> input[type="checkbox"]):hover,
+.b-input label:has(> input[type="radio"]):hover {
+  background-color: var(--md-state-on-surface-hover);
+}
+
+.b-input.boolean .hint {
+  flex: 1 0 100%;
+  margin-top: 2px;
 }
 
 .b-input .hint {
@@ -1334,6 +1396,8 @@ input[type="radio"],
 .b-input input[type="checkbox"] {
   width: 18px;
   height: 18px;
+  flex-shrink: 0;
+  margin: 0;
   accent-color: var(--md-sys-color-primary);
   cursor: pointer;
   vertical-align: middle;

@@ -537,4 +537,16 @@
   .p-user_rates-index .list-lines tr td {
     padding: 6px 4px;
   }
+
+  /* Полноширинные спойлеры на узких экранах */
+  .fullwidth > .b-spoiler > label {
+    justify-content: flex-start;
+    padding: 0 88px 0 var(--md-space-3);
+    font-size: var(--md-sys-typescale-title-small-size);
+    text-align: left;
+  }
+
+  .fullwidth > .b-spoiler > .content > .inner {
+    padding: var(--md-space-3);
+  }
 }

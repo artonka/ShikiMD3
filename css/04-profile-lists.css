@@ -355,6 +355,21 @@
   line-height: 1.65;
 }
 
+.p-profiles-show .about .item-edit,
+.subheadline-buttons .item-edit {
+  color: var(--md-sys-color-on-surface-variant) !important;
+  border-radius: var(--md-sys-shape-corner-small);
+  transition:
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.p-profiles-show .about .item-edit:hover,
+.subheadline-buttons .item-edit:hover {
+  background-color: var(--md-state-on-surface-hover);
+  color: var(--md-sys-color-primary) !important;
+}
+
 /* Достижения и значки (.b-achievement, .b-badge) */
 .b-achievement {
   background-color: var(--md-sys-color-surface-container-low);

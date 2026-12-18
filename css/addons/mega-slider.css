@@ -1,0 +1,238 @@
+/* ==========================================================================
+   ShikiMD3 Addon — Широкий мега-слайдер (аналог q10-06_mega-slider_0.css)
+   Работает на встроенном механизме табов Shikimori в блоке «Обо мне».
+   Совместим со стандартной разметкой .id-0 (баннер 16:9 до 1000px).
+   ========================================================================== */
+
+.id-0 {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1000px;
+  margin: var(--md-space-3, 12px) auto;
+  background-color: var(--md-sys-color-surface-container-low, #1D1B20);
+  border: 1px solid var(--md-sys-color-outline-variant, #49454F);
+  border-radius: var(--md-sys-shape-corner-large, 16px);
+  overflow: hidden;
+  box-shadow: var(--md-sys-elevation-1, 0 1px 2px rgba(0, 0, 0, 0.30));
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    border-color var(--md-sys-motion-duration-short, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    box-shadow var(--md-sys-motion-duration-short, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.id-0:hover {
+  border-color: var(--md-sys-color-outline, #938F99);
+  box-shadow: var(--md-sys-elevation-2, 0 2px 6px 2px rgba(0, 0, 0, 0.15));
+}
+
+/* Контейнер соотношения сторон 16:9 */
+.id-0_control-block {
+  position: relative;
+  display: block;
+  padding-bottom: 56.25%;
+  pointer-events: none;
+  font-size: 0;
+}
+
+/* Боковые градиенты для контраста стрелок поверх любых артов */
+.id-0::before,
+.id-0::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4.5rem;
+  height: 100%;
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.52) 100%);
+  transition:
+    opacity var(--md-sys-motion-duration-medium, 250ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.id-0::before {
+  left: 0;
+  transform: scaleX(-1);
+}
+
+.id-0::after {
+  right: 0;
+}
+
+/* Нижняя панель точек-индикаторов */
+.id-0__buttons-2 {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Точка-индикатор MD3 (активная вытягивается в акцентную капсулу) */
+.id-0__button {
+  width: 8px;
+  height: 8px;
+  margin: 0;
+  background-color: rgba(255, 255, 255, 0.48);
+  border-radius: var(--md-sys-shape-corner-full, 9999px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  cursor: pointer;
+  transition:
+    width var(--md-sys-motion-duration-medium, 250ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    background-color var(--md-sys-motion-duration-short, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.id-0__button:hover {
+  background-color: rgba(255, 255, 255, 0.90);
+}
+
+.id-0__button.active {
+  width: 24px;
+  background-color: var(--md-sys-color-primary, #D0BCFF);
+}
+
+/* Кликабельные зоны влево/вправо; саму стрелку рисует только :first-child,
+   чтобы при любом количестве слайдов иконка и тень не наслаивались друг на друга. */
+.id-0__button::before,
+.id-0__button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 4.5rem;
+  height: 100%;
+  opacity: 0;
+  font-family: "shikimori";
+  font-size: 2.75rem;
+  font-weight: 400;
+  color: #FFFFFF;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  text-indent: 0.5rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    opacity var(--md-sys-motion-duration-medium, 250ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.id-0__button:first-child::before,
+.id-0__button:first-child::after {
+  content: "\e83f";
+}
+
+.id-0__button::before {
+  left: 0;
+  transform: scaleX(-1);
+  z-index: 7;
+}
+
+.id-0__button::after {
+  right: 0;
+}
+
+/* Стек z-index для циклического переключения слайдов чистым CSS */
+.id-0__button.active::before,
+.id-0__button.active ~ .id-0__button::before,
+.id-0__button.active + .id-0__button::after,
+.id-0__button:first-child::after {
+  z-index: 4;
+}
+
+.id-0__button.active:first-child::after {
+  z-index: 0;
+}
+
+.id-0:hover::before,
+.id-0:hover::after,
+.id-0:hover .id-0__button::before,
+.id-0:hover .id-0__button::after {
+  opacity: 0.95;
+}
+
+/* На сенсорных экранах стрелки видны без наведения */
+@media (hover: none) {
+  .id-0::before,
+  .id-0::after,
+  .id-0 .id-0__button::before,
+  .id-0 .id-0__button::after {
+    opacity: 0.75;
+  }
+}
+
+/* Слайды и изображения */
+.id-0 .b-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  vertical-align: unset;
+}
+
+.id-0 img,
+.id-0 img.b-poster,
+.id-0 .b-image img,
+.id-0 .b-image.b-poster img {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none;
+  filter: none;
+}
+
+.id-0__slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transform: translateX(0);
+  will-change: transform, opacity;
+  transition:
+    transform var(--md-sys-motion-duration-long, 400ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    opacity var(--md-sys-motion-duration-long, 400ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.id-0__slide.hidden {
+  display: block !important;
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.id-0__slide:not(.hidden) ~ .id-0__slide.hidden {
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Компактные стрелки на узких экранах */
+@media screen and (max-width: 480px) {
+  .id-0 {
+    border-radius: var(--md-sys-shape-corner-medium, 12px);
+  }
+
+  .id-0::before,
+  .id-0::after,
+  .id-0__button::before,
+  .id-0__button::after {
+    width: 3rem;
+  }
+
+  .id-0__button::before,
+  .id-0__button::after {
+    font-size: 2rem;
+  }
+}

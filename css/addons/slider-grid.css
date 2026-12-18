@@ -1,0 +1,246 @@
+/* ==========================================================================
+   ShikiMD3 Addon — Мини-слайдеры в сетке (аналог q10-05_slider_0.css)
+   Работает на встроенном механизме табов Shikimori в блоке «Обо мне».
+   Совместим со стандартной разметкой .id-01 (от 1 до 5 слайдеров в ряд).
+   ========================================================================== */
+
+.id-01 {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  box-sizing: border-box;
+  width: calc(100% - 8px);
+  max-width: 1000px;
+  margin: 4px;
+  background-color: var(--md-sys-color-surface-container-low, #1D1B20);
+  border: 1px solid var(--md-sys-color-outline-variant, #49454F);
+  border-radius: var(--md-sys-shape-corner-medium, 12px);
+  overflow: hidden;
+  box-shadow: var(--md-sys-elevation-0, none);
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    border-color var(--md-sys-motion-duration-short, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    box-shadow var(--md-sys-motion-duration-short, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.id-01:hover {
+  border-color: var(--md-sys-color-outline, #938F99);
+  box-shadow: var(--md-sys-elevation-1, 0 1px 2px rgba(0, 0, 0, 0.30));
+}
+
+/* Контейнер соотношения сторон 16:9 */
+.id-01_control-block {
+  position: relative;
+  display: block;
+  padding-bottom: 56.25%;
+  pointer-events: none;
+  font-size: 0;
+}
+
+/* Мягкие тёмные градиенты по краям для читаемости стрелок поверх любых кадров */
+.id-01::before,
+.id-01::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3rem;
+  height: 100%;
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.48) 100%);
+  transition:
+    opacity var(--md-sys-motion-duration-medium, 250ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.id-01::before {
+  left: 0;
+  transform: scaleX(-1);
+}
+
+.id-01::after {
+  right: 0;
+}
+
+/* Нижняя панель точек-индикаторов */
+.id-01__buttons-2 {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 8px 12px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Точка-индикатор MD3 (активная вытягивается в капсулу) */
+.id-01__button {
+  width: 7px;
+  height: 7px;
+  margin: 0;
+  background-color: rgba(255, 255, 255, 0.48);
+  border-radius: var(--md-sys-shape-corner-full, 9999px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+  cursor: pointer;
+  transition:
+    width var(--md-sys-motion-duration-medium, 250ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    background-color var(--md-sys-motion-duration-short, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.id-01__button:hover {
+  background-color: rgba(255, 255, 255, 0.88);
+}
+
+.id-01__button.active {
+  width: 18px;
+  background-color: var(--md-sys-color-primary, #D0BCFF);
+}
+
+/* Кликабельные зоны влево/вправо; саму стрелку рисует только :first-child,
+   чтобы при любом количестве слайдов иконка и тень не наслаивались друг на друга. */
+.id-01__button::before,
+.id-01__button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 3rem;
+  height: 100%;
+  opacity: 0;
+  font-family: "shikimori";
+  font-size: 2rem;
+  font-weight: 400;
+  color: #FFFFFF;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  text-indent: 0.35rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    opacity var(--md-sys-motion-duration-medium, 250ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.id-01__button:first-child::before,
+.id-01__button:first-child::after {
+  content: "\e83f";
+}
+
+.id-01__button::before {
+  left: 0;
+  transform: scaleX(-1);
+  z-index: 7;
+}
+
+.id-01__button::after {
+  right: 0;
+}
+
+/* Стек z-index для циклического переключения слайдов чистым CSS */
+.id-01__button.active::before,
+.id-01__button.active ~ .id-01__button::before,
+.id-01__button.active + .id-01__button::after,
+.id-01__button:first-child::after {
+  z-index: 4;
+}
+
+.id-01__button.active:first-child::after {
+  z-index: 0;
+}
+
+.id-01:hover::before,
+.id-01:hover::after,
+.id-01:hover .id-01__button::before,
+.id-01:hover .id-01__button::after {
+  opacity: 0.92;
+}
+
+/* На сенсорных экранах стрелки слегка видны без наведения */
+@media (hover: none) {
+  .id-01::before,
+  .id-01::after,
+  .id-01 .id-01__button::before,
+  .id-01 .id-01__button::after {
+    opacity: 0.72;
+  }
+}
+
+/* Слайды и изображения */
+.id-01 .b-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  vertical-align: unset;
+}
+
+.id-01 img,
+.id-01 img.b-poster,
+.id-01 .b-image img,
+.id-01 .b-image.b-poster img {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none;
+  filter: none;
+}
+
+.id-01__slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transform: translateX(0);
+  will-change: transform, opacity;
+  transition:
+    transform var(--md-sys-motion-duration-long, 400ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+    opacity var(--md-sys-motion-duration-long, 400ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.id-01__slide.hidden {
+  display: block !important;
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.id-01__slide:not(.hidden) ~ .id-01__slide.hidden {
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Адаптивная сетка колонок (1 -> 2 -> 3 -> 4 -> 5 в ряд) */
+@media screen and (min-width: 340px) {
+  .id-01 {
+    width: calc(50% - 8px);
+  }
+}
+
+@media screen and (min-width: 480px) {
+  .id-01 {
+    width: calc(33.333% - 8px);
+  }
+}
+
+@media screen and (min-width: 680px) {
+  .id-01 {
+    width: calc(25% - 8px);
+  }
+}
+
+@media screen and (min-width: 900px) {
+  .id-01 {
+    width: calc(20% - 8px);
+  }
+}

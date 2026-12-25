@@ -2334,8 +2334,9 @@ textarea.ProseMirror:focus {
   color: var(--md-sys-color-error);
 }
 
-/* Активная вкладка отзывов (MD3 Tonal Pill) */
+/* Активная вкладка отзывов (MD3 Tonal Pill; сбрасываем нативный padding-top: 1px) */
 .b-reviews_navigation .navigation-node.is-active {
+  padding: 6px 12px;
   text-transform: none;
   font-weight: 500;
 }

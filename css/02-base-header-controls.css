@@ -1180,8 +1180,17 @@ a.b-button + .b-js-link,
 }
 
 .subheadline-buttons {
-  margin-top: 2px;
-  right: 4px;
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  margin-top: 0;
+  right: 6px;
+}
+
+.subheadline-buttons > .b-link_button,
+.subheadline-buttons .b-link_button.mini,
+.p-dashboards-show .v2 .subheadline-buttons .create-topic {
+  margin-top: 0;
 }
 
 /* --- MD3 Filled Tonal Button (стандартная .b-button и .b-link_button) --- */

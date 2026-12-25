@@ -104,6 +104,10 @@
     padding-right: var(--md-space-3);
   }
 
+  .l-page:has(.menu-toggler) .l-content > .subheadline-buttons {
+    right: 44px;
+  }
+
   .l-page:has(.menu-toggler) .l-menu .headline,
   .l-page:has(.menu-toggler) .l-menu .midheadline,
   .l-page:has(.menu-toggler) .l-menu .subheadline {
@@ -444,9 +448,13 @@
   }
 
   .subheadline-buttons {
+    min-height: 44px;
     margin-top: 0;
   }
 
+  .subheadline-buttons + .headline,
+  .subheadline-buttons + .midheadline,
+  .subheadline-buttons + .subheadline,
   .block2:has(> .subheadline-buttons) > .headline,
   .block2:has(> .subheadline-buttons) > .midheadline,
   .block2:has(> .subheadline-buttons) > .subheadline {

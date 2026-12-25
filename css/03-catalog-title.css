@@ -728,6 +728,21 @@
 }
 
 /* Переключатели вида списка (плитка / строки / список / сортировка достижений) */
+.b-list_switchers {
+  display: inline-flex;
+  align-items: center;
+}
+
+.b-list_switchers .switcher {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 2px 6px;
+  box-sizing: border-box;
+  line-height: 1;
+}
+
 .b-list_switchers .switcher,
 .b-list_switchers .switcher.lines,
 .b-list_switchers .switcher.list,
@@ -735,11 +750,24 @@
 .b-list_switchers .switcher.popularity,
 .b-list_switchers .switcher.alphabet,
 .b-list_switchers .switcher.progress {
-  padding: 4px 6px;
   border-radius: var(--md-sys-shape-corner-small);
   color: var(--md-sys-color-on-surface-variant);
   transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
               color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-list_switchers .switcher::before,
+.b-list_switchers .switcher.lines::before,
+.b-list_switchers .switcher.list::before,
+.b-list_switchers .switcher.posters::before,
+.b-list_switchers .switcher.popularity::before,
+.b-list_switchers .switcher.alphabet::before,
+.b-list_switchers .switcher.progress::before {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  line-height: 1;
 }
 
 .b-list_switchers .switcher:hover,

@@ -41,10 +41,24 @@
 
 /* Иконки действий в профиле (сообщение, друзья, игнор, настройки, бан) */
 .profile-actions > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  vertical-align: middle;
+  line-height: 1;
   border-radius: var(--md-sys-shape-corner-full);
   color: var(--md-sys-color-on-surface-variant);
   transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
               color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.profile-actions > a::before {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 
 .profile-actions > a:hover {
@@ -525,11 +539,28 @@
 .p-profiles-favorites .item-back,
 .p-club_pages-show .item-edit,
 .subheadline-buttons .item-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  line-height: 1;
   color: var(--md-sys-color-on-surface-variant) !important;
   border-radius: var(--md-sys-shape-corner-small);
   transition:
     color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
     background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.p-profiles-show .about .item-edit::before,
+.p-profiles-favorites .item-edit::before,
+.p-profiles-favorites .item-back::before,
+.p-club_pages-show .item-edit::before,
+.subheadline-buttons .item-edit::before {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 
 .p-profiles-show .about .item-edit:hover,

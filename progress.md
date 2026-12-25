@@ -1,3 +1,36 @@
+## Автоматизация: аудит вертикального выравнивания
+Status: DONE
+
+### Чек-лист этапов
+- [x] Шаг 1: Диагностика кандидатов в `css/**/*.css` (включая `theme-light.css`, `06-mobile.css`, `addons/*`)
+- [x] Шаг 2: Замер геометрии в живом DOM (`/list/anime` список и сетка, `/`, `/animes`, `/animes/52991-sousou-no-frieren`, `/matkonraz`, `/forum`, `/forum/.../581114-obsuzhdenie-anime`, `/comparer/...`, `/edit/account`, `/edit/styles`)
+- [x] Шаг 3: Точечные правки CSS по первопричине (`02`, `03`, `04`, `05`, `06`)
+- [x] Проверка синтаксиса CSS (`10/10` файлов, `0` ошибок баланса скобок)
+- [x] Финальная проверка `/list/anime` (список и сетка; десктоп `1284px`, планшет `900px`, мобилка `390px`; тёмная и светлая темы; 4× кроп `≡`/`⊞`)
+
+### Исправленные смещения
+| Страница | Селектор | Сдвиг до → после | Причина | Изменение |
+|---|---|---|---|---|
+| `/list/anime` (список и сетка, десктоп) | `.subheadline-buttons` / `.b-list_switchers .switcher` (`≡`, `⊞`) | `-4.0px` контейнер (`2px`/`10px`), `-4.4px` пилюля (`1.2px`/`10px`) → `0.0px` (`4px`/`4px`) | Нативный `.subheadline-buttons` (`position: absolute; margin-top: 3px`) + правило темы `margin-top: 2px` без центрирования относительно 36px `.subheadline`; `span.switcher` оставался `display: inline` с `padding: 4px 6px` поверх `::before` (`inline-block; line-height: 24px`) | `02-base-header-controls.css`: `.subheadline-buttons` переведён в `display: flex; align-items: center; min-height: 36px; margin-top: 0; right: 6px;`; `03-catalog-title.css`: `.b-list_switchers` и `.switcher` переведены в `inline-flex; align-items: center; justify-content: center; min-height: 28px; padding: 2px 6px; line-height: 1;`, `::before` в `inline-flex; height: 24px; line-height: 1;` |
+| `/list/anime` (планшет `900px` и мобилка `390px`) | `.subheadline-buttons` + `.subheadline`, `.l-page:has(.menu-toggler) .l-content > .subheadline-buttons` | `900px`: `-1.0px` + выход в зону `.menu-toggler`; `390px`: `+4.0px` (`44px` кнопки вылезали за `36px` плашку) → `0.0px` (`44px`/`44px`, внутри плашки с запасом `6px`) | `06-mobile.css` увеличивал до `44px` только `.block2:has(> .subheadline-buttons) > .subheadline`, пропуская `.subheadline-buttons + .subheadline`, и не сдвигал `.subheadline-buttons` от `.menu-toggler` | `06-mobile.css`: добавлены `.l-page:has(.menu-toggler) .l-content > .subheadline-buttons { right: 44px; }`, `.subheadline-buttons { min-height: 44px; }` и `.subheadline-buttons + .headline/.midheadline/.subheadline { min-height: 44px; display: flex; align-items: center; }` |
+| `/` (Главная, «Новости») | `.subheadline-buttons`, `.p-dashboards-show .v2 .subheadline-buttons .create-topic` | `-1.0px` контейнер (после переноса на flex: `+1.0px` на кнопке из-за нативного `margin-top: 2px`, на `<=1023px` `5px`) → `0.0px` (`4px`/`4px`) | Нативный `@media` `.p-dashboards-show .v2 .create-topic { margin-top: 2px / 5px }` | `02-base-header-controls.css`: сброс `margin-top: 0` для `.subheadline-buttons > .b-link_button`, `.subheadline-buttons .b-link_button.mini`, `.p-dashboards-show .v2 .subheadline-buttons .create-topic` |
+| `/animes/52991-sousou-no-frieren` (Отзывы) | `.b-reviews_navigation .navigation-node.is-active` | `-2.51px` (`2.1px`/`7.11px`) → `0.0px` (`6px`/`6px`) | Нативный `@media (min-width: 1024px)` `.b-reviews_navigation .navigation-node.is-active { padding-top: 1px; }` (специфичность `0,3,0`) перебивал `padding: 6px 12px` темы (`0,2,0`) | `05-forum-comments.css`: добавлен симметричный `padding: 6px 12px;` в `.b-reviews_navigation .navigation-node.is-active` |
+| `/matkonraz` (Профиль) | `.profile-actions > a`, `.subheadline-buttons .item-edit` («Обо мне») | `.profile-actions > a`: `-1.2px` (`1.6px`/`4px`) → `0.0px`; «Обо мне» `.item-edit`: `-4.0px` (`2px`/`10px`) → `0.0px` (`4px`/`4px`) | `display: inline` на ссылках-иконках поверх `::before` (`inline-block; line-height: 24px`) + `margin-top: 2px` на `.subheadline-buttons` | `04-profile-lists.css`: `display: inline-flex; align-items: center; justify-content: center; min-width: 28px; min-height: 28px; line-height: 1;` для `.profile-actions > a`, `.item-edit` и их `::before` |
+
+### Нетронутые кандидаты из Шага 1 (проверены, исправление не требуется)
+- `.l-top_menu-v2 .submenu > a.icon-top::before` (`top: 8px; height: 12px`): декоративная ветка `└` под «Аниме», её нижний штрих специально приходит на `20px` (центр 36px пункта).
+- `.b-height_shortener .shade` (`margin-top: -28px`) и `.fullwidth > .b-spoiler > .content > .before` (`margin-top: -48px`): градиентные перекрытия контента, не однострочные контролы.
+- `.b-stats_bar .bar .first/.second/.third` (`vertical-align: top; height: 20px; line-height: 20px`): сегменты прогресс-бара, `0px` сдвига в живом DOM.
+- `.b-comment > .inner header` и `aside.buttons`: `name-date` (`cy: 2549.78`) и `aside.buttons` (`cy: 2549.68`) совпадают с точностью `0.1px`; `min-height: 24px` у `header` задаёт штатный нижний зазор до текста комментария.
+- `header.head h1 a.back` / `a.misc`: нативно выровнены по базовой линии заголовка (`← назад matkonraz к манге`); визуально на месте, нативный `a.back::before { top: -32px }` не тронут во избежание регрессии подписи `data-text`.
+- `.b-collection-filters` (`.c-ms-control`, `.c-ms-caret`, `.c-ms-chip`, `.c-score-preset`, `.c-ms-option-mark::after`): замеры на `/animes` в норме (`0px` на контроле и чипах).
+- `css/addons/mega-slider.css`, `css/addons/slider-grid.css`: `top: 0; bottom: 0; height: 100%` — полновысотные оверлеи, не смещённые контролы.
+
+### Непроверенные страницы / состояния
+- Личные сообщения и диалоги (`/dialogs`, `/messages/*`), модерация/баны (`.b-ban`, `.b-log_entry`), календарь онгоингов (`/ongoings`), страница турниров (`/contests`), редактор в активном режиме правки на десктопе (проверен только на мобилке `390px` в топике), всплывающие модальные окна `.b-modal`.
+
+---
+
 # Прогресс: стиль MD3 для Shikimori
 
 ## Цель и требования (кратко)

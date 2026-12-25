@@ -64,27 +64,30 @@
   right: 0;
 }
 
-/* Нижняя панель точек-индикаторов */
+/* Нижняя панель точек-индикаторов с тёмным градиентом-подложкой для контраста в обеих темах */
 .id-01__buttons-2 {
   position: absolute;
   inset: 0;
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  gap: 6px;
-  padding: 8px 12px;
+  gap: 0;
+  padding: 0 var(--md-space-3, 12px) var(--md-space-1, 4px);
+  background: linear-gradient(180deg, transparent 68%, rgba(20, 18, 24, 0.62) 100%);
   z-index: 2;
   pointer-events: none;
 }
 
-/* Точка-индикатор MD3 (активная вытягивается в капсулу) */
+/* Точка-индикатор MD3: визуально 8×8px (активная капсула 20×8px), кликабельная зона 24×24px (P1-10) */
 .id-01__button {
-  width: 7px;
-  height: 7px;
+  box-sizing: content-box;
+  width: 8px;
+  height: 8px;
+  padding: 8px;
   margin: 0;
-  background-color: rgba(255, 255, 255, 0.48);
+  background-color: rgba(255, 255, 255, 0.56);
+  background-clip: content-box;
   border-radius: var(--md-sys-shape-corner-full, 9999px);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
   pointer-events: auto;
   cursor: pointer;
   transition:
@@ -96,9 +99,14 @@
   background-color: rgba(255, 255, 255, 0.88);
 }
 
+.id-01__button:focus-visible {
+  outline: 2px solid var(--shiki-on-poster-scrim, #F5EFF7);
+  outline-offset: -4px;
+}
+
 .id-01__button.active {
-  width: 18px;
-  background-color: var(--md-sys-color-primary, #D0BCFF);
+  width: 20px;
+  background-color: var(--shiki-on-poster-scrim, #F5EFF7);
 }
 
 /* Кликабельные зоны влево/вправо; саму стрелку рисует только :first-child,

@@ -1,25 +1,39 @@
 /* ==========================================================================
    ShikiMD3 — Этап 6: Мобильная и планшетная адаптация (@media)
    Брейкпоинты синхронизированы с нативной сеткой Shikimori:
-   1024px (планшеты/меню) -> 959px (боковая панель) -> 767px (смартфоны) -> 480px (узкие экраны).
+   1023px (планшеты/меню) -> 959px (боковая панель) -> 767px (смартфоны) -> 480px (узкие экраны).
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Планшеты и узкие окна (до 1024px)
+   1. Планшеты и узкие окна (до 1023px, синхронно с нативным переходом 1023/1024px)
       Выдвижное меню, мобильный поиск, адаптация шапки и слайдеров главной.
    -------------------------------------------------------------------------- */
-@media screen and (max-width: 1024px) {
+@media screen and (max-width: 1023px) {
   body {
     background-color: var(--md-sys-color-surface) !important;
   }
 
-  /* Мобильный оверлей глобального поиска */
-  .l-top_menu-v2.is-search-mobile .global-search {
+  /* Зона нажатия кнопки мобильного поиска на планшетах и смартфонах не ниже 44px (P0-9) */
+  .l-top_menu-v2 .menu-icon.search,
+  .l-top_menu-v2 > a.menu-icon.search.mobile {
+    flex-shrink: 0;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 var(--md-space-2);
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  /* Мобильный оверлей глобального поиска (включая :target из shiki.css) */
+  .l-top_menu-v2.is-search-mobile .global-search,
+  .l-top_menu-v2 .global-search:target {
     background-color: var(--md-sys-color-surface-container) !important;
     border-bottom: 1px solid var(--md-sys-color-outline-variant);
   }
 
-  .l-top_menu-v2.is-search-mobile .global-search input {
+  .l-top_menu-v2.is-search-mobile .global-search input,
+  .l-top_menu-v2 .global-search:target input {
+    height: 40px;
     background-color: var(--md-sys-color-surface-container-highest) !important;
     color: var(--md-sys-color-on-surface) !important;
     border-color: var(--md-sys-color-primary);
@@ -27,7 +41,11 @@
   }
 
   .l-top_menu-v2.is-search-mobile .global-search .search-marker,
-  .l-top_menu-v2.is-search-mobile .global-search .clear {
+  .l-top_menu-v2.is-search-mobile .global-search .clear,
+  .l-top_menu-v2 .global-search:target .search-marker,
+  .l-top_menu-v2 .global-search:target .clear {
+    height: 40px;
+    line-height: 40px;
     color: var(--md-sys-color-on-surface-variant) !important;
   }
 
@@ -48,6 +66,7 @@
   }
 
   .l-page .menu-toggler .toggler {
+    padding: 8px 4px;
     background-color: var(--md-sys-color-primary-container) !important;
     color: var(--md-sys-color-on-primary-container) !important;
     border: 1px solid var(--md-sys-color-outline-variant);
@@ -55,6 +74,49 @@
     box-shadow: var(--md-sys-elevation-2);
     transition:
       background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+  }
+
+  .l-page .menu-toggler .toggler:hover,
+  .l-page .menu-toggler .toggler:active {
+    background-image: linear-gradient(
+      var(--md-state-on-primary-container-hover),
+      var(--md-state-on-primary-container-hover)
+    );
+  }
+
+  .l-page .menu-toggler .toggler:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+  }
+
+  /* Запас справа у шапки и заголовков секций, чтобы ярлык .menu-toggler не перекрывал текст и .subheadline (P0-8) */
+  .l-page:has(.menu-toggler) header.head,
+  .l-page:has(.menu-toggler) .headline,
+  .l-page:has(.menu-toggler) .midheadline,
+  .l-page:has(.menu-toggler) .subheadline {
+    padding-right: 40px;
+  }
+
+  .l-page:has(.menu-toggler) .b-topic > .subheadline,
+  .l-page:has(.menu-toggler) .l-content > .subheadline,
+  .p-user_rates-index:has(.menu-toggler) .list-groups .subheadline {
+    margin-right: 38px;
+    padding-right: var(--md-space-3);
+  }
+
+  .l-page:has(.menu-toggler) .l-menu .headline,
+  .l-page:has(.menu-toggler) .l-menu .midheadline,
+  .l-page:has(.menu-toggler) .l-menu .subheadline {
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  /* Выравнивание якоря # комментария по базовой линии даты на <= 1023px (P1-7) */
+  .b-comment header .hash,
+  .b-comment header a.hash {
+    margin-top: 0;
+    vertical-align: baseline;
+    line-height: inherit;
   }
 
   .l-page .menu-toggler .toggler::before,
@@ -81,20 +143,27 @@
   }
 
   .p-dashboards-show .v2 .mobile-slider-prev::after,
-  .p-dashboards-show .v2 .mobile-slider-next::after {
+  .p-dashboards-show .v2 .mobile-slider-next::after,
+  .p-dashboards-show .v2 .mobile-slider-prev:active::after,
+  .p-dashboards-show .v2 .mobile-slider-next:active::after {
     color: var(--md-sys-color-on-surface) !important;
     text-shadow: none !important;
   }
 
-  /* Мобильные кнопки действий на комментариях/топиках */
+  /* Мобильные кнопки действий на комментариях/топиках (зона нажатия 44×44px без
+     принудительного display, чтобы не ломать нативное скрытие; .item-quote-mobile только .is-active) */
   .b-comment .item-mobile,
   .b-topic .item-mobile,
   .b-message .item-mobile,
   .b-dialog .item-mobile,
-  .b-comment .item-quote-mobile,
-  .b-topic .item-quote-mobile,
-  .b-message .item-quote-mobile,
-  .b-dialog .item-quote-mobile {
+  .b-comment .item-quote-mobile.is-active,
+  .b-topic .item-quote-mobile.is-active,
+  .b-message .item-quote-mobile.is-active,
+  .b-dialog .item-quote-mobile.is-active {
+    min-width: 44px;
+    min-height: 44px;
+    line-height: 44px;
+    text-align: center;
     border-radius: var(--md-sys-shape-corner-full);
     color: var(--md-sys-color-on-surface-variant);
     transition:
@@ -102,26 +171,92 @@
       color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
   }
 
+  .b-comment .item-mobile::before,
+  .b-topic .item-mobile::before,
+  .b-message .item-mobile::before,
+  .b-dialog .item-mobile::before,
+  .b-comment .item-quote-mobile.is-active::before,
+  .b-topic .item-quote-mobile.is-active::before,
+  .b-message .item-quote-mobile.is-active::before,
+  .b-dialog .item-quote-mobile.is-active::before {
+    width: 44px !important;
+    line-height: 44px;
+  }
+
   .b-comment .item-mobile:hover,
   .b-comment .item-mobile:active,
   .b-topic .item-mobile:hover,
+  .b-topic .item-mobile:active,
   .b-message .item-mobile:hover,
+  .b-message .item-mobile:active,
   .b-dialog .item-mobile:hover,
-  .b-comment .item-quote-mobile:active {
+  .b-dialog .item-mobile:active,
+  .b-comment .item-quote-mobile.is-active:hover,
+  .b-comment .item-quote-mobile.is-active:active,
+  .b-topic .item-quote-mobile.is-active:hover,
+  .b-topic .item-quote-mobile.is-active:active,
+  .b-message .item-quote-mobile.is-active:hover,
+  .b-message .item-quote-mobile.is-active:active,
+  .b-dialog .item-quote-mobile.is-active:hover,
+  .b-dialog .item-quote-mobile.is-active:active {
     background-color: var(--md-state-on-surface-hover);
     color: var(--md-sys-color-primary);
+  }
+
+  .b-comment .item-mobile:focus-visible,
+  .b-topic .item-mobile:focus-visible,
+  .b-message .item-mobile:focus-visible,
+  .b-dialog .item-mobile:focus-visible,
+  .b-comment .item-quote-mobile.is-active:focus-visible,
+  .b-topic .item-quote-mobile.is-active:focus-visible,
+  .b-message .item-quote-mobile.is-active:focus-visible,
+  .b-dialog .item-quote-mobile.is-active:focus-visible {
+    background-color: var(--md-state-on-surface-focus);
+    color: var(--md-sys-color-primary);
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+  }
+
+  /* В карточках открытых топиков .inner сама является карточкой с padding — втягиваем кнопку внутрь рамки */
+  .p-topics-show .b-topic > .inner > .item-mobile,
+  .p-reviews-show .b-topic > .inner > .item-mobile,
+  .p-critiques-show .b-topic > .inner > .item-mobile {
+    top: var(--md-space-2);
+    right: var(--md-space-2);
+  }
+
+  .p-topics-show .b-topic > .inner > .item-quote-mobile.is-active,
+  .p-reviews-show .b-topic > .inner > .item-quote-mobile.is-active,
+  .p-critiques-show .b-topic > .inner > .item-quote-mobile.is-active {
+    top: var(--md-space-2);
+    right: calc(var(--md-space-2) + 48px);
   }
 
   .b-topic > .inner aside.markers,
   .b-comment > .inner aside.markers,
   .b-message > .inner aside.markers,
-  .b-dialog > .inner aside.markers {
-    padding-right: 44px;
+  .b-dialog > .inner aside.markers,
+  .b-topic > .inner header .name-date,
+  .b-comment > .inner header .name-date,
+  .b-message > .inner header .name-date,
+  .b-dialog > .inner header .name-date {
+    padding-right: 48px;
+  }
+
+  .b-topic > .inner:has(> .item-quote-mobile.is-active) aside.markers,
+  .b-comment > .inner:has(> .item-quote-mobile.is-active) aside.markers,
+  .b-message > .inner:has(> .item-quote-mobile.is-active) aside.markers,
+  .b-dialog > .inner:has(> .item-quote-mobile.is-active) aside.markers,
+  .b-topic > .inner:has(> .item-quote-mobile.is-active) header .name-date,
+  .b-comment > .inner:has(> .item-quote-mobile.is-active) header .name-date,
+  .b-message > .inner:has(> .item-quote-mobile.is-active) header .name-date,
+  .b-dialog > .inner:has(> .item-quote-mobile.is-active) header .name-date {
+    padding-right: 96px;
   }
 
   /* Запас справа, чтобы ярлык выдвижного меню не перекрывал вкладки категорий списка */
   .p-user_rates-index .b-options-floated {
-    padding-right: 36px;
+    padding-right: 40px;
   }
 
   .b-topic > .inner.is-editing aside.markers,
@@ -138,7 +273,7 @@
    -------------------------------------------------------------------------- */
 @media screen and (max-width: 959px) {
   .p-profiles .profile-head {
-    padding: var(--md-space-4);
+    padding: 0;
   }
 
   .p-profiles .profile-head .c-history {
@@ -207,7 +342,7 @@
     align-items: center;
   }
 
-  .l-top_menu-v2 .menu-dropdown.main > span {
+  .l-top_menu-v2 .menu-dropdown.main:not(.active) > span {
     background-color: transparent;
     color: var(--md-sys-color-on-surface);
   }
@@ -216,7 +351,7 @@
     padding: 0 var(--md-space-2);
   }
 
-  /* Темы дня: горизонтальная лента без разрыва строки */
+  /* Темы дня: горизонтальная лента без отрицательных полей и разрыва строки */
   .b-hot_topics-v2 {
     display: flex;
     flex-wrap: nowrap;
@@ -224,6 +359,7 @@
     gap: var(--md-space-2);
     height: auto !important;
     max-height: none;
+    margin: 0 0 var(--md-space-3);
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     white-space: nowrap;
@@ -258,13 +394,123 @@
     max-width: calc(100vw - 24px);
   }
 
-  /* Кнопки и элементы форм — комфортная высота нажатия */
+  /* Кнопки, вкладки и интерактивные контролы — мобильные зоны нажатия не ниже 44px (P1-5) */
   .b-button,
   .b-link_button,
   .b-form input[type="submit"],
   .b-form .cancel,
-  .b-add_to_list .trigger {
-    min-height: 40px;
+  .b-add_to_list .trigger,
+  .b-show_more,
+  .b-show_more-more .hide-more,
+  .b-height_shortener .expand,
+  .c-filter-select,
+  .c-ms-control {
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .b-options-floated a,
+  .b-options-floated .link,
+  .b-options-floated .action {
+    min-height: 44px;
+    padding: var(--md-space-2) var(--md-space-3);
+    box-sizing: border-box;
+  }
+
+  .b-list_switchers .switcher,
+  .c-score-preset,
+  .pagination .link,
+  .subheadline-buttons .b-link_button.mini {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .subheadline-buttons {
+    margin-top: 0;
+  }
+
+  .block2:has(> .subheadline-buttons) > .headline,
+  .block2:has(> .subheadline-buttons) > .midheadline,
+  .block2:has(> .subheadline-buttons) > .subheadline {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  .b-add_to_list .trigger-arrow {
+    flex: 0 0 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .b-reviews_navigation .review-controls .b-link_button.mini {
+    min-height: 44px;
+  }
+
+  /* Вкладки отзывов на всех смартфонах (<= 767px): зона нажатия не ниже 44×44px */
+  .b-reviews_navigation .navigation-node,
+  .b-reviews_navigation .navigation-node.is-active,
+  .b-reviews_navigation .navigation-node.is-ellipsis {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  /* Кнопки модерации .moderation a.link (нативно становятся кнопками #456 на <= 767px) */
+  .b-ban .moderation a.link,
+  .b-log_entry .moderation a.link,
+  .b-user_rate_log .moderation a.link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--md-space-4);
+    background-color: var(--md-sys-color-secondary-container);
+    border-bottom: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+
+  .b-ban .moderation a.link:hover,
+  .b-ban .moderation a.link:active,
+  .b-log_entry .moderation a.link:hover,
+  .b-log_entry .moderation a.link:active,
+  .b-user_rate_log .moderation a.link:hover,
+  .b-user_rate_log .moderation a.link:active {
+    background-color: var(--md-sys-color-secondary-container);
+    background-image: linear-gradient(
+      var(--md-state-on-secondary-container-pressed),
+      var(--md-state-on-secondary-container-pressed)
+    );
+    color: var(--md-sys-color-on-secondary-container);
+  }
+
+  .b-ban .moderation a.link:focus-visible,
+  .b-log_entry .moderation a.link:focus-visible,
+  .b-user_rate_log .moderation a.link:focus-visible {
+    background-color: var(--md-sys-color-secondary-container);
+    background-image: linear-gradient(
+      var(--md-state-on-secondary-container-focus),
+      var(--md-state-on-secondary-container-focus)
+    );
+    color: var(--md-sys-color-on-secondary-container);
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+  }
+
+  .b-ban .moderation a.link[disabled],
+  .b-ban .moderation a.link.disabled,
+  .b-log_entry .moderation a.link[disabled],
+  .b-log_entry .moderation a.link.disabled,
+  .b-user_rate_log .moderation a.link[disabled],
+  .b-user_rate_log .moderation a.link.disabled {
+    background-color: var(--md-state-disabled-container);
+    background-image: none;
+    color: var(--md-state-disabled-content);
   }
 
   /* Пагинация */
@@ -298,18 +544,42 @@
     margin-bottom: var(--md-space-3);
   }
 
+  .b-db_entry .b-rate {
+    flex-wrap: wrap;
+    row-gap: var(--md-space-1);
+  }
+
   .b-db_entry .b-add_to_list {
     width: 100%;
   }
 
-  .b-rate {
-    padding: var(--md-space-3);
+  .b-db_entry .b-add_to_list .trigger,
+  .b-db_entry .b-add_to_list .option {
+    max-width: none;
   }
 
-  /* Профиль пользователя (.p-profiles) */
+  /* Кнопки действий у постера тайтла на всех смартфонах (<= 767px): зона нажатия 44×44px
+     без переопределения display (сохраняет скрытие .hidden и [data-guest]) */
+  .b-subposter-action {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    text-align: center;
+    border-radius: var(--md-sys-shape-corner-full);
+  }
+
+  .b-subposter-action::before {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+  }
+
+  /* Профиль пользователя (.p-profiles): ровная левая/правая ось с .lifetime и .activity */
   .p-profiles .profile-head {
-    padding: var(--md-space-3);
-    border-radius: var(--md-sys-shape-corner-medium);
+    padding: 0;
+    border-radius: 0;
   }
 
   .p-profiles .profile-head .c-brief header .misc {
@@ -317,13 +587,12 @@
   }
 
   .profile-actions > a {
-    min-width: 40px;
-    min-height: 40px;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .p-profiles-show .lifetime,
-  .p-profiles-show .profile-content .activity,
-  .p-profiles-show .about {
+  .p-profiles-show .profile-content .activity {
     padding: var(--md-space-3);
   }
 
@@ -343,7 +612,7 @@
   .p-dialogs .b-options-floated > a,
   .p-messages .b-options-floated > a {
     flex: 0 0 auto;
-    min-height: 40px;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
   }
@@ -446,8 +715,15 @@
 
   /* Подвал */
   .l-footer {
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--md-space-2);
     padding: var(--md-space-4) var(--md-space-3);
     text-align: center;
+  }
+
+  .l-footer .copyright {
+    margin-left: 0;
   }
 
   .l-footer .links {
@@ -455,7 +731,7 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: var(--md-space-2);
-    margin-bottom: var(--md-space-2);
+    margin-bottom: 0;
   }
 
   .l-footer .links a {
@@ -478,26 +754,17 @@
     line-height: 1.625rem;
   }
 
-  /* Профиль на узких экранах */
+  /* Профиль на узких экранах: точное центрирование аватара 80×80 над заголовком */
   .p-profiles .profile-head .c-brief .avatar {
+    display: flex;
+    justify-content: center;
+    width: auto;
     float: none;
     margin: 0 auto var(--md-space-3);
   }
 
   .p-profiles .profile-head .c-brief header {
     text-align: center;
-  }
-
-  /* Кнопки действий под постером тайтла на всю ширину */
-  .b-subposter-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--md-space-1);
-  }
-
-  .b-subposter-action {
-    min-height: 40px;
-    border-radius: var(--md-sys-shape-corner-full);
   }
 
   /* Комментарии и цитаты на узком экране */
@@ -531,7 +798,7 @@
   .b-footer_vote .vote-group .vote {
     flex: 1 1 auto;
     justify-content: center;
-    min-height: 40px;
+    min-height: 44px;
   }
 
   /* Таблицы списков: минимальные отступы ячеек */
@@ -557,7 +824,8 @@
     flex-wrap: wrap;
   }
 
-  .b-reviews_navigation .navigation-node {
+  .b-reviews_navigation .navigation-node,
+  .b-reviews_navigation .navigation-node.is-ellipsis {
     padding: 6px 8px;
     font-size: var(--md-sys-typescale-label-medium-size);
   }

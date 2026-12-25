@@ -29,6 +29,10 @@
 
 .p-topics .l-menu .block2 .subheadline {
   margin-bottom: var(--md-space-2);
+  padding: 2px 4px;
+  background-color: transparent;
+  color: var(--md-sys-color-primary);
+  font-size: var(--md-sys-typescale-title-small-size);
 }
 
 .b-forums {
@@ -38,12 +42,24 @@
 
 .b-forums .forum {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-space-2);
   min-height: 32px;
   padding: 4px var(--md-space-2);
-  margin: 2px 0;
+  margin: 2px calc(var(--md-space-2) * -1);
   border-radius: var(--md-sys-shape-corner-small);
   transition:
     background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-forums .forum .link-with-input {
+  order: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
 }
 
 .b-forums .forum:hover {
@@ -74,31 +90,37 @@
 }
 
 .b-forums .forum .topics {
+  order: 2;
+  flex: 0 0 auto;
+  float: none;
+  margin: 0;
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-label-small-size);
   line-height: var(--md-sys-typescale-label-small-line);
 }
 
+/* Не задаём display на .b-forums .reload, чтобы не ломать нативное display: none до выбора чекбоксов */
 .b-forums .reload {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  box-sizing: border-box;
   width: 100%;
   min-height: 36px;
   margin-top: var(--md-space-2);
-  padding: 0 var(--md-space-4);
+  padding: 8px var(--md-space-4);
   background-color: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
   border: none;
   border-radius: var(--md-sys-shape-corner-full);
   font-size: var(--md-sys-typescale-label-large-size);
   font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: var(--md-sys-typescale-label-large-line);
+  text-align: center;
   text-decoration: none;
   transition:
     background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
 }
 
 .b-forums .reload:hover {
+  background-color: var(--md-sys-color-secondary-container);
   background-image: linear-gradient(
     var(--md-state-on-secondary-container-hover),
     var(--md-state-on-secondary-container-hover)
@@ -107,10 +129,31 @@
   text-decoration: none;
 }
 
+.b-forums .reload:focus-visible {
+  background-color: var(--md-sys-color-secondary-container);
+  background-image: linear-gradient(
+    var(--md-state-on-secondary-container-focus),
+    var(--md-state-on-secondary-container-focus)
+  );
+  color: var(--md-sys-color-on-secondary-container);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.b-forums .reload:active {
+  background-color: var(--md-sys-color-secondary-container);
+  background-image: linear-gradient(
+    var(--md-state-on-secondary-container-pressed),
+    var(--md-state-on-secondary-container-pressed)
+  );
+  color: var(--md-sys-color-on-secondary-container);
+}
+
 /* Боковые списки форума: клубы, прикреплённое, рецензии, календарь, турниры */
 .p-topics .l-menu .clubs .entry,
 .p-topics .l-menu .sticky-topics .topic,
 .p-topics .l-menu .reviews .entry,
+.p-topics .l-menu .critiques .entry,
 .p-topics .l-menu .calendar .entry,
 .p-topics .l-menu .contests .contest {
   padding: var(--md-space-2);
@@ -125,6 +168,7 @@
 .p-topics .l-menu .clubs .entry:last-child,
 .p-topics .l-menu .sticky-topics .topic:last-child,
 .p-topics .l-menu .reviews .entry:last-child,
+.p-topics .l-menu .critiques .entry:last-child,
 .p-topics .l-menu .calendar .entry:last-child,
 .p-topics .l-menu .contests .contest:last-child {
   border-bottom: none;
@@ -133,6 +177,7 @@
 .p-topics .l-menu .clubs .entry:hover,
 .p-topics .l-menu .sticky-topics .topic:hover,
 .p-topics .l-menu .reviews .entry:hover,
+.p-topics .l-menu .critiques .entry:hover,
 .p-topics .l-menu .calendar .entry:hover,
 .p-topics .l-menu .contests .contest:hover {
   background-color: var(--md-state-on-surface-hover);
@@ -141,6 +186,7 @@
 .p-topics .l-menu .clubs .entry .title,
 .p-topics .l-menu .sticky-topics .topic .title,
 .p-topics .l-menu .reviews .entry .title,
+.p-topics .l-menu .critiques .entry .title,
 .p-topics .l-menu .calendar .entry .title {
   color: var(--md-sys-color-on-surface);
   font-weight: 500;
@@ -150,23 +196,44 @@
 .p-topics .l-menu .clubs .entry:hover .title,
 .p-topics .l-menu .sticky-topics .topic:hover .title,
 .p-topics .l-menu .reviews .entry:hover .title,
+.p-topics .l-menu .critiques .entry:hover .title,
 .p-topics .l-menu .calendar .entry:hover .title {
   color: var(--md-sys-color-primary);
 }
 
+.p-topics .l-menu .sticky-topics .topic .title::after,
+.p-topics .l-menu .contests .contest .title::after {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
 .p-topics .l-menu .clubs .entry .misc,
+.p-topics .l-menu .clubs .entry .misc.date,
+.p-topics .l-menu .clubs .entry a .misc,
+.p-topics .l-menu .sticky-topics .topic .misc,
+.p-topics .l-menu .sticky-topics .topic .misc.date,
 .p-topics .l-menu .sticky-topics .topic .notice,
 .p-topics .l-menu .sticked-topics .topic .notice,
 .p-topics .l-menu .reviews .entry .misc,
+.p-topics .l-menu .reviews .entry .misc.date,
+.p-topics .l-menu .reviews .entry a .misc,
+.p-topics .l-menu .critiques .entry .misc,
+.p-topics .l-menu .critiques .entry .misc.date,
+.p-topics .l-menu .critiques .entry a .misc,
 .p-topics .l-menu .calendar .entry .misc,
-.p-topics .l-menu .contests .contest .notice {
-  color: var(--md-sys-color-on-surface-variant);
+.p-topics .l-menu .calendar .entry .misc.date,
+.p-topics .l-menu .calendar .entry a .misc,
+.p-topics .l-menu .contests .contest .misc,
+.p-topics .l-menu .contests .contest .misc.date,
+.p-topics .l-menu .contests .contest .notice,
+.p-topics .l-menu li.entry > a > span.misc {
+  color: var(--md-sys-color-on-surface-variant) !important;
   font-size: var(--md-sys-typescale-body-small-size);
   line-height: var(--md-sys-typescale-body-small-line);
 }
 
 .p-topics .l-menu .clubs .entry img,
-.p-topics .l-menu .reviews .entry img {
+.p-topics .l-menu .reviews .entry img,
+.p-topics .l-menu .critiques .entry img {
   border-radius: var(--md-sys-shape-corner-small);
 }
 
@@ -182,7 +249,9 @@
 
 .b-topic.b-topic-preview,
 .b-topic.b-topic-minified,
-.p-topics-show .b-topic > .inner {
+.p-topics-show .b-topic > .inner,
+.p-reviews-show .b-topic > .inner,
+.p-critiques-show .b-topic > .inner {
   padding: var(--md-space-4);
   margin: 0 0 var(--md-space-3);
   background-color: var(--md-sys-color-surface-container-low);
@@ -233,6 +302,8 @@
   text-decoration: none;
 }
 
+.b-topic > .inner header .name-date .about,
+.b-topic > .inner header .name-date .about span,
 .b-topic > .inner header .name-date .time,
 .b-topic > .inner header .name-date .time time {
   color: var(--md-sys-color-on-surface-variant);
@@ -264,9 +335,14 @@
 
 .b-status-line .section,
 .b-status-line .section time,
+.b-status-line .section.created_at time,
+.b-status-line .section.changed_at time,
 .b-status-line .section .comments,
+.b-status-line .section.main .comments,
 .b-status-line .section .collection-size,
-.b-status-line .section .is-pinned {
+.b-status-line .section.main .collection-size,
+.b-status-line .section .is-pinned,
+.b-status-line .section.main .is-pinned {
   color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -289,9 +365,32 @@
   border-color: var(--md-sys-color-outline-variant);
 }
 
-.b-review-topic .review-votes_count {
+.b-review-topic .review-votes_count,
+.b-critique_votes::before,
+.b-critique_votes span,
+.b-critique_votes .user-vote .voted-for::before,
+.b-critique_votes .user-vote .voted-for::after,
+.b-critique_votes .user-vote .voted-against::before,
+.b-critique_votes .user-vote .voted-against::after {
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-body-small-size);
+}
+
+.b-critique-topic .critique-stars .title {
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-critique_votes .votes-for,
+.b-critique_votes .user-vote .voted-for {
+  color: var(--shiki-status-completed);
+  font-weight: 500;
+}
+
+.b-critique_votes .votes-against,
+.b-critique_votes .user-vote .voted-against,
+.b-critique_votes .warn {
+  color: var(--md-sys-color-error);
+  font-weight: 500;
 }
 
 /* Голосование за полезность отзыва / новости (.b-footer_vote, .footer-vote) */
@@ -309,10 +408,27 @@
   color: var(--md-sys-color-on-surface);
 }
 
+.b-footer_vote .star::before {
+  color: var(--md-sys-color-primary);
+}
+
 .b-footer_vote .notice,
 .b-topic .footer-vote .notice {
+  margin-right: var(--md-space-2);
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-body-medium-size);
+}
+
+.b-footer_vote .vote-group,
+.b-topic .footer-vote .vote-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--md-space-2);
+}
+
+.b-footer_vote .vote-group .separator,
+.b-topic .footer-vote .vote-group .separator {
+  display: none;
 }
 
 .b-footer_vote .vote-group .vote,
@@ -328,6 +444,7 @@
   border-radius: var(--md-sys-shape-corner-full);
   font-size: var(--md-sys-typescale-label-medium-size);
   font-weight: var(--md-sys-typescale-label-medium-weight);
+  opacity: 1;
   cursor: pointer;
   transition:
     background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
@@ -335,7 +452,16 @@
     border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
 }
 
-.b-footer_vote .vote-group .vote span {
+.b-footer_vote .vote-group .vote::before,
+.b-topic .footer-vote .vote-group .vote::before {
+  padding-right: 0;
+}
+
+.b-footer_vote .vote-group .vote span,
+.b-footer_vote .vote-group .vote:hover span,
+.b-footer_vote .vote-group .vote span:hover,
+.b-footer_vote .vote-group .vote span:active,
+.b-topic .footer-vote .vote-group .vote span {
   border: none;
   color: inherit;
 }
@@ -356,6 +482,12 @@
   background-color: var(--md-sys-color-error-container);
   color: var(--md-sys-color-on-error-container);
   border-color: var(--md-sys-color-error);
+}
+
+.b-footer_vote .vote-group .vote:focus-visible,
+.b-topic .footer-vote .vote-group .vote:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
 }
 
 /* --------------------------------------------------------------------------
@@ -385,6 +517,12 @@
 
 .b-news_wall-topic > a[href]:active {
   background-color: var(--md-sys-color-surface-container-high);
+}
+
+/* Внутренний outline-offset защищает :focus-visible карточки от обрезки родительским overflow */
+.b-news_wall-topic > a[href]:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
 }
 
 .b-news_wall-topic .poster {
@@ -476,7 +614,9 @@
   line-height: 1.55;
 }
 
-.b-comment {
+.b-comment,
+.b-comment:first-child,
+.b-topic > .b-comments:not(.is-headline) .b-comment:first-child {
   position: relative;
   padding: var(--md-space-3) var(--md-space-4);
   margin: 0 0 var(--md-space-2);
@@ -489,7 +629,9 @@
 }
 
 /* Внутри превью топика на форуме комментарии разделяются тонкой линией без вложенных рамок */
-.b-topic-preview .b-comment {
+.b-topic-preview .b-comment,
+.b-topic-preview .b-comment:first-child,
+.b-topic-preview > .b-comments:not(.is-headline) .b-comment:first-child {
   padding: var(--md-space-3) 0;
   margin: 0;
   background-color: transparent;
@@ -500,6 +642,7 @@
 
 /* Внутри тултипа комментарий без рамки и лишних отступов */
 .tooltip .b-comment,
+.tooltip .b-comment:first-child,
 .tooltip-details .b-comment {
   padding: 0;
   margin: 0;
@@ -513,7 +656,7 @@
 }
 
 .b-comment > .inner header {
-  min-height: 36px;
+  min-height: 24px;
   margin-bottom: var(--md-space-1);
 }
 
@@ -526,8 +669,14 @@
 
 .b-comment > .inner header .name-date a.name,
 .b-comment > .inner .name-date .name,
+.b-comment > .inner .name-date span.name,
 .b-message > .inner header .name-date a.name,
-.b-dialog > .inner header .name-date a.name {
+.b-message > .inner .name-date span.name,
+.b-message .broken header .name-date a.name,
+.b-message .broken header .name-date a.name:hover,
+.b-message .broken header .name-date a.name:active,
+.b-dialog > .inner header .name-date a.name,
+.b-dialog > .inner .name-date span.name {
   color: var(--md-sys-color-on-surface);
   font-size: var(--md-sys-typescale-title-small-size);
   font-weight: 500;
@@ -536,14 +685,17 @@
     color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
 }
 
+.b-comment > .inner .name-date a.name .normal,
 .b-comment > .inner header .name-date a.name .normal,
+.b-message > .inner .name-date a.name .normal,
 .b-message > .inner header .name-date a.name .normal,
+.b-dialog > .inner .name-date a.name .normal,
 .b-dialog > .inner header .name-date a.name .normal {
   color: inherit;
 }
 
 .b-comment > .inner header .name-date a.name:hover,
-.b-comment > .inner .name-date .name:hover,
+.b-comment > .inner .name-date a.name:hover,
 .b-message > .inner header .name-date a.name:hover,
 .b-dialog > .inner header .name-date a.name:hover {
   color: var(--md-sys-color-primary);
@@ -559,11 +711,16 @@
   line-height: var(--md-sys-typescale-body-small-line);
 }
 
-.b-comment header .hash {
+.b-comment header .hash,
+.b-comment header a.hash {
+  margin-top: 0;
+  vertical-align: baseline;
+  line-height: inherit;
   color: var(--md-sys-color-on-surface-variant);
 }
 
-.b-comment header .hash:hover {
+.b-comment header .hash:hover,
+.b-comment header a.hash:hover {
   color: var(--md-sys-color-primary);
 }
 
@@ -642,13 +799,102 @@
   color: var(--md-sys-color-primary);
 }
 
+.b-comment > .inner aside.buttons > *:focus-visible,
+.b-topic > .inner aside.buttons > *:focus-visible,
+.b-message > .inner aside.buttons > *:focus-visible,
+.b-dialog > .inner aside.buttons > *:focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.b-comment > .inner aside.buttons > *:active,
+.b-topic > .inner aside.buttons > *:active,
+.b-message > .inner aside.buttons > *:active,
+.b-dialog > .inner aside.buttons > *:active {
+  background-color: var(--md-state-on-surface-pressed);
+  color: var(--md-sys-color-primary);
+}
+
 .aside-expanded.b-comment > .inner aside.buttons,
 .aside-expanded.b-topic > .inner aside.buttons,
 .aside-expanded.b-message > .inner aside.buttons,
 .aside-expanded.b-dialog > .inner aside.buttons {
+  padding: var(--md-space-2);
   background-color: var(--md-sys-color-surface-container-high);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-medium);
+  box-shadow: var(--md-sys-elevation-2);
+}
+
+/* Перебиваем нативный color: #123 на пунктах раскрытого меню действий (нечитаемый в тёмной теме) */
+.b-comment.aside-expanded > .inner > aside.buttons .main-controls > [class*="item-"],
+.b-comment.aside-expanded > .inner > aside.buttons .delete-controls > [class*="item-"],
+.b-comment.aside-expanded > .inner > aside.buttons .moderation-controls > [class*="item-"],
+.b-topic.aside-expanded > .inner > aside.buttons .main-controls > [class*="item-"],
+.b-topic.aside-expanded > .inner > aside.buttons .delete-controls > [class*="item-"],
+.b-topic.aside-expanded > .inner > aside.buttons .moderation-controls > [class*="item-"],
+.b-message.aside-expanded > .inner > aside.buttons .main-controls > [class*="item-"],
+.b-message.aside-expanded > .inner > aside.buttons .delete-controls > [class*="item-"],
+.b-message.aside-expanded > .inner > aside.buttons .moderation-controls > [class*="item-"],
+.b-dialog.aside-expanded > .inner > aside.buttons .main-controls > [class*="item-"],
+.b-dialog.aside-expanded > .inner > aside.buttons .delete-controls > [class*="item-"],
+.b-dialog.aside-expanded > .inner > aside.buttons .moderation-controls > [class*="item-"] {
+  padding: 4px var(--md-space-2);
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-comment.aside-expanded > .inner > aside.buttons [class*="-controls"] > [class*="item-"]:hover,
+.b-topic.aside-expanded > .inner > aside.buttons [class*="-controls"] > [class*="item-"]:hover,
+.b-message.aside-expanded > .inner > aside.buttons [class*="-controls"] > [class*="item-"]:hover,
+.b-dialog.aside-expanded > .inner > aside.buttons [class*="-controls"] > [class*="item-"]:hover {
+  background-color: var(--md-state-on-surface-hover);
+  color: var(--md-sys-color-primary);
+}
+
+.b-comment.aside-expanded > .inner > aside.buttons [class*="-controls"] > [class*="item-"]:focus-visible,
+.b-topic.aside-expanded > .inner > aside.buttons [class*="-controls"] > [class*="item-"]:focus-visible,
+.b-message.aside-expanded > .inner > aside.buttons [class*="-controls"] > [class*="item-"]:focus-visible,
+.b-dialog.aside-expanded > .inner > aside.buttons [class*="-controls"] > [class*="item-"]:focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
+}
+
+.b-comment.aside-expanded > .inner > aside.buttons [class*="-controls"] > [class*="item-"]:active,
+.b-topic.aside-expanded > .inner > aside.buttons [class*="-controls"] > [class*="item-"]:active,
+.b-message.aside-expanded > .inner > aside.buttons [class*="-controls"] > [class*="item-"]:active,
+.b-dialog.aside-expanded > .inner > aside.buttons [class*="-controls"] > [class*="item-"]:active {
+  background-color: var(--md-state-on-surface-pressed);
+  color: var(--md-sys-color-primary);
+}
+
+.b-comment.aside-expanded > .inner > aside.buttons .moderation-controls .item-summary.selected,
+.b-topic.aside-expanded > .inner > aside.buttons .moderation-controls .item-summary.selected,
+.b-message.aside-expanded > .inner > aside.buttons .moderation-controls .item-summary.selected,
+.b-dialog.aside-expanded > .inner > aside.buttons .moderation-controls .item-summary.selected {
+  color: var(--shiki-status-completed);
+}
+
+.b-comment.aside-expanded > .inner > aside.buttons .moderation-controls .item-offtopic.selected,
+.b-topic.aside-expanded > .inner > aside.buttons .moderation-controls .item-offtopic.selected,
+.b-message.aside-expanded > .inner > aside.buttons .moderation-controls .item-offtopic.selected,
+.b-dialog.aside-expanded > .inner > aside.buttons .moderation-controls .item-offtopic.selected {
+  color: var(--md-sys-color-error);
+}
+
+.b-comment > .inner aside.moderation-ban-form,
+.b-topic > .inner aside.moderation-ban-form,
+.b-message > .inner aside.moderation-ban-form,
+.b-dialog > .inner aside.moderation-ban-form {
+  padding: var(--md-space-3);
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  color: var(--md-sys-color-on-surface);
 }
 
 /* Упоминания и блок ответов (.b-mention, .b-replies) */
@@ -684,7 +930,8 @@
 }
 
 /* Загрузчики, скрытие и раскрытие комментариев.
-   Свойство display не задаём, чтобы не ломать нативное скрытие неактивных кнопок. */
+   Свойство display не задаём, чтобы не ломать нативное скрытие неактивных кнопок.
+   Класс .collapsed ограничен блоками комментариев/топиков, чтобы не затрагивать .b-postloader.collapsed. */
 .b-comments .comments-loader,
 .b-comments .comments-hider,
 .b-comments .comments-expander,
@@ -692,7 +939,9 @@
 .b-comments .messages-postloader,
 .b-forum .faye-loader,
 .b-topic .faye-loader,
-.collapsed,
+.b-comments .collapsed,
+.b-topic .collapsed,
+.b-comment .collapsed,
 .collapsed + .spoiler .hide-expanded {
   padding: var(--md-space-2) var(--md-space-4);
   margin: var(--md-space-2) 0;
@@ -715,8 +964,11 @@
 .b-comments .messages-postloader:hover,
 .b-forum .faye-loader:hover,
 .b-topic .faye-loader:hover,
-.collapsed:hover,
+.b-comments .collapsed:hover,
+.b-topic .collapsed:hover,
+.b-comment .collapsed:hover,
 .collapsed + .spoiler .hide-expanded:hover {
+  background-color: var(--md-sys-color-secondary-container);
   background-image: linear-gradient(
     var(--md-state-on-secondary-container-hover),
     var(--md-state-on-secondary-container-hover)
@@ -724,17 +976,44 @@
   color: var(--md-sys-color-on-secondary-container);
 }
 
+.b-comments .comments-loader:focus-visible,
+.b-comments .comments-hider:focus-visible,
+.b-comments .comments-expander:focus-visible,
+.b-comments .faye-loader:focus-visible,
+.b-comments .messages-postloader:focus-visible,
+.b-forum .faye-loader:focus-visible,
+.b-topic .faye-loader:focus-visible,
+.b-comments .collapsed:focus-visible,
+.b-topic .collapsed:focus-visible,
+.b-comment .collapsed:focus-visible,
+.collapsed + .spoiler .hide-expanded:focus-visible {
+  background-color: var(--md-sys-color-secondary-container);
+  background-image: linear-gradient(
+    var(--md-state-on-secondary-container-focus),
+    var(--md-state-on-secondary-container-focus)
+  );
+  color: var(--md-sys-color-on-secondary-container);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
 .b-comments .comments-loader:active,
 .b-comments .comments-hider:active,
 .b-comments .comments-expander:active,
 .b-comments .faye-loader:active,
 .b-comments .messages-postloader:active,
-.collapsed:active,
+.b-forum .faye-loader:active,
+.b-topic .faye-loader:active,
+.b-comments .collapsed:active,
+.b-topic .collapsed:active,
+.b-comment .collapsed:active,
 .collapsed + .spoiler .hide-expanded:active {
+  background-color: var(--md-sys-color-secondary-container);
   background-image: linear-gradient(
     var(--md-state-on-secondary-container-pressed),
     var(--md-state-on-secondary-container-pressed)
   );
+  color: var(--md-sys-color-on-secondary-container);
 }
 
 .b-comments .comments-collapser {
@@ -746,6 +1025,13 @@
 .b-comments .comments-collapser:hover {
   background-color: var(--md-state-primary-hover);
   color: var(--md-sys-color-primary);
+}
+
+.b-comments .comments-collapser:focus-visible {
+  background-color: var(--md-state-primary-focus);
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
 }
 
 .b-comments .comments-loaded,
@@ -761,9 +1047,41 @@
   box-shadow: var(--md-sys-elevation-2);
 }
 
-/* Ограничитель высоты длинных комментариев/топиков (.b-height_shortener)
-   Градиент плавно скрывает нижнюю строку, а текст и стрелка объединены в одну pill-кнопку. */
-.b-height_shortener .shade {
+.b-comments-notifier:hover {
+  background-color: var(--md-sys-color-primary-container);
+  background-image: linear-gradient(
+    var(--md-state-on-primary-container-hover),
+    var(--md-state-on-primary-container-hover)
+  );
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.b-comments-notifier:focus-visible {
+  background-color: var(--md-sys-color-primary-container);
+  background-image: linear-gradient(
+    var(--md-state-on-primary-container-focus),
+    var(--md-state-on-primary-container-focus)
+  );
+  color: var(--md-sys-color-on-primary-container);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.b-comments-notifier:active {
+  background-color: var(--md-sys-color-primary-container);
+  background-image: linear-gradient(
+    var(--md-state-on-primary-container-pressed),
+    var(--md-state-on-primary-container-pressed)
+  );
+  color: var(--md-sys-color-on-primary-container);
+}
+
+/* Внутри карточек комментариев, топиков и отзывов градиент шторки совпадает с фоном карточки */
+.b-comment .b-height_shortener .shade,
+.b-topic .b-height_shortener .shade,
+.b-review-topic .b-height_shortener .shade,
+.b-dialog .b-height_shortener .shade,
+.b-message .b-height_shortener .shade {
   height: 28px;
   margin-top: -28px;
   background: linear-gradient(
@@ -771,48 +1089,6 @@
     transparent 0%,
     var(--md-sys-color-surface-container-low) 92%
   ) !important;
-}
-
-.b-height_shortener .expand {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px var(--md-space-3);
-  margin-top: var(--md-space-2);
-  background-color: var(--md-sys-color-surface-container-high);
-  border: 1px solid var(--md-sys-color-outline-variant);
-  border-radius: var(--md-sys-shape-corner-full);
-  color: var(--md-sys-color-primary);
-  font-size: var(--md-sys-typescale-label-medium-size);
-  font-weight: var(--md-sys-typescale-label-medium-weight);
-  line-height: 1.25;
-  transition:
-    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-    border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
-}
-
-.b-height_shortener .expand:hover {
-  background-color: var(--md-sys-color-surface-container-highest);
-  border-color: var(--md-sys-color-outline);
-  color: var(--md-sys-color-primary);
-}
-
-.b-height_shortener .expand span {
-  display: inline;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  color: inherit;
-}
-
-.b-height_shortener .expand::after,
-.b-height_shortener:hover .expand::after {
-  content: "↓";
-  display: inline-block;
-  margin-left: 0;
-  color: inherit;
-  font-size: 1em;
-  line-height: 1;
 }
 
 /* --------------------------------------------------------------------------
@@ -845,45 +1121,86 @@ body[data-locale] .b-broadcast_marker::before {
   line-height: 1.4;
 }
 
-body[data-locale] .b-new_marker::before {
+/* Неактивное состояние .off для всех 6 маркеров: специфичность (0,3,2) перебивает
+   body[data-locale="ru|en"] .b-*_marker.off::before из application.css */
+body[data-locale] .b-new_marker.off::before,
+body[data-locale] .b-offtopic_marker.off::before,
+body[data-locale] .b-offtopic_marker.active.off::before,
+body[data-locale] .b-summary_marker.off::before,
+body[data-locale] .b-spoiler_marker.off::before,
+body[data-locale] .b-abuse_marker.off::before,
+body[data-locale] .b-broadcast_marker.off::before {
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
+  border-color: var(--md-sys-color-outline-variant);
+}
+
+body[data-locale] .b-new_marker:focus-visible,
+body[data-locale] .b-offtopic_marker:focus-visible,
+body[data-locale] .b-summary_marker:focus-visible,
+body[data-locale] .b-spoiler_marker:focus-visible,
+body[data-locale] .b-abuse_marker:focus-visible,
+body[data-locale] .b-broadcast_marker:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+body[data-locale] .b-new_marker::before,
+body[data-locale] .b-new_marker.active:hover::before,
+body[data-locale] .b-new_marker.active:active::before,
+body[data-locale] .b-new_marker.off:hover::before,
+body[data-locale] .b-new_marker.off:active::before {
   background-color: var(--shiki-marker-new-bg);
   color: var(--shiki-marker-new);
   border-color: var(--shiki-marker-new);
 }
 
 body[data-locale] .b-offtopic_marker::before,
-body[data-locale] .b-offtopic_marker.active::before {
+body[data-locale] .b-offtopic_marker.active::before,
+body[data-locale] .b-offtopic_marker.active:hover::before,
+body[data-locale] .b-offtopic_marker.active:active::before,
+body[data-locale] .b-offtopic_marker.off:hover::before,
+body[data-locale] .b-offtopic_marker.off:active::before {
   background-color: var(--shiki-marker-offtop-bg);
   color: var(--shiki-marker-offtop);
   border-color: var(--shiki-marker-offtop);
 }
 
-body[data-locale] .b-offtopic_marker.off::before,
-body[data-locale] .b-offtopic_marker.active.off::before {
-  background-color: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface-variant);
-  border-color: var(--md-sys-color-outline-variant);
-}
-
-body[data-locale] .b-summary_marker::before {
+body[data-locale] .b-summary_marker::before,
+body[data-locale] .b-summary_marker.active:hover::before,
+body[data-locale] .b-summary_marker.active:active::before,
+body[data-locale] .b-summary_marker.off:hover::before,
+body[data-locale] .b-summary_marker.off:active::before {
   background-color: var(--shiki-status-completed-container);
   color: var(--shiki-status-on-completed-container);
   border-color: var(--shiki-status-completed);
 }
 
-body[data-locale] .b-spoiler_marker::before {
+body[data-locale] .b-spoiler_marker::before,
+body[data-locale] .b-spoiler_marker.active:hover::before,
+body[data-locale] .b-spoiler_marker.active:active::before,
+body[data-locale] .b-spoiler_marker.off:hover::before,
+body[data-locale] .b-spoiler_marker.off:active::before {
   background-color: var(--shiki-status-on-hold-container);
   color: var(--shiki-status-on-on-hold-container);
   border-color: var(--shiki-status-on-hold);
 }
 
-body[data-locale] .b-abuse_marker::before {
+body[data-locale] .b-abuse_marker::before,
+body[data-locale] .b-abuse_marker.active:hover::before,
+body[data-locale] .b-abuse_marker.active:active::before,
+body[data-locale] .b-abuse_marker.off:hover::before,
+body[data-locale] .b-abuse_marker.off:active::before {
   background-color: var(--md-sys-color-error-container);
   color: var(--md-sys-color-on-error-container);
   border-color: var(--md-sys-color-error);
 }
 
-body[data-locale] .b-broadcast_marker::before {
+body[data-locale] .b-broadcast_marker::before,
+body[data-locale] .b-broadcast_marker.active:hover::before,
+body[data-locale] .b-broadcast_marker.active:active::before,
+body[data-locale] .b-broadcast_marker.off:hover::before,
+body[data-locale] .b-broadcast_marker.off:active::before {
   background-color: var(--md-sys-color-tertiary-container);
   color: var(--md-sys-color-on-tertiary-container);
   border-color: var(--md-sys-color-tertiary);
@@ -906,13 +1223,21 @@ body[data-locale] .b-broadcast_marker::before {
   font-style: normal;
 }
 
-/* Вложенные цитаты получают более глубокую поверхность */
+/* Вложенные цитаты (2–4 уровня): чередуем поверхности и перебиваем нативный #f9f9f9/#f6f6f6 */
 .b-quote .b-quote,
 .b-quote-v2 .b-quote-v2,
 .b-quote .b-quote-v2,
-.b-quote-v2 .b-quote {
+.b-quote-v2 .b-quote,
+.b-quote .b-quote .b-quote .b-quote,
+.b-quote-v2 .b-quote-v2 .b-quote-v2 .b-quote-v2 {
   background-color: var(--md-sys-color-surface-container);
   border-left-color: var(--md-sys-color-secondary);
+}
+
+.b-quote .b-quote .b-quote,
+.b-quote-v2 .b-quote-v2 .b-quote-v2 {
+  background-color: var(--md-sys-color-surface-container-high);
+  border-left-color: var(--md-sys-color-primary);
 }
 
 .b-quote .quoteable,
@@ -924,7 +1249,7 @@ body[data-locale] .b-broadcast_marker::before {
 }
 
 .b-quote .quoteable::before,
-.b-quote-v2::before {
+.b-quote-v2 .quoteable::before {
   color: var(--md-sys-color-primary);
 }
 
@@ -953,6 +1278,14 @@ body[data-locale] .b-broadcast_marker::before {
   background-color: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
   border-color: var(--md-sys-color-primary);
+}
+
+.b-spoiler label:focus-visible {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
 }
 
 .b-spoiler .content .before,
@@ -998,6 +1331,14 @@ body[data-locale] .b-broadcast_marker::before {
   background-color: var(--md-sys-color-surface-container-highest);
   color: var(--md-sys-color-on-surface);
   border-color: var(--md-sys-color-outline);
+}
+
+.fullwidth > .b-spoiler > label:focus-visible {
+  background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+  border-color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
 }
 
 .fullwidth > .b-spoiler > label[style*="none"] {
@@ -1067,6 +1408,12 @@ body[data-locale="en"] .fullwidth > .b-spoiler > label[style*="none"]::after {
   background-color: var(--md-state-on-surface-hover);
 }
 
+.fullwidth > .b-spoiler > .content > .before:focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
+}
+
 .fullwidth > .b-spoiler > .content > .before::before,
 .fullwidth > .b-spoiler > .content > .after {
   display: none;
@@ -1089,9 +1436,14 @@ body[data-locale="en"] .fullwidth > .b-spoiler > label[style*="none"]::after {
   text-shadow: none;
 }
 
-/* Блочный спойлер (.b-spoiler_block) */
+/* Блочный спойлер (.b-spoiler_block) и строчный скрытый текст (.b-spoiler_inline)
+   Не форсируем display: flex и width: 100% на обычных спойлерах, сохраняя нативное
+   разделение между компактным inline-flex, .is-fullwidth (flex 100%) и .is-centered. */
 .b-spoiler_block {
   margin: var(--md-space-2) 0;
+}
+
+.b-spoiler_block.is-fullwidth {
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-small);
   overflow: hidden;
@@ -1099,29 +1451,144 @@ body[data-locale="en"] .fullwidth > .b-spoiler > label[style*="none"]::after {
 }
 
 .b-spoiler_block > span {
-  display: block;
-  padding: var(--md-space-2) var(--md-space-3);
+  box-sizing: border-box;
+  padding: var(--md-space-1) var(--md-space-3);
   background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
   color: var(--md-sys-color-primary);
   font-size: var(--md-sys-typescale-label-large-size);
   font-weight: var(--md-sys-typescale-label-large-weight);
   cursor: pointer;
   transition:
-    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-spoiler_block.is-fullwidth > span {
+  width: 100%;
+  padding: var(--md-space-2) var(--md-space-3);
+  border: 0;
+  border-radius: 0;
 }
 
 .b-spoiler_block > span:hover {
+  background-color: var(--md-sys-color-surface-container-high);
   background-image: linear-gradient(
     var(--md-state-primary-hover),
     var(--md-state-primary-hover)
   );
+  color: var(--md-sys-color-primary);
+}
+
+.b-spoiler_block > span:focus-visible {
+  background-color: var(--md-sys-color-surface-container-high);
+  background-image: linear-gradient(
+    var(--md-state-primary-focus),
+    var(--md-state-primary-focus)
+  );
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
+}
+
+.b-spoiler_block > span:active {
+  background-color: var(--md-sys-color-surface-container-high);
+  background-image: linear-gradient(
+    var(--md-state-primary-pressed),
+    var(--md-state-primary-pressed)
+  );
+  color: var(--md-sys-color-primary);
+}
+
+.b-spoiler_block > span[disabled],
+.b-spoiler_block > span.disabled {
+  background-color: var(--md-state-disabled-container);
+  color: var(--md-state-disabled-content);
+}
+
+.b-spoiler_block > span > i.edit,
+.b-spoiler_block > span > i.expand,
+.b-spoiler_block > span > i.center,
+.b-spoiler_block > span > i.remove,
+.b-spoiler_block > span > i.drag-handle {
+  color: var(--md-sys-color-on-surface-variant);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+}
+
+.b-spoiler_block > span > i.edit:hover,
+.b-spoiler_block > span > i.expand:hover,
+.b-spoiler_block > span > i.center:hover,
+.b-spoiler_block > span > i.remove:hover,
+.b-spoiler_block > span > i.drag-handle:hover {
+  background: var(--md-state-on-surface-hover);
+  color: var(--md-sys-color-primary);
+}
+
+.b-spoiler_block > span > i.edit:focus-visible,
+.b-spoiler_block > span > i.expand:focus-visible,
+.b-spoiler_block > span > i.center:focus-visible,
+.b-spoiler_block > span > i.remove:focus-visible,
+.b-spoiler_block > span > i.drag-handle:focus-visible {
+  background: var(--md-state-on-surface-focus);
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 1px;
+}
+
+.b-spoiler_block > span > i.edit:active,
+.b-spoiler_block > span > i.expand:active,
+.b-spoiler_block > span > i.center:active,
+.b-spoiler_block > span > i.remove:active,
+.b-spoiler_block > span > i.drag-handle:active {
+  background: var(--md-state-on-surface-pressed);
+  color: var(--md-sys-color-primary);
 }
 
 .b-spoiler_block > div {
+  margin-top: var(--md-space-1);
   padding: var(--md-space-3);
   background-color: var(--md-sys-color-surface-container);
   color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-left: 3px solid var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-small);
+}
+
+.b-spoiler_block.is-fullwidth > div {
+  margin-top: 0;
+  border: 0;
   border-top: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 0;
+}
+
+.b-spoiler_inline {
+  padding: 0 4px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-spoiler_inline:not(.is-opened) {
+  background-color: var(--md-sys-color-surface-container-highest);
+}
+
+.b-spoiler_inline:not(.is-opened):hover,
+.b-spoiler_inline:not(.is-opened):active {
+  background-color: var(--md-sys-color-outline-variant);
+}
+
+.b-spoiler_inline.is-opened {
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-spoiler_inline.is-opened:active {
+  background-color: var(--md-sys-color-surface-container-highest);
+}
+
+.b-spoiler_inline:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
 }
 
 /* Код (инлайн и блок) */
@@ -1148,6 +1615,78 @@ code.b-code_inline {
   overflow-x: auto;
 }
 
+.b-code-v2::before {
+  background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+}
+
+/* Подсветка синтаксиса Highlight.js (.hljs) внутри блоков кода:
+   перебиваем нативный тёмный #333 и пастельные токены (#ffa/#c3e88d), нечитаемые в светлой теме. */
+.b-code-v2 .hljs,
+.hljs {
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  padding: 0;
+}
+
+.hljs-keyword,
+.hljs-literal,
+.hljs-selector-pseudo,
+.hljs-meta,
+.hljs-regexp,
+.hljs-link {
+  color: var(--md-sys-color-primary);
+}
+
+.hljs-string,
+.hljs-bullet {
+  color: var(--shiki-status-completed);
+}
+
+.hljs-tag,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-built_in {
+  color: var(--shiki-status-watching);
+}
+
+.hljs-attribute {
+  color: var(--shiki-status-rewatching);
+}
+
+.hljs-type,
+.hljs-title,
+.hljs-section,
+.hljs-quote,
+.hljs-builtin-name,
+.hljs-selector-id,
+.hljs-selector-class {
+  color: var(--shiki-status-on-hold);
+}
+
+.hljs-number,
+.hljs-symbol,
+.hljs-selector-tag {
+  color: var(--md-sys-color-tertiary);
+}
+
+.hljs-comment,
+.hljs-code {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.hljs-addition {
+  background-color: var(--shiki-status-completed-container);
+  color: var(--shiki-status-on-completed-container);
+}
+
+.hljs-deletion {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+}
+
 /* Опросы (.b-poll) */
 .b-poll {
   padding: var(--md-space-4);
@@ -1166,6 +1705,47 @@ code.b-code_inline {
   font-weight: 400;
 }
 
+.b-poll .poll-variants .poll-variant.result .votes-percent,
+.b-poll .poll-variants .poll-variant.result .votes-total,
+.b-poll .poll-variants .poll-variant.result label .voted-for::before,
+.b-poll .poll-variants .poll-variant.result label .voted-for::after {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-poll .poll-variants .poll-variant.result label .voted-for {
+  color: var(--shiki-status-completed);
+}
+
+.b-poll .poll-variants .poll-variant.result .bar .line {
+  height: 8px;
+  overflow: hidden;
+  background-color: var(--md-sys-color-surface-container-highest);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.b-poll .poll-variants .poll-variant.result .bar .line > .bar {
+  height: 8px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-sys-color-primary);
+}
+
+.b-poll .poll-variants .poll-variant.result .bar .line > .bar.s0,
+.b-poll .poll-variants .poll-variant.result .bar .line > .bar.s0:hover,
+.b-poll .poll-variants .poll-variant.result .bar .line > .bar.s1,
+.b-poll .poll-variants .poll-variant.result .bar .line > .bar.s1:hover {
+  background-color: var(--md-sys-color-primary);
+}
+
+.b-poll .poll-variants .poll-variant.result .bar .line > .bar.s2,
+.b-poll .poll-variants .poll-variant.result .bar .line > .bar.s2:hover {
+  background-color: var(--md-sys-color-tertiary);
+}
+
+.b-poll .poll-variants .poll-variant.result .bar .line > .bar.s3,
+.b-poll .poll-variants .poll-variant.result .bar .line > .bar.s3:hover {
+  background-color: var(--md-sys-color-secondary);
+}
+
 .b-poll .poll-actions .vote {
   background-color: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
@@ -1178,6 +1758,38 @@ code.b-code_inline {
   color: var(--md-sys-color-primary);
   border: 1px solid var(--md-sys-color-outline);
   border-radius: var(--md-sys-shape-corner-full);
+}
+
+.b-poll .poll-actions .abstain:hover {
+  background-color: var(--md-state-primary-hover);
+  background-image: none;
+  color: var(--md-sys-color-primary);
+}
+
+.b-poll .poll-actions .abstain:focus-visible {
+  background-color: var(--md-state-primary-focus);
+  background-image: none;
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.b-poll .poll-actions .abstain:active {
+  background-color: var(--md-state-primary-pressed);
+  background-image: none;
+  color: var(--md-sys-color-primary);
+}
+
+.b-poll .poll-actions .vote[disabled],
+.b-poll .poll-actions .vote.disabled,
+.b-poll .poll-actions .abstain[disabled],
+.b-poll .poll-actions .abstain.disabled {
+  background-color: var(--md-state-disabled-container);
+  background-image: none;
+  border-color: transparent;
+  color: var(--md-state-disabled-content);
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -1219,7 +1831,16 @@ code.b-code_inline {
   color: var(--md-sys-color-primary);
 }
 
+.b-shiki_editor aside.buttons > *:focus-visible,
+.b-shiki_editor .editor-controls .b-tooltipped:focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
 .b-shiki_editor .body .editor textarea,
+.b-shiki_editor .body .editor .prose-mirror,
 .editor textarea.b-comment,
 .editor textarea.b-message {
   width: 100%;
@@ -1237,11 +1858,49 @@ code.b-code_inline {
 }
 
 .b-shiki_editor .body .editor textarea:focus,
+.b-shiki_editor .body .editor .prose-mirror:focus,
 .editor textarea.b-comment:focus,
 .editor textarea.b-message:focus {
   border-color: var(--md-sys-color-primary);
   outline: 2px solid var(--md-sys-color-primary);
   outline-offset: -1px;
+}
+
+.b-shiki_editor-node.is-error {
+  color: var(--md-sys-color-error);
+}
+
+.b-shiki_editor .links .link-value,
+.b-shiki_editor .images .link-value,
+.b-shiki_editor .quotes .link-value,
+.b-shiki_editor .upload .link-value {
+  padding: 6px 10px;
+  background-color: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface);
+}
+
+.p-topics-edit .premoderation-note {
+  padding: var(--md-space-3) var(--md-space-4);
+  background-color: var(--md-sys-color-tertiary-container);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-medium);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.p-topics-new .topic-video .form,
+.p-topics-edit .topic-video .form,
+.p-topics-new .topic-video .remove-form,
+.p-topics-edit .topic-video .remove-form,
+.p-articles-new .topic-video .form,
+.p-articles-edit .topic-video .form,
+.p-articles-new .topic-video .remove-form,
+.p-articles-edit .topic-video .remove-form {
+  padding: var(--md-space-3);
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
 }
 
 .b-shiki_editor .body .preview {
@@ -1350,12 +2009,38 @@ code.b-code_inline {
   color: var(--md-sys-color-primary) !important;
 }
 
+.b-shiki_editor-v2 .menubar .icon:focus-visible,
+.b-shiki_editor-v2 .menubar .menu_group > *:focus-visible,
+.ProseMirror-icon:focus-visible {
+  background-color: var(--md-state-on-surface-focus) !important;
+  color: var(--md-sys-color-primary) !important;
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 1px;
+}
+
 .b-shiki_editor-v2 .menubar .icon.is-active,
 .b-shiki_editor-v2 .menubar .menu_group > *.is-active,
-.ProseMirror-menu-active {
+.ProseMirror-menu-active,
+.ProseMirror-icon.ProseMirror-menu-active:hover {
   background-color: var(--md-sys-color-primary-container) !important;
   color: var(--md-sys-color-on-primary-container) !important;
   border-radius: var(--md-sys-shape-corner-small);
+}
+
+/* Перебиваем scoped-стили vendors-*.css на мобильных кнопках тулбара ProseMirror */
+.b-shiki_editor-v2 .menubar .menu_group .mobile_placeholder:not(.is-disabled) {
+  color: var(--md-sys-color-on-surface-variant) !important;
+}
+
+.b-shiki_editor-v2 .menubar .menu_group .mobile_placeholder.is-active,
+.b-shiki_editor-v2 .menubar .menu_group .mobile_placeholder.is-active.is-button {
+  background-color: var(--md-sys-color-primary-container) !important;
+  color: var(--md-sys-color-on-primary-container) !important;
+}
+
+.b-shiki_editor-v2 .menubar .menu_group .mobile_placeholder.is-disabled {
+  color: var(--md-state-disabled-content) !important;
+  background-color: transparent !important;
 }
 
 .ProseMirror-menubar-wrapper {
@@ -1409,6 +2094,14 @@ textarea.ProseMirror:focus {
   background-color: var(--md-sys-color-surface-container-low);
   color: var(--md-sys-color-primary);
   border-radius: var(--md-sys-shape-corner-extra-small);
+  text-shadow: none;
+}
+
+.ProseMirror-invalid {
+  background-color: var(--md-sys-color-error-container) !important;
+  border: 1px solid var(--md-sys-color-error) !important;
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-error-container) !important;
 }
 
 /* Выпадающие меню, диалоги и служебные состояния ProseMirror */
@@ -1422,9 +2115,51 @@ textarea.ProseMirror:focus {
   box-shadow: var(--md-sys-elevation-2);
 }
 
+.ProseMirror-menu-dropdown-item {
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
 .ProseMirror-menu-dropdown-item:hover {
   background-color: var(--md-state-on-surface-hover) !important;
   color: var(--md-sys-color-on-surface);
+}
+
+.ProseMirror-menu-dropdown-item:focus-visible {
+  background-color: var(--md-state-on-surface-focus) !important;
+  color: var(--md-sys-color-on-surface);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
+}
+
+.ProseMirror-menu-dropdown-item:active {
+  background-color: var(--md-state-on-surface-pressed) !important;
+  color: var(--md-sys-color-on-surface);
+}
+
+.ProseMirror-menuitem {
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.ProseMirror-menuitem:hover {
+  color: var(--md-sys-color-primary);
+}
+
+.ProseMirror-menuitem:focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.ProseMirror-menuitem:active {
+  background-color: var(--md-state-on-surface-pressed);
+  color: var(--md-sys-color-primary);
 }
 
 .ProseMirror-prompt input[type="text"],
@@ -1433,11 +2168,32 @@ textarea.ProseMirror:focus {
   color: var(--md-sys-color-on-surface) !important;
   border: 1px solid var(--md-sys-color-outline);
   border-radius: var(--md-sys-shape-corner-small);
-  padding: 6px 10px;
+  padding: 6px var(--md-space-3);
 }
 
 .ProseMirror-prompt-close {
+  border-radius: var(--md-sys-shape-corner-full);
   color: var(--md-sys-color-on-surface-variant);
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.ProseMirror-prompt-close:hover {
+  background-color: var(--md-state-on-surface-hover);
+  color: var(--md-sys-color-on-surface);
+}
+
+.ProseMirror-prompt-close:focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  color: var(--md-sys-color-on-surface);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.ProseMirror-prompt-close:active {
+  background-color: var(--md-state-on-surface-pressed);
+  color: var(--md-sys-color-on-surface);
 }
 
 .b-shiki_editor-v2 .unsaved-content {
@@ -1532,13 +2288,37 @@ textarea.ProseMirror:focus {
   font-size: var(--md-sys-typescale-label-medium-size);
 }
 
-.b-reviews_navigation .navigation-node:not(.is-active):not(.is-empty):hover {
+/* Перебиваем специфичные нативные :hover / :active правила с чёрным #0b1520 и светлым фоном */
+.b-reviews_navigation .navigation-node:not(.is-active):not(.is-empty):hover,
+.b-reviews_navigation .navigation-node-all:not(.is-active):not(.is-empty):hover,
+.b-reviews_navigation .navigation-node-positive:not(.is-active):not(.is-empty):hover,
+.b-reviews_navigation .navigation-node-neutral:not(.is-active):not(.is-empty):hover,
+.b-reviews_navigation .navigation-node-negative:not(.is-active):not(.is-empty):hover {
   background-color: var(--md-state-on-surface-hover) !important;
-  color: var(--md-sys-color-on-surface);
+  color: var(--md-sys-color-on-surface) !important;
+  border-color: transparent !important;
 }
 
-.b-reviews_navigation .navigation-node:not(.is-active):not(.is-empty):active {
+.b-reviews_navigation .navigation-node:not(.is-active):not(.is-empty):active,
+.b-reviews_navigation .navigation-node-all:not(.is-active):not(.is-empty):active,
+.b-reviews_navigation .navigation-node-positive:not(.is-active):not(.is-empty):active,
+.b-reviews_navigation .navigation-node-neutral:not(.is-active):not(.is-empty):active,
+.b-reviews_navigation .navigation-node-negative:not(.is-active):not(.is-empty):active {
   background-color: var(--md-state-on-surface-pressed) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  border-color: transparent !important;
+}
+
+.b-reviews_navigation .navigation-node:not(.is-active):not(.is-empty):focus-visible {
+  background-color: var(--md-state-on-surface-focus) !important;
+  color: var(--md-sys-color-on-surface) !important;
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
+}
+
+.b-reviews_navigation .navigation-node.is-active:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
 }
 
 /* Семантические оттенки иконок вкладок отзывов */
@@ -1591,7 +2371,9 @@ textarea.ProseMirror:focus {
 
 /* Пустые вкладки отзывов (0) */
 .b-reviews_navigation .navigation-node.is-empty:not(.is-active),
-.b-reviews_navigation .navigation-node.is-empty:not(.is-active) .label {
+.b-reviews_navigation .navigation-node.is-empty:not(.is-active) .label,
+.b-reviews_navigation .navigation-node.is-empty:not(.is-active) .label::before,
+.b-reviews_navigation .navigation-node.is-empty:not(.is-active) .count {
   color: var(--md-state-disabled-content) !important;
 }
 
@@ -1650,10 +2432,9 @@ textarea.ProseMirror:focus {
   color: var(--md-sys-color-primary);
 }
 
+/* Не задаём display на .to-review, чтобы сохранить нативное display: none на .p-reviews-show */
 .b-review-topic.is-review_review_author_details > .inner .review-details .name-url .to-review,
 .b-review > .inner .review-details .name-url .to-review {
-  display: inline-flex;
-  align-items: center;
   padding: 2px 8px;
   margin: 0;
   color: var(--md-sys-color-primary);
@@ -1714,6 +2495,7 @@ textarea.ProseMirror:focus {
 }
 
 .b-review-topic.is-review_review_author_details > .inner .review-info .user-rate-label,
+.b-review-topic.is-review_review_author_details > .inner .review-info .user-rate-label.is-missing,
 .b-review > .inner .review-info .user-rate-label {
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-body-small-size);
@@ -1753,7 +2535,10 @@ textarea.ProseMirror:focus {
 
 .b-review-topic.is-review_review_author_details > .inner .review-details .opinion,
 .b-review-topic.is-review_review_author_details > .inner .review-info .opinion,
-.b-review_opinion_marker span {
+.b-review_opinion_marker span,
+.b-review_opinion_marker.is-positive input:not(:checked) + span,
+.b-review_opinion_marker.is-neutral input:not(:checked) + span,
+.b-review_opinion_marker.is-negative input:not(:checked) + span {
   margin-right: 0;
   border-radius: var(--md-sys-shape-corner-small);
   border-color: var(--md-sys-color-outline-variant);
@@ -1762,7 +2547,9 @@ textarea.ProseMirror:focus {
 
 .b-review-topic.is-review_review_author_details > .inner .review-details .opinion.positive,
 .b-review-topic.is-review_review_author_details > .inner .review-info .opinion.positive,
-.b-review_opinion_marker.is-positive input:checked + span {
+.b-review_opinion_marker.is-positive input:checked + span,
+.b-review_opinion_marker.is-positive input:not(:checked) + span:hover,
+.b-review_opinion_marker.is-positive input:not(:checked) + span:active {
   background-color: var(--shiki-status-completed-container) !important;
   color: var(--shiki-status-on-completed-container) !important;
   border-color: var(--shiki-status-completed) !important;
@@ -1770,7 +2557,9 @@ textarea.ProseMirror:focus {
 
 .b-review-topic.is-review_review_author_details > .inner .review-details .opinion.neutral,
 .b-review-topic.is-review_review_author_details > .inner .review-info .opinion.neutral,
-.b-review_opinion_marker.is-neutral input:checked + span {
+.b-review_opinion_marker.is-neutral input:checked + span,
+.b-review_opinion_marker.is-neutral input:not(:checked) + span:hover,
+.b-review_opinion_marker.is-neutral input:not(:checked) + span:active {
   background-color: var(--shiki-status-watching-container) !important;
   color: var(--shiki-status-on-watching-container) !important;
   border-color: var(--shiki-status-watching) !important;
@@ -1778,10 +2567,17 @@ textarea.ProseMirror:focus {
 
 .b-review-topic.is-review_review_author_details > .inner .review-details .opinion.negative,
 .b-review-topic.is-review_review_author_details > .inner .review-info .opinion.negative,
-.b-review_opinion_marker.is-negative input:checked + span {
+.b-review_opinion_marker.is-negative input:checked + span,
+.b-review_opinion_marker.is-negative input:not(:checked) + span:hover,
+.b-review_opinion_marker.is-negative input:not(:checked) + span:active {
   background-color: var(--md-sys-color-error-container) !important;
   color: var(--md-sys-color-on-error-container) !important;
   border-color: var(--md-sys-color-error) !important;
+}
+
+.b-review_opinion_marker input:focus-visible + span {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
 }
 
 .b-review_votes .votes-for {
@@ -1811,17 +2607,21 @@ textarea.ProseMirror:focus {
 .b-reviews_navigation .review-controls .create-review,
 .b-reviews_navigation .review-controls .create-topic {
   width: auto;
+  min-height: 36px;
   flex: 0 1 auto;
   max-width: none;
   margin: 0;
-  padding: 8px var(--md-space-5);
+  padding: 6px var(--md-space-5);
+  font-size: var(--md-sys-typescale-label-large-size);
 }
 
 /* --------------------------------------------------------------------------
    8. Диалоги и личные сообщения (.p-dialogs, .p-messages, .b-dialog, .b-message)
    -------------------------------------------------------------------------- */
 .b-dialog,
-.b-message {
+.b-dialog:first-child,
+.b-message,
+.b-message:first-child {
   position: relative;
   padding: var(--md-space-3) var(--md-space-4);
   margin: 0 0 var(--md-space-2);
@@ -1840,7 +2640,8 @@ textarea.ProseMirror:focus {
 }
 
 /* Вложенное последнее сообщение внутри карточки диалога */
-.b-dialog .b-message {
+.b-dialog .b-message,
+.b-dialog .b-message:first-child {
   padding: var(--md-space-2) 0 0;
   margin: var(--md-space-2) 0 0;
   background-color: transparent;
@@ -1866,7 +2667,10 @@ textarea.ProseMirror:focus {
   font-size: var(--md-sys-typescale-body-small-size);
 }
 
+.tooltip .b-dialog,
+.tooltip .b-dialog:first-child,
 .tooltip .b-message,
+.tooltip .b-message:first-child,
 .tooltip-details .b-message {
   padding: 0;
   margin: 0;
@@ -1897,6 +2701,14 @@ textarea.ProseMirror:focus {
   text-decoration: none;
 }
 
+.p-dialogs .b-options-floated > a:focus-visible,
+.p-messages .b-options-floated > a:focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  color: var(--md-sys-color-on-surface);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
+}
+
 .p-dialogs .b-options-floated > a.selected,
 .p-messages .b-options-floated > a.selected {
   color: var(--md-sys-color-primary);
@@ -1917,4 +2729,216 @@ textarea.ProseMirror:focus {
   background-color: var(--md-state-on-surface-hover);
   color: var(--md-sys-color-primary);
   text-decoration: none;
+}
+
+.p-messages .mass-actions .action::after {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* --------------------------------------------------------------------------
+   9. Модерация, баны, логи и опасные действия (.b-ban, .b-log_entry, .b-user_rate_log, .b-dangerous-actions)
+   -------------------------------------------------------------------------- */
+.b-ban .date,
+.b-ban .duration,
+.b-ban .id-label,
+.b-ban .comment-hash,
+.b-ban .destroy,
+.b-ban .abuser::before,
+.b-ban .abuser::after,
+.b-log_entry .date,
+.b-log_entry .id-label,
+.b-log_entry .comment-hash,
+.b-log_entry .change-details .reason span,
+.b-log_entry .change-details .field-changes .label,
+.b-user_rate_log .date,
+.b-user_rate_log .id-label,
+.b-user_rate_log .comment-hash,
+.b-user_rate_log .info .field .label {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-ban .abuser {
+  color: var(--md-sys-color-primary);
+}
+
+.b-ban .abuser:hover,
+.b-ban .abuser:active {
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.b-ban .duration-ban {
+  color: var(--md-sys-color-error);
+}
+
+.b-ban .duration-warning {
+  color: var(--shiki-status-on-hold);
+}
+
+.b-log_entry > .reason,
+.b-log_entry > .reason a {
+  color: var(--md-sys-color-tertiary);
+}
+
+.b-log_entry .change-details .field-changes .diff ins {
+  background: var(--shiki-status-completed-container) !important;
+  color: var(--shiki-status-on-completed-container);
+}
+
+.b-log_entry .change-details .field-changes .diff del {
+  background: var(--md-sys-color-error-container) !important;
+  color: var(--md-sys-color-on-error-container);
+}
+
+/* Кнопки модерации в .b-ban / .b-log_entry / .b-user_rate_log (перебивают #456 / #1d78b7 / #155785) */
+.b-ban .moderation a:not(.link),
+.b-log_entry .moderation a:not(.link),
+.b-user_rate_log .moderation a:not(.link) {
+  background-color: var(--md-sys-color-secondary-container);
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.b-ban .moderation a:not(.link):hover,
+.b-log_entry .moderation a:not(.link):hover,
+.b-user_rate_log .moderation a:not(.link):hover {
+  background-color: var(--md-sys-color-secondary-container);
+  background-image: linear-gradient(
+    var(--md-state-on-secondary-container-hover),
+    var(--md-state-on-secondary-container-hover)
+  );
+  color: var(--md-sys-color-on-secondary-container);
+  text-decoration: none;
+}
+
+.b-ban .moderation a:not(.link):focus-visible,
+.b-log_entry .moderation a:not(.link):focus-visible,
+.b-user_rate_log .moderation a:not(.link):focus-visible {
+  background-color: var(--md-sys-color-secondary-container);
+  background-image: linear-gradient(
+    var(--md-state-on-secondary-container-focus),
+    var(--md-state-on-secondary-container-focus)
+  );
+  color: var(--md-sys-color-on-secondary-container);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.b-ban .moderation a:not(.link):active,
+.b-log_entry .moderation a:not(.link):active,
+.b-user_rate_log .moderation a:not(.link):active {
+  background-color: var(--md-sys-color-secondary-container);
+  background-image: linear-gradient(
+    var(--md-state-on-secondary-container-pressed),
+    var(--md-state-on-secondary-container-pressed)
+  );
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.b-ban .moderation a[disabled]:not(.link),
+.b-ban .moderation a.disabled:not(.link),
+.b-log_entry .moderation a[disabled]:not(.link),
+.b-log_entry .moderation a.disabled:not(.link),
+.b-user_rate_log .moderation a[disabled]:not(.link),
+.b-user_rate_log .moderation a.disabled:not(.link) {
+  background-color: var(--md-state-disabled-container);
+  background-image: none;
+  color: var(--md-state-disabled-content);
+}
+
+/* Текстовые ссылки модерации .moderation a.link на десктопе (перебивают нативные #1d78b7 / #155785) */
+.b-ban .moderation a.link,
+.b-log_entry .moderation a.link,
+.b-user_rate_log .moderation a.link {
+  background-color: transparent;
+  color: var(--md-sys-color-primary);
+  border-bottom-color: var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-ban .moderation a.link:hover,
+.b-log_entry .moderation a.link:hover,
+.b-user_rate_log .moderation a.link:hover {
+  background-color: var(--md-state-primary-hover);
+  color: var(--md-sys-color-primary);
+  border-bottom-color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.b-ban .moderation a.link:focus-visible,
+.b-log_entry .moderation a.link:focus-visible,
+.b-user_rate_log .moderation a.link:focus-visible {
+  background-color: var(--md-state-primary-focus);
+  color: var(--md-sys-color-primary);
+  border-bottom-color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+  text-decoration: none;
+}
+
+.b-ban .moderation a.link:active,
+.b-log_entry .moderation a.link:active,
+.b-user_rate_log .moderation a.link:active {
+  background-color: var(--md-state-primary-pressed);
+  color: var(--md-sys-color-primary);
+  border-bottom-color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.b-ban .moderation a.link[disabled],
+.b-ban .moderation a.link.disabled,
+.b-log_entry .moderation a.link[disabled],
+.b-log_entry .moderation a.link.disabled,
+.b-user_rate_log .moderation a.link[disabled],
+.b-user_rate_log .moderation a.link.disabled {
+  background-color: transparent;
+  color: var(--md-state-disabled-content);
+  border-bottom-color: transparent;
+}
+
+/* Опасные действия (.b-dangerous-actions .collapsed): перебиваем нативный розовый #fee7e8/#fed3d6 */
+.b-dangerous-actions .collapsed {
+  padding: var(--md-space-2) var(--md-space-4);
+  background-color: var(--md-sys-color-error-container);
+  border: 1px solid var(--md-sys-color-error);
+  border-radius: var(--md-sys-shape-corner-medium);
+  color: var(--md-sys-color-on-error-container);
+  transition:
+    background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-dangerous-actions .collapsed:hover {
+  background-color: var(--md-sys-color-error-container);
+  background-image: linear-gradient(
+    var(--md-state-error-hover),
+    var(--md-state-error-hover)
+  );
+  border-color: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.b-dangerous-actions .collapsed:focus-visible {
+  background-color: var(--md-sys-color-error-container);
+  background-image: linear-gradient(
+    var(--md-state-error-focus),
+    var(--md-state-error-focus)
+  );
+  border-color: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error-container);
+  outline: 2px solid var(--md-sys-color-error);
+  outline-offset: 2px;
+}
+
+.b-dangerous-actions .collapsed:active {
+  background-color: var(--md-sys-color-error-container);
+  background-image: linear-gradient(
+    var(--md-state-error-pressed),
+    var(--md-state-error-pressed)
+  );
+  border-color: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error-container);
 }

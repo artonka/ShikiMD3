@@ -15,6 +15,24 @@ html {
 }
 
 /* !important необходим, чтобы перебить инлайновые фоновые стили профиля Shikimori */
+html[data-color-mode],
+body {
+  /* Нативные переменные Shikimori (перебивают html[data-color-mode="light"] с #444/#176093/#123) */
+  --icon-color: var(--md-sys-color-on-surface-variant);
+  --background-color: var(--md-sys-color-surface);
+  --link-color: var(--md-sys-color-primary);
+  --link-hover-color: var(--md-sys-color-on-primary-container);
+  --link-active-color: var(--md-sys-color-primary);
+  --link-border-color: var(--md-sys-color-outline-variant);
+  --link-border-hover-color: var(--md-sys-color-primary);
+  --link-border-active-color: var(--md-sys-color-primary);
+  --headline-color: var(--md-sys-color-on-surface);
+  --headline-background-color: var(--md-sys-color-surface-container);
+  --headline-border-color: var(--md-sys-color-outline-variant);
+  --headline-arrow-color: var(--md-sys-color-on-surface-variant);
+  --font-code: var(--md-sys-typescale-font-mono);
+}
+
 body {
   min-height: 100%;
   background-color: var(--md-sys-color-surface) !important;
@@ -27,11 +45,6 @@ body {
   letter-spacing: var(--md-sys-typescale-body-medium-tracking);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  /* Нативные переменные ссылок Shikimori */
-  --link-color: var(--md-sys-color-primary);
-  --link-hover-color: var(--md-sys-color-on-primary-container);
-  --link-active-color: var(--md-sys-color-primary);
 }
 
 /* Отключение устаревших декоративных настроек фона и рамки страницы */
@@ -90,6 +103,11 @@ a,
               background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
 }
 
+/* Нулевая специфичность :where() задаёт цвет посещённых ссылок без перебивания кнопок, бейджей и баннеров */
+:where(a:visited, .b-link:visited) {
+  color: var(--md-sys-color-primary);
+}
+
 a:hover,
 .b-link:hover,
 .b-js-link:hover,
@@ -105,11 +123,25 @@ a:active,
 }
 
 a:focus-visible,
+button:focus-visible,
+input[type="submit"]:focus-visible,
+input[type="button"]:focus-visible,
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible,
+select:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible,
 .b-link:focus-visible,
 .b-js-link:focus-visible,
 .b-js-action:focus-visible {
   outline: 2px solid var(--md-sys-color-primary);
   outline-offset: 2px;
+}
+
+a:focus-visible,
+.b-link:focus-visible,
+.b-js-link:focus-visible,
+.b-js-action:focus-visible {
   border-radius: var(--md-sys-shape-corner-extra-small);
 }
 
@@ -158,8 +190,113 @@ html.turbolinks-progress-bar::before,
   text-decoration: none;
 }
 
-.b-breadcrumbs > span::after {
-  color: var(--md-sys-color-outline);
+.b-breadcrumbs > span::after,
+.b-breadcrumbs .no-url,
+.b-separator,
+.b-separator.inline,
+.b-bracket-details::before,
+.b-bracket-details::after,
+.midheadline .count::before,
+.midheadline .count::after,
+.subheadline .count::before,
+.subheadline .count::after {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-bracket-details:hover {
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-entry-404:hover del,
+.b-entry-404 del:hover {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Иконка RSS в заголовках (!important перебивает нативные #9da2a8 / #1d78b7 / #155785 !important) */
+.rss {
+  color: var(--md-sys-color-on-surface-variant) !important;
+  border-radius: var(--md-sys-shape-corner-full);
+  transition: color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.rss:hover,
+.rss:active {
+  color: var(--md-sys-color-primary) !important;
+  text-decoration: none !important;
+}
+
+.rss:focus-visible {
+  color: var(--md-sys-color-primary) !important;
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* Значок справки (?) и зона загрузки файлов (.b-question, .b-dropzone) */
+.b-question::before {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.b-dropzone {
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1.5px dashed var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-medium);
+  color: var(--md-sys-color-on-surface-variant);
+  transition: border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-dropzone::before,
+.b-dropzone::after {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-font);
+}
+
+.b-dropzone:hover {
+  background-color: var(--md-sys-color-surface-container);
+  border-color: var(--md-sys-color-primary);
+}
+
+.b-dropzone:hover::before,
+.b-dropzone:hover::after {
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-dropzone .thank-you {
+  color: var(--shiki-status-completed);
+}
+
+.shiki-file_uploader-drop_placeholder {
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 2px dashed var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-medium);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-font);
+}
+
+.shiki-file_uploader-drop_placeholder.disallowed {
+  border-color: var(--md-sys-color-error);
+  color: var(--md-sys-color-error);
+}
+
+.shiki-file_uploader-drop_placeholder.hovered:not(.disallowed) {
+  border-color: var(--shiki-status-completed);
+  color: var(--shiki-status-completed);
+}
+
+.shiki-file_uploader-upload_progress {
+  background-color: var(--md-sys-color-surface-container-highest);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.shiki-file_uploader-upload_progress::before {
+  color: var(--md-sys-color-on-surface);
+}
+
+.shiki-file_uploader-upload_progress .bar {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border-radius: var(--md-sys-shape-corner-full);
 }
 
 /* Пустые состояния («Здесь пока ничего нет») */
@@ -185,7 +322,8 @@ header.head h2 {
 }
 
 header.head .notice,
-header.head .misc {
+header.head .misc,
+.head .notice {
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-body-medium-size);
   line-height: var(--md-sys-typescale-body-medium-line);
@@ -193,6 +331,8 @@ header.head .misc {
 
 header.head h1 a.back,
 header.head h2 a.back {
+  padding: var(--md-space-1) var(--md-space-2);
+  margin-right: var(--md-space-2);
   border-radius: var(--md-sys-shape-corner-full);
   color: var(--md-sys-color-on-surface-variant);
   line-height: 1;
@@ -232,7 +372,17 @@ header.head h2 a.back:hover {
 
 .headline > a,
 .midheadline > a,
-.subheadline > a {
+.subheadline > a,
+.p-dashboards-show .v2 .headline.magenta a,
+.headline.red > a,
+.headline.blue > a,
+.headline.green > a,
+.headline.orange > a,
+.headline.skyblue > a,
+.headline.magenta > a,
+.midheadline.red > a,
+.midheadline.blue > a,
+.midheadline.green > a {
   color: var(--md-sys-color-on-surface);
   text-decoration: none;
   border-radius: var(--md-sys-shape-corner-extra-small);
@@ -244,15 +394,34 @@ header.head h2 a.back:hover {
 .subheadline > a:hover,
 .headline.linkheadline > a:hover,
 .midheadline.linkheadline > a:hover,
-.subheadline.linkheadline > a:hover {
+.subheadline.linkheadline > a:hover,
+.p-dashboards-show .v2 .headline.magenta a:hover,
+.headline.magenta > a:hover {
   color: var(--md-sys-color-primary);
   text-decoration: none;
+}
+
+.p-dashboards-show .v2 .headline.magenta a:active,
+.headline > a:active,
+.midheadline > a:active,
+.subheadline > a:active {
+  color: var(--md-sys-color-primary);
 }
 
 .headline > a::before,
 .midheadline > a::before,
 .subheadline > a::before {
   color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Заголовки с встроенными .misc-links выравниваются по единой flex-оси без 3px сдвига (P1-7) */
+.headline:has(> .misc-links),
+.midheadline:has(> .misc-links),
+.subheadline:has(> .misc-links) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-space-2);
 }
 
 /* Плавающие ссылки-опции справа от заголовков (.b-options-floated, .misc-links) */
@@ -263,12 +432,20 @@ header.head h2 a.back:hover {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
+  vertical-align: middle;
+  margin-top: 0;
   gap: 2px;
   font-size: var(--md-sys-typescale-label-medium-size);
   font-weight: var(--md-sys-typescale-label-medium-weight);
   letter-spacing: var(--md-sys-typescale-label-medium-tracking);
   line-height: 1.3;
   color: var(--md-sys-color-on-surface-variant);
+}
+
+.headline:has(> .misc-links) > .misc-links,
+.midheadline:has(> .misc-links) > .misc-links,
+.subheadline:has(> .misc-links) > .misc-links {
+  padding-left: 0;
 }
 
 .b-options-floated a,
@@ -279,7 +456,9 @@ header.head h2 a.back:hover {
 .subheadline .misc-links > a {
   display: inline-flex;
   align-items: center;
-  padding: 2px 10px;
+  min-height: 24px;
+  padding: 2px var(--md-space-3);
+  box-sizing: border-box;
   border-radius: var(--md-sys-shape-corner-full);
   color: var(--md-sys-color-primary);
   text-decoration: none;
@@ -289,8 +468,17 @@ header.head h2 a.back:hover {
 
 /* Убираем нативный разделитель "/" из ::after, чтобы он не попадал внутрь pill-вкладки */
 .b-options-floated a::after,
-.b-options-floated .link::after {
+.b-options-floated .link::after,
+.headline .misc-links > a::after,
+.midheadline .misc-links > a::after,
+.subheadline .misc-links > a::after,
+.c-filters .c-filters-head .misc-links > a::after,
+.p-dashboards-show .v2 .my-list .label .misc-links a::after {
   display: none;
+}
+
+.b-options-floated.count {
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .b-options-floated a:hover,
@@ -304,10 +492,27 @@ header.head h2 a.back:hover {
   text-decoration: none;
 }
 
+.b-options-floated .action:focus-visible {
+  background-color: var(--md-state-primary-focus);
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+  text-decoration: none;
+}
+
 .b-options-floated .selected,
+.b-options-floated .selected.always-active,
+.b-options-floated .selected.always-active:hover,
+.b-options-floated .selected.always-active:active,
+.b-options-floated[class] a.selected,
+.b-options-floated[class] a.selected:hover,
+.b-options-floated[class] a.selected:active,
 .headline .misc-links > a.selected,
+.headline .misc-links > a.selected:hover,
 .midheadline .misc-links > a.selected,
-.subheadline .misc-links > a.selected {
+.midheadline .misc-links > a.selected:hover,
+.subheadline .misc-links > a.selected,
+.subheadline .misc-links > a.selected:hover {
   background-color: var(--md-sys-color-secondary-container);
   color: var(--md-sys-color-on-secondary-container);
 }
@@ -349,6 +554,77 @@ header.head h2 a.back:hover {
   color: var(--md-sys-color-on-error-container) !important;
 }
 
+.b-errors a,
+.b-errors a:hover,
+.b-errors a:active {
+  color: var(--md-sys-color-on-error-container);
+  text-decoration: underline;
+}
+
+/* Предупреждения, уведомления, жалобы, плейсхолдер капчи и редактируемые таблицы */
+.b-warning.is-background {
+  background-color: var(--md-sys-color-error-container);
+  border: 1px solid var(--md-sys-color-error);
+  border-radius: var(--md-sys-shape-corner-medium);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.b-warning .warning,
+.b-abuse_request .remove,
+.b-abuse_request .resolution.rejected,
+.b-abuse_request .abuse-type-alert {
+  color: var(--md-sys-color-error);
+}
+
+.b-warning.is-background .warning,
+.b-warning.is-background .hint {
+  color: var(--md-sys-color-on-error-container);
+}
+
+.b-warning .hint,
+.b-abuse_request .comment-hash,
+.b-abuse_request .outdated::before,
+.b-abuse_request .outdated::after,
+.b-abuse_request .misc-comment::before,
+.b-abuse_request .misc-comment::after {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-notice,
+.b-abuse_request .outdated {
+  color: var(--shiki-status-on-hold);
+}
+
+.b-abuse_request .resolution.accepted {
+  color: var(--shiki-status-completed);
+}
+
+.b-abuse_request .misc-comment {
+  color: var(--md-sys-color-tertiary);
+}
+
+.b-abuse_request .ban-form {
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-cf-turnstile.is-loading .placeholder-text {
+  background-color: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+}
+
+.b-editable_grid tbody tr:nth-child(odd) td {
+  background-color: var(--md-sys-color-surface-container-low);
+}
+
+.yellow-fade {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
 /* --------------------------------------------------------------------------
    3. ШАПКА И ГЛАВНОЕ МЕНЮ (.l-top_menu-v2) — MD3 Top App Bar & Menu
    -------------------------------------------------------------------------- */
@@ -363,9 +639,11 @@ header.head h2 a.back:hover {
   transition: background-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
 }
 
-/* Логотип и кнопки-триггеры в шапке */
+/* Логотип и белые SVG-иконки шапки (.glyph, .logo, мобильный триггер .trigger, .icon-characters) */
 .l-top_menu-v2 .logo-container .glyph,
-.l-top_menu-v2 .logo-container .logo {
+.l-top_menu-v2 .logo-container .logo,
+.l-top_menu-v2 .menu-icon.trigger::before,
+.l-top_menu-v2 .icon-characters::before {
   filter: var(--shiki-logo-filter);
 }
 
@@ -395,9 +673,13 @@ header.head h2 a.back:hover {
 
 /* State layers (hover / focus / active) для пунктов шапки */
 .l-top_menu-v2 .menu-icon:hover,
-.l-top_menu-v2 .menu-dropdown:hover > span,
-.l-top_menu-v2 .menu-dropdown > span a:hover {
+.l-top_menu-v2 .menu-dropdown:hover > span {
   background-color: var(--md-state-on-surface-hover);
+  color: var(--md-sys-color-on-surface);
+}
+
+.l-top_menu-v2 .menu-dropdown > span a:hover {
+  background-color: transparent;
   color: var(--md-sys-color-on-surface);
 }
 
@@ -411,6 +693,8 @@ header.head h2 a.back:hover {
 .l-top_menu-v2 .menu-icon:active,
 .l-top_menu-v2 .menu-icon.active,
 .l-top_menu-v2 .menu-dropdown.active > span,
+.l-top_menu-v2 .menu-dropdown.main.active > span,
+.l-top_menu-v2 .menu-dropdown.profile.active > span,
 .l-top_menu-v2 .menu-dropdown > span a:active {
   background-color: var(--md-state-on-surface-pressed);
   color: var(--md-sys-color-on-surface);
@@ -444,6 +728,17 @@ header.head h2 a.back:hover {
   line-height: 1.2;
 }
 
+/* Убираем избыточный нативный разрыв (margin-right: 25px + width: 190px) между названием раздела и ▾ (P1-7) */
+.l-top_menu-v2 .menu-dropdown.main > span.submenu-triangle {
+  width: auto;
+  min-width: 0;
+  padding-right: var(--md-space-3);
+}
+
+.l-top_menu-v2 .menu-dropdown.main > span > span {
+  margin-right: var(--md-space-1);
+}
+
 .l-top_menu-v2 .menu-dropdown .submenu-triangle::after {
   display: inline-flex;
   align-items: center;
@@ -453,8 +748,10 @@ header.head h2 a.back:hover {
 }
 
 /* Индикаторы непрочитанных уведомлений / писем (MD3 Badge) */
+.l-top_menu-v2 .menu-icon[data-count]::after,
 .l-top_menu-v2 .menu-icon.mail::after,
 .l-top_menu-v2 .menu-icon.contest::after,
+.l-top_menu-v2 .menu-dropdown > span[data-unread_count]::after,
 .l-top_menu-v2 .menu-dropdown.profile > span[data-unread_count]::after {
   background-color: var(--md-sys-color-error);
   border: 0;
@@ -467,6 +764,9 @@ header.head h2 a.back:hover {
 
 /* Выпадающее подменю (.submenu) — MD3 Menu с единой левой осью 12px */
 .l-top_menu-v2 .submenu {
+  max-height: calc(100vh - var(--top-menu-height, 46px) - 12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--md-space-2);
   background-color: var(--md-sys-color-surface-container-high);
   border: 1px solid var(--md-sys-color-outline-variant);
@@ -536,6 +836,7 @@ header.head h2 a.back:hover {
   height: 20px;
   margin: 0 2px !important;
   flex: 0 0 20px;
+  filter: var(--shiki-logo-filter);
 }
 
 /* Вложенный пункт «Топ» под «Аниме»: выравниваем текст по общей оси и рисуем ветку └ */
@@ -569,12 +870,36 @@ header.head h2 a.back:hover {
   min-width: 0;
 }
 
+/* Счётчики непрочитанных в пункте «Почта»: перебиваем нативный #fff и :hover #123 */
+.l-top_menu-v2 .submenu > a.icon-mail span.unread {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-small-size);
+}
+
+.l-top_menu-v2 .submenu > a.icon-mail span.unread span,
+.l-top_menu-v2 .submenu > a.icon-mail:hover span.unread span {
+  color: var(--md-sys-color-primary);
+  font-weight: 500;
+}
+
+.l-top_menu-v2 .submenu > a.icon-mail span.unread span:not(:last-child)::after {
+  background-color: var(--md-sys-color-outline-variant);
+}
+
 .l-top_menu-v2 .submenu > a:hover {
   background-color: var(--md-state-on-surface-hover);
   color: var(--md-sys-color-on-surface);
 }
 
-.l-top_menu-v2 .submenu > a:hover::before {
+.l-top_menu-v2 .submenu > a:focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  color: var(--md-sys-color-on-surface);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
+}
+
+.l-top_menu-v2 .submenu > a:hover::before,
+.l-top_menu-v2 .submenu > a:focus-visible::before {
   color: var(--md-sys-color-primary);
 }
 
@@ -584,7 +909,13 @@ header.head h2 a.back:hover {
   color: var(--md-sys-color-on-secondary-container);
 }
 
+.l-top_menu-v2 .submenu > a:active::before,
 .l-top_menu-v2 .submenu > a.active::before {
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.l-top_menu-v2 .submenu > a.icon-mail.active span.unread span,
+.l-top_menu-v2 .submenu > a.icon-mail:active span.unread span {
   color: var(--md-sys-color-on-secondary-container);
 }
 
@@ -646,6 +977,12 @@ header.head h2 a.back:hover {
   color: var(--md-sys-color-on-surface);
 }
 
+.l-top_menu-v2 .global-search .clear:focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
+}
+
 .l-top_menu-v2 .global-search .hotkey-marker {
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-extra-small);
@@ -686,13 +1023,19 @@ header.head h2 a.back:hover {
 .l-top_menu-v2 .global-search .search-results .search-mode:hover,
 .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item:hover {
   background-color: var(--md-state-on-surface-hover);
+  background-image: none;
 }
 
 .l-top_menu-v2 .global-search .search-results .search-mode.active,
 .l-top_menu-v2 .global-search .search-results .search-mode:focus,
+.l-top_menu-v2 .global-search .search-results .search-mode:active,
 .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item.active,
-.l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item:focus {
+.l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item:focus,
+.l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item:active,
+.l-top_menu-v2 .global-search .search-results .nothing_found.active,
+.l-top_menu-v2 .global-search .search-results .nothing_found:focus {
   background-color: var(--md-sys-color-secondary-container);
+  background-image: none;
   color: var(--md-sys-color-on-secondary-container);
 }
 
@@ -702,8 +1045,17 @@ header.head h2 a.back:hover {
   border-radius: var(--md-sys-shape-corner-full);
 }
 
+.l-top_menu-v2 .global-search .search-results .search-mode:hover::before,
+.l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item:hover::before {
+  background: var(--md-sys-color-outline);
+}
+
 .l-top_menu-v2 .global-search .search-results .search-mode.active::before,
-.l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item.active::before {
+.l-top_menu-v2 .global-search .search-results .search-mode:focus::before,
+.l-top_menu-v2 .global-search .search-results .search-mode:active::before,
+.l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item.active::before,
+.l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item:focus::before,
+.l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item:active::before {
   background: var(--md-sys-color-primary);
 }
 
@@ -711,7 +1063,9 @@ header.head h2 a.back:hover {
   color: var(--md-sys-color-on-surface-variant);
 }
 
-.l-top_menu-v2 .global-search .search-results .nothing_found::before {
+.l-top_menu-v2 .global-search .search-results .nothing_found::before,
+.l-top_menu-v2 .global-search .search-results .nothing_found.active::before,
+.l-top_menu-v2 .global-search .search-results .nothing_found:focus::before {
   background: var(--md-sys-color-error);
 }
 
@@ -728,15 +1082,29 @@ a.b-button + .cancel,
 a.b-button + .b-js-link,
 .b-shiki_editor footer input[type="submit"],
 .b-shiki_editor footer .preview,
-.b-shiki_editor footer .unpreview:not(.link),
 .b-shiki_editor footer .cancel,
-.b-shiki_editor footer .hide,
 .b-poll .poll-actions .vote,
 .b-poll .poll-actions .abstain {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--md-space-2);
+}
+
+/* Общая геометрия и типографика кнопок (включая .hide / .unpreview без переопределения их display) */
+.b-button,
+.b-link_button,
+.b-form input[type="submit"],
+.b-form .cancel,
+a.b-button + .cancel,
+a.b-button + .b-js-link,
+.b-shiki_editor footer input[type="submit"],
+.b-shiki_editor footer .preview,
+.b-shiki_editor footer .unpreview:not(.link),
+.b-shiki_editor footer .cancel,
+.b-shiki_editor footer .hide,
+.b-poll .poll-actions .vote,
+.b-poll .poll-actions .abstain {
   min-height: 36px;
   padding: 6px 18px;
   border: 0;
@@ -765,11 +1133,26 @@ a.b-button + .b-js-link,
   box-sizing: border-box;
 }
 
+/* Компактная .mini-кнопка (в т.ч. .subheadline-buttons «Написать новость» внутри 36px .headline) */
+.b-link_button.mini {
+  min-height: 28px;
+  padding: 4px 12px;
+  font-size: var(--md-sys-typescale-label-medium-size);
+  line-height: 18px;
+}
+
+.subheadline-buttons {
+  margin-top: 2px;
+  right: 4px;
+}
+
 /* --- MD3 Filled Tonal Button (стандартная .b-button и .b-link_button) --- */
 .b-button,
 a.b-button,
 .b-link_button,
 .b-link_button.dark-2,
+.b-link_button.light-green,
+.b-link_button.light-red,
 .b-shiki_editor footer .preview,
 .b-shiki_editor footer .unpreview:not(.link),
 .b-poll .poll-actions .abstain {
@@ -781,6 +1164,8 @@ a.b-button,
 a.b-button:hover,
 .b-link_button:hover,
 .b-link_button.dark-2:hover,
+.b-link_button.light-green:hover,
+.b-link_button.light-red:hover,
 .b-shiki_editor footer .preview:hover,
 .b-shiki_editor footer .unpreview:not(.link):hover,
 .b-poll .poll-actions .abstain:hover {
@@ -794,13 +1179,19 @@ a.b-button:hover,
 }
 
 .b-button:focus-visible,
-a.b-button:focus-visible,
 .b-link_button:focus-visible,
-.b-link_button.dark-2:focus-visible {
+.b-link_button.dark-2:focus-visible,
+.b-link_button.light-green:focus-visible,
+.b-link_button.light-red:focus-visible,
+.b-shiki_editor footer .preview:focus-visible,
+.b-shiki_editor footer .unpreview:not(.link):focus-visible,
+.b-poll .poll-actions .abstain:focus-visible {
+  background-color: var(--md-sys-color-secondary-container);
   background-image: linear-gradient(
     var(--md-state-on-secondary-container-focus),
     var(--md-state-on-secondary-container-focus)
   );
+  color: var(--md-sys-color-on-secondary-container);
   outline: 2px solid var(--md-sys-color-primary);
   outline-offset: 2px;
 }
@@ -809,9 +1200,12 @@ a.b-button:focus-visible,
 a.b-button:active,
 .b-link_button:active,
 .b-link_button.dark-2:active,
+.b-link_button.light-green:active,
+.b-link_button.light-red:active,
 .b-shiki_editor footer .preview:active,
 .b-shiki_editor footer .unpreview:not(.link):active,
 .b-poll .poll-actions .abstain:active {
+  background-color: var(--md-sys-color-secondary-container);
   background-image: linear-gradient(
     var(--md-state-on-secondary-container-pressed),
     var(--md-state-on-secondary-container-pressed)
@@ -819,10 +1213,35 @@ a.b-button:active,
   color: var(--md-sys-color-on-secondary-container);
 }
 
+.b-link_button.active,
+.b-link_button.active:hover,
+.b-link_button.active:active {
+  background-color: var(--md-sys-color-primary-container);
+  background-image: none;
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.b-link_button.active:focus-visible {
+  background-color: var(--md-sys-color-primary-container);
+  background-image: linear-gradient(
+    var(--md-state-on-primary-container-focus),
+    var(--md-state-on-primary-container-focus)
+  );
+  color: var(--md-sys-color-on-primary-container);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
 /* --- MD3 Filled Button (главное действие: submit, .b-button.blue, .b-link_button.dark) --- */
 .b-form input[type="submit"],
+.p-devise_sessions-new .b-form input[type="submit"],
+.p-devise_registrations-new .b-form input[type="submit"],
+.p-devise_passwords-new .b-form input[type="submit"],
+.p-devise_passwords-edit .b-form input[type="submit"],
+.p-confirmations-new .b-form input[type="submit"],
 .b-shiki_editor footer input[type="submit"],
 .b-button.blue,
+.b-link_button.blue,
 .b-link_button.dark,
 .b-poll .poll-actions .vote,
 .b-shiki_editor .links .b-button.ok,
@@ -830,12 +1249,19 @@ a.b-button:active,
 .b-shiki_editor .quotes .b-button.ok,
 .b-shiki_editor .upload .b-button.ok {
   background-color: var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-full);
   color: var(--md-sys-color-on-primary);
 }
 
 .b-form input[type="submit"]:hover,
+.p-devise_sessions-new .b-form input[type="submit"]:hover,
+.p-devise_registrations-new .b-form input[type="submit"]:hover,
+.p-devise_passwords-new .b-form input[type="submit"]:hover,
+.p-devise_passwords-edit .b-form input[type="submit"]:hover,
+.p-confirmations-new .b-form input[type="submit"]:hover,
 .b-shiki_editor footer input[type="submit"]:hover,
 .b-button.blue:hover,
+.b-link_button.blue:hover,
 .b-link_button.dark:hover,
 .b-poll .poll-actions .vote:hover,
 .b-shiki_editor .links .b-button.ok:hover,
@@ -853,26 +1279,51 @@ a.b-button:active,
 }
 
 .b-form input[type="submit"]:focus-visible,
+.p-devise_sessions-new .b-form input[type="submit"]:focus-visible,
+.p-devise_registrations-new .b-form input[type="submit"]:focus-visible,
+.p-devise_passwords-new .b-form input[type="submit"]:focus-visible,
+.p-devise_passwords-edit .b-form input[type="submit"]:focus-visible,
+.p-confirmations-new .b-form input[type="submit"]:focus-visible,
 .b-shiki_editor footer input[type="submit"]:focus-visible,
 .b-button.blue:focus-visible,
-.b-link_button.dark:focus-visible {
+.b-link_button.blue:focus-visible,
+.b-link_button.dark:focus-visible,
+.b-poll .poll-actions .vote:focus-visible,
+.b-shiki_editor .links .b-button.ok:focus-visible,
+.b-shiki_editor .images .b-button.ok:focus-visible,
+.b-shiki_editor .quotes .b-button.ok:focus-visible,
+.b-shiki_editor .upload .b-button.ok:focus-visible {
+  background-color: var(--md-sys-color-primary);
   background-image: linear-gradient(
     var(--md-state-on-primary-focus),
     var(--md-state-on-primary-focus)
   );
+  color: var(--md-sys-color-on-primary);
   outline: 2px solid var(--md-sys-color-primary);
   outline-offset: 2px;
 }
 
 .b-form input[type="submit"]:active,
+.p-devise_sessions-new .b-form input[type="submit"]:active,
+.p-devise_registrations-new .b-form input[type="submit"]:active,
+.p-devise_passwords-new .b-form input[type="submit"]:active,
+.p-devise_passwords-edit .b-form input[type="submit"]:active,
+.p-confirmations-new .b-form input[type="submit"]:active,
 .b-shiki_editor footer input[type="submit"]:active,
 .b-button.blue:active,
+.b-link_button.blue:active,
 .b-link_button.dark:active,
-.b-poll .poll-actions .vote:active {
+.b-poll .poll-actions .vote:active,
+.b-shiki_editor .links .b-button.ok:active,
+.b-shiki_editor .images .b-button.ok:active,
+.b-shiki_editor .quotes .b-button.ok:active,
+.b-shiki_editor .upload .b-button.ok:active {
+  background-color: var(--md-sys-color-primary);
   background-image: linear-gradient(
     var(--md-state-on-primary-pressed),
     var(--md-state-on-primary-pressed)
   );
+  color: var(--md-sys-color-on-primary);
   box-shadow: none;
 }
 
@@ -888,6 +1339,15 @@ a.b-button + .b-js-link,
   color: var(--md-sys-color-primary);
 }
 
+/* Убираем нативный margin-left: 16px из shiki.css, который давал лишний сдвиг при переносе ссылки */
+.p-devise_sessions-new .b-form .cancel,
+.p-devise_registrations-new .b-form .cancel,
+.p-devise_passwords-new .b-form .cancel,
+.p-devise_passwords-edit .b-form .cancel,
+.p-confirmations-new .b-form .cancel {
+  margin-left: var(--md-space-2);
+}
+
 .b-form .cancel:hover,
 a.b-button + .cancel:hover,
 a.b-button + .b-js-link:hover,
@@ -899,11 +1359,24 @@ a.b-button + .b-js-link:hover,
   text-decoration: none;
 }
 
+.b-form .cancel:focus-visible,
+a.b-button + .cancel:focus-visible,
+a.b-button + .b-js-link:focus-visible,
+.b-shiki_editor footer .cancel:focus-visible,
+.b-shiki_editor footer .hide:focus-visible,
+.b-topic-preview > .editor-container .hide:focus-visible {
+  background-color: var(--md-state-primary-focus);
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
 .b-form .cancel:active,
 a.b-button + .cancel:active,
 a.b-button + .b-js-link:active,
 .b-shiki_editor footer .cancel:active,
-.b-shiki_editor footer .hide:active {
+.b-shiki_editor footer .hide:active,
+.b-topic-preview > .editor-container .hide:active {
   background-color: var(--md-state-primary-pressed);
 }
 
@@ -923,13 +1396,56 @@ a.b-button + .b-js-link:active,
 }
 
 .b-form a.remove:hover {
+  background-color: var(--md-sys-color-error-container);
   background-image: linear-gradient(var(--md-state-error-hover), var(--md-state-error-hover));
   color: var(--md-sys-color-on-error-container);
   text-decoration: none;
 }
 
+.b-form a.remove:focus-visible {
+  background-color: var(--md-sys-color-error-container);
+  background-image: linear-gradient(var(--md-state-error-focus), var(--md-state-error-focus));
+  outline: 2px solid var(--md-sys-color-error);
+  outline-offset: 2px;
+}
+
+.b-form a.remove:active {
+  background-color: var(--md-sys-color-error-container);
+  background-image: linear-gradient(var(--md-state-error-pressed), var(--md-state-error-pressed));
+  color: var(--md-sys-color-on-error-container);
+}
+
+/* Кнопка закрытия (.b-close): перебиваем нативный белый фон #fff, opacity: 0.5 и белый на --link-hover-color */
+.b-close {
+  background-color: transparent;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 1;
+}
+
+.b-close:hover {
+  background-color: var(--md-state-on-surface-hover);
+  color: var(--md-sys-color-on-surface);
+  opacity: 1;
+}
+
+.b-close:focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  color: var(--md-sys-color-on-surface);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+.b-close:active {
+  background-color: var(--md-state-on-surface-pressed);
+  color: var(--md-sys-color-on-surface);
+  opacity: 1;
+}
+
 /* --- Переключатели вкладок (.b-button[data-tab-switch]) — MD3 Segmented / Filter Chip --- */
-.b-button[data-tab-switch] {
+.b-button[data-tab-switch],
+.b-button[data-tab-switch]:not(.active) {
   min-height: 32px;
   padding: 4px 14px;
   background-color: transparent;
@@ -944,18 +1460,55 @@ a.b-button + .b-js-link:active,
   color: var(--md-sys-color-on-surface);
 }
 
+.b-button[data-tab-switch]:not(.active):focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  background-image: none;
+  color: var(--md-sys-color-on-surface);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.b-button[data-tab-switch]:not(.active):active {
+  background-color: var(--md-state-on-surface-pressed);
+  background-image: none;
+  color: var(--md-sys-color-on-surface);
+}
+
 .b-button[data-tab-switch].active {
   background-color: var(--md-sys-color-secondary-container);
   border-color: transparent;
   color: var(--md-sys-color-on-secondary-container);
 }
 
+.b-button[data-tab-switch].active:focus-visible {
+  background-color: var(--md-sys-color-secondary-container);
+  background-image: linear-gradient(
+    var(--md-state-on-secondary-container-focus),
+    var(--md-state-on-secondary-container-focus)
+  );
+  border-color: transparent;
+  color: var(--md-sys-color-on-secondary-container);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
 /* --- Неактивное состояние (Disabled) по спецификации MD3 --- */
 .b-button[disabled],
 .b-button.disabled,
+.b-button[data-tab-switch][disabled]:not(.active),
+.b-button.disabled[data-tab-switch]:not(.active),
 .b-link_button[disabled],
 .b-link_button.disabled,
+.b-link_button.blue[disabled],
+.b-link_button.blue.disabled,
+.b-link_button.blue.disabled:hover,
+.b-link_button.blue.disabled:active,
 .b-link_button.dark.disabled,
+.b-link_button.dark.disabled:hover,
+.b-link_button.dark.disabled:active,
+.b-link_button.dark-2.disabled,
+.b-link_button.dark-2.disabled:hover,
+.b-link_button.dark-2.disabled:active,
 .b-form input[type="submit"][disabled],
 .b-form input[type="submit"].disabled {
   background-color: var(--md-state-disabled-container);
@@ -978,6 +1531,29 @@ a.b-button + .b-js-link:active,
 
 .b-to-top .arrow {
   color: var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.x1200 .b-to-top.active .arrow:hover,
+.x1000 .b-to-top.active .arrow:hover {
+  background: var(--md-state-on-surface-hover);
+  color: var(--md-sys-color-primary);
+  opacity: 1;
+}
+
+.x1200 .b-to-top.active .arrow:active,
+.x1000 .b-to-top.active .arrow:active {
+  background: var(--md-state-on-surface-pressed);
+  color: var(--md-sys-color-primary);
+  opacity: 1;
+}
+
+.b-to-top .arrow:focus-visible {
+  background: var(--md-state-on-surface-focus);
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+  opacity: 1;
 }
 
 /* Боковая кнопка обратной связи («Сообщить об ошибке») */
@@ -999,27 +1575,79 @@ body[data-locale] .b-feedback > .marker-positioner > .marker-text,
 }
 
 body[data-locale] .b-feedback > .marker-positioner:hover > .marker-text,
-.b-feedback .marker-positioner:hover .marker-text {
+.b-feedback .marker-positioner:hover .marker-text,
+.b-feedback > .marker-positioner > .marker-text:hover {
   background-color: var(--md-sys-color-surface-container-highest);
   background-image: none;
   color: var(--md-sys-color-on-surface);
 }
 
-/* Полоса «Темы дня» под шапкой (.b-hot_topics-v2) */
+body[data-locale] .b-feedback > .marker-positioner > .marker-text:active,
+.b-feedback > .marker-positioner > .marker-text:active {
+  background-color: var(--md-sys-color-secondary-container);
+  background-image: none;
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+body[data-locale] .b-feedback > .marker-positioner > .marker-text:focus-visible,
+.b-feedback > .marker-positioner > .marker-text:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
+}
+
+/* Полоса «Темы дня» под шапкой (.b-hot_topics-v2): одна строка с тонким скроллбаром и fade-подсказкой справа (P1-6) */
 .b-hot_topics-v2 {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--md-space-2);
+  margin: 0 0 var(--md-space-3);
+  padding: 6px var(--md-space-6) 6px var(--md-space-4);
+  height: auto;
+  min-height: 36px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--md-sys-color-outline-variant) transparent;
   background-color: var(--md-sys-color-surface-container-low);
-  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-medium);
   color: var(--md-sys-color-on-surface);
 }
 
+.b-hot_topics-v2:not(.red-alert)::after {
+  content: "";
+  position: sticky;
+  right: calc(var(--md-space-6) * -1);
+  flex: 0 0 28px;
+  align-self: stretch;
+  margin-left: -28px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--md-sys-color-surface-container-low));
+}
+
+.b-hot_topics-v2::-webkit-scrollbar {
+  height: 4px;
+}
+
+.b-hot_topics-v2::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+.b-hot_topics-v2::-webkit-scrollbar-thumb {
+  background-color: var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
 .b-hot_topics-v2 .subject {
+  flex: 0 0 auto;
+  white-space: nowrap;
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-label-medium-size);
   font-weight: var(--md-sys-typescale-label-medium-weight);
 }
 
 .b-hot_topics-v2 a.b-link {
+  flex: 0 0 auto;
   padding: 2px 8px;
   border-radius: var(--md-sys-shape-corner-full);
   color: var(--md-sys-color-on-surface);
@@ -1032,17 +1660,103 @@ body[data-locale] .b-feedback > .marker-positioner:hover > .marker-text,
   text-decoration: none;
 }
 
+.b-hot_topics-v2 .b-link.moderation {
+  color: var(--md-sys-color-error);
+}
+
+.b-hot_topics-v2 .b-link.misc {
+  color: var(--md-sys-color-tertiary);
+}
+
+.b-hot_topics-v2.red-alert {
+  flex-wrap: wrap;
+  background: var(--md-sys-color-error-container);
+  border-color: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.b-hot_topics-v2.red-alert a,
+.b-hot_topics-v2.red-alert a:hover,
+.b-hot_topics-v2.red-alert a.b-link,
+.b-hot_topics-v2.red-alert a.b-link:hover {
+  color: var(--md-sys-color-on-error-container);
+}
+
+.b-hot_topics-v2.red-alert .b-close {
+  background-color: transparent;
+  color: var(--md-sys-color-on-error-container);
+  opacity: 1;
+}
+
+.b-hot_topics-v2.red-alert .b-close:hover {
+  background-color: var(--md-state-error-hover);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.b-hot_topics-v2.red-alert .b-close:focus-visible {
+  background-color: var(--md-state-error-focus);
+  color: var(--md-sys-color-on-error-container);
+  outline: 2px solid var(--md-sys-color-on-error-container);
+  outline-offset: 2px;
+}
+
+.b-hot_topics-v2.red-alert .b-close:active {
+  background-color: var(--md-state-error-pressed);
+  color: var(--md-sys-color-on-error-container);
+}
+
 .b-hot_topics-v2 .poster {
   border-radius: var(--md-sys-shape-corner-full);
 }
 
-/* Карточка входа гостя на главной (.devise) */
+/* Карточка входа гостя на главной (.devise) и заглушка 18+ (.b-age_restricted) */
+.b-age_restricted {
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-font);
+}
+
+.tooltip .b-age_restricted {
+  background-color: transparent;
+}
+
+.b-age_restricted h1 {
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-age_restricted p {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-age_restricted .age-restricted-warning {
+  color: var(--md-sys-color-error);
+}
+
 .p-dashboards-show .v2 .fc-user-sections .f-user .devise,
+.p-dashboards-show .v2 .devise,
+.b-age_restricted .devise .inner,
 .devise {
   background-color: var(--md-sys-color-surface-container-low);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-large);
   color: var(--md-sys-color-on-surface);
+}
+
+/* Внутри заглушки 18+ карточкой служит .devise .inner, внешняя обёртка .devise остаётся прозрачной */
+.b-age_restricted .devise {
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.b-age_restricted a:not(.b-button),
+.b-age_restricted a:not(.b-button):visited {
+  color: var(--md-sys-color-primary);
+}
+
+.b-age_restricted a:not(.b-button):hover,
+.b-age_restricted a:not(.b-button):active {
+  color: var(--md-sys-color-on-primary-container);
 }
 
 .devise .social p.m5 {
@@ -1051,17 +1765,72 @@ body[data-locale] .b-feedback > .marker-positioner:hover > .marker-text,
   font-weight: var(--md-sys-typescale-label-large-weight);
 }
 
-.devise .b-oauth_token {
+.devise .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-space-1) var(--md-space-3);
+}
+
+/* Инверсия чёрного SVG-логотипа X.com в тёмной теме везде (главная .devise и /users/sign_in .social) */
+.b-oauth_token.twitter::before,
+.b-oauth_token.x::before {
+  filter: var(--shiki-invert-dark-icon);
+}
+
+/* body .social перебивает инлайновый <style> на /users/sign_in и /users/sign_up */
+.devise .b-oauth_token,
+body .social .b-oauth_token {
   background-color: var(--md-sys-color-surface-container-high);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-medium);
+  color: var(--md-sys-color-on-surface);
   transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-              border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+              border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
 }
 
-.devise .b-oauth_token:hover {
+.devise .b-oauth_token:hover,
+body .social .b-oauth_token:hover {
   background-color: var(--md-sys-color-surface-container-highest);
   border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-primary);
+}
+
+.devise .b-oauth_token:active,
+body .social .b-oauth_token:active {
+  background-color: var(--md-sys-color-secondary-container);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+/* Перебиваем нативные тёмно-синие цвета соцсетей (.vkontakte/.facebook/.twitter) в обычном, :hover и :active состояниях */
+.b-oauth_token.vkontakte,
+.b-oauth_token.facebook,
+.b-oauth_token.twitter {
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-oauth_token.vkontakte:hover,
+.b-oauth_token.facebook:hover,
+.b-oauth_token.twitter:hover,
+.b-oauth_token.vkontakte:active,
+.b-oauth_token.facebook:active,
+.b-oauth_token.twitter:active,
+.b-oauth_token.vkontakte.selected,
+.b-oauth_token.twitter.selected {
+  color: var(--md-sys-color-primary);
+}
+
+.devise .b-oauth_token.vkontakte:active,
+.devise .b-oauth_token.facebook:active,
+.devise .b-oauth_token.twitter:active {
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.b-oauth_token:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+  color: var(--md-sys-color-primary);
 }
 
 /* --------------------------------------------------------------------------
@@ -1071,6 +1840,7 @@ body[data-locale] .b-feedback > .marker-positioner:hover > .marker-text,
   display: flex;
   align-items: stretch;
   min-height: 36px;
+  padding: 0;
   background-color: var(--md-sys-color-primary-container);
   border: 0;
   border-radius: var(--md-sys-shape-corner-medium);
@@ -1086,42 +1856,96 @@ body[data-locale] .b-feedback > .marker-positioner:hover > .marker-text,
   border-radius: var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium) 0 0;
 }
 
+/* В DOM Shikimori .trigger-arrow стоит первым (нативно float: right),
+   поэтому во flex явно фиксируем порядок: основной текст слева, стрелка справа. */
 .b-add_to_list .trigger .add-trigger,
 .b-add_to_list .trigger .edit-trigger {
+  order: 1;
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 6px;
   padding: 0 10px;
 }
 
+.b-add_to_list .trigger .text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .b-add_to_list .trigger-arrow {
+  order: 2;
+  flex: 0 0 34px;
+  margin: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-left: 1px solid var(--md-divider-subtle);
 }
 
 .b-add_to_list .trigger .add-trigger,
 .b-add_to_list .trigger .edit-trigger,
 .b-add_to_list .trigger .text,
 .b-add_to_list .trigger-arrow {
-  border-color: rgba(0, 0, 0, 0.12);
+  border-color: var(--md-divider-subtle);
   color: inherit;
   transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
 }
 
 .b-add_to_list .trigger .add-trigger:hover,
 .b-add_to_list .trigger .edit-trigger:hover,
-.b-add_to_list .trigger-arrow:hover {
+.b-add_to_list .trigger-arrow:hover,
+.b-add_to_list.planned .trigger-arrow:hover,
+.b-add_to_list.watching .trigger-arrow:hover,
+.b-add_to_list.rewatching .trigger-arrow:hover,
+.b-add_to_list.completed .trigger-arrow:hover,
+.b-add_to_list.on_hold .trigger-arrow:hover,
+.b-add_to_list.dropped .trigger-arrow:hover {
   background-color: var(--md-state-on-surface-hover);
-}
-
-.b-add_to_list .plus,
-.b-add_to_list .edit,
-.b-add_to_list .trigger-arrow::before {
   color: inherit;
 }
 
-/* Выпадающие пункты .expanded-options */
+.b-add_to_list .trigger .add-trigger:focus-visible,
+.b-add_to_list .trigger .edit-trigger:focus-visible,
+.b-add_to_list .trigger-arrow:focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  color: inherit;
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
+}
+
+.b-add_to_list .trigger .add-trigger:active,
+.b-add_to_list .trigger .edit-trigger:active,
+.b-add_to_list .trigger-arrow:active,
+.b-add_to_list.planned .trigger-arrow:active,
+.b-add_to_list.watching .trigger-arrow:active,
+.b-add_to_list.rewatching .trigger-arrow:active,
+.b-add_to_list.completed .trigger-arrow:active,
+.b-add_to_list.on_hold .trigger-arrow:active,
+.b-add_to_list.dropped .trigger-arrow:active {
+  background-color: var(--md-state-on-surface-pressed);
+  color: inherit;
+}
+
+/* Высокая специфичность [class] перебивает нативные цвета .completed/.dropped/.on_hold .edit и .plus:active */
+.b-add_to_list .plus,
+.b-add_to_list .plus:hover,
+.b-add_to_list .plus:active,
+.b-add_to_list[class] .plus,
+.b-add_to_list[class] .plus:active,
+.b-add_to_list[class] .plus::before,
+.b-add_to_list .edit,
+.b-add_to_list[class] .edit,
+.b-add_to_list[class] .edit:active,
+.b-add_to_list[class] .edit::before,
+.b-add_to_list .trigger-arrow::before,
+.b-add_to_list[class] .trigger-arrow::before {
+  color: inherit;
+}
+
+/* Выпадающие пункты .expanded-options (высокая специфичность перебивает статусные .option сайта) */
 .b-add_to_list .expanded-options {
   background-color: var(--md-sys-color-surface-container-high);
   border: 1px solid var(--md-sys-color-outline-variant);
@@ -1131,7 +1955,8 @@ body[data-locale] .b-feedback > .marker-positioner:hover > .marker-text,
   overflow: hidden;
 }
 
-.b-add_to_list .expanded-options .option {
+.b-add_to_list .expanded-options .option,
+.b-add_to_list[class] .expanded-options .option {
   display: flex;
   align-items: center;
   gap: var(--md-space-2);
@@ -1144,16 +1969,53 @@ body[data-locale] .b-feedback > .marker-positioner:hover > .marker-text,
   transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
 }
 
-.b-add_to_list .expanded-options .option:hover {
+.b-add_to_list .expanded-options .option:hover,
+.b-add_to_list[class] .expanded-options .option:hover {
   background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
 }
 
-.b-add_to_list .expanded-options .option.remove-trigger {
+.b-add_to_list .expanded-options .option:focus-visible,
+.b-add_to_list[class] .expanded-options .option:focus-visible {
+  background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
+}
+
+.b-add_to_list .expanded-options .option:active,
+.b-add_to_list[class] .expanded-options .option:active {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.b-add_to_list .expanded-options .option.remove-trigger,
+.b-add_to_list[class] .expanded-options .option.remove-trigger {
   color: var(--md-sys-color-error);
 }
 
-.b-add_to_list .expanded-options .option.remove-trigger:hover {
+.b-add_to_list .expanded-options .remove-trigger .text {
+  color: inherit;
+}
+
+.b-add_to_list .expanded-options .option.remove-trigger:hover,
+.b-add_to_list[class] .expanded-options .option.remove-trigger:hover {
   background-color: var(--md-state-error-hover);
+  color: var(--md-sys-color-error);
+}
+
+.b-add_to_list .expanded-options .option.remove-trigger:focus-visible,
+.b-add_to_list[class] .expanded-options .option.remove-trigger:focus-visible {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+  outline: 2px solid var(--md-sys-color-error);
+  outline-offset: -2px;
+}
+
+.b-add_to_list .expanded-options .option.remove-trigger:active,
+.b-add_to_list[class] .expanded-options .option.remove-trigger:active {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
 }
 
 /* Цвета 6 статусов списков Shikimori (гармонизированные контейнеры MD3) */
@@ -1262,7 +2124,29 @@ body[data-locale] .b-feedback > .marker-positioner:hover > .marker-text,
   line-height: var(--md-sys-typescale-body-small-line);
 }
 
+.b-input .error,
+.b-edit_styles .edit_style .style_css .hint,
+.b-edit_styles .new_style .style_css .hint {
+  color: var(--md-sys-color-error);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
 .b-input input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="file"]),
+.p-devise_sessions-new .b-form input[type="text"],
+.p-devise_sessions-new .b-form input[type="email"],
+.p-devise_sessions-new .b-form input[type="password"],
+.p-devise_registrations-new .b-form input[type="text"],
+.p-devise_registrations-new .b-form input[type="email"],
+.p-devise_registrations-new .b-form input[type="password"],
+.p-devise_passwords-new .b-form input[type="text"],
+.p-devise_passwords-new .b-form input[type="email"],
+.p-devise_passwords-new .b-form input[type="password"],
+.p-devise_passwords-edit .b-form input[type="text"],
+.p-devise_passwords-edit .b-form input[type="email"],
+.p-devise_passwords-edit .b-form input[type="password"],
+.p-confirmations-new .b-form input[type="text"],
+.p-confirmations-new .b-form input[type="email"],
+.p-confirmations-new .b-form input[type="password"],
 .b-input textarea,
 .b-input select,
 .subheadline-input,
@@ -1300,12 +2184,48 @@ select {
   border-radius: var(--md-sys-shape-corner-full);
 }
 
+/* Плейсхолдеры с opacity: 1 обеспечивают WCAG AA (>= 7.2:1) даже на surface-container-highest;
+   высокоспецифичные селекторы редактора и пагинации перебивают нативный #999999 из application.css */
 .b-input input::placeholder,
 .b-input textarea::placeholder,
+.b-collection_search .field input::placeholder,
+.b-shiki_editor .body .editor textarea::placeholder,
+.b-shiki_editor .body .editor .prose-mirror::placeholder,
+.b-shiki_editor .links .link-value::placeholder,
+.b-shiki_editor .images .link-value::placeholder,
+.b-shiki_editor .quotes .link-value::placeholder,
+.b-shiki_editor .upload .link-value::placeholder,
+.b-shiki_editor-v2 .app-placeholder .textarea::placeholder,
+.p-animes_collection-index .pagination .no-hover input::placeholder,
+.p-mangas_collection-index .pagination .no-hover input::placeholder,
+.p-recommendations-index .pagination .no-hover input::placeholder,
+.p-userlist_comparer-show .pagination .no-hover input::placeholder,
 textarea::placeholder,
 input::placeholder {
   color: var(--md-sys-color-on-surface-variant);
-  opacity: 0.8;
+  opacity: 1;
+}
+
+/* Отдельный блок для ::-webkit-input-placeholder, чтобы Firefox не отбрасывал правило ::placeholder */
+.l-top_menu-v2 .global-search input::-webkit-input-placeholder,
+.b-input input::-webkit-input-placeholder,
+.b-input textarea::-webkit-input-placeholder,
+.b-collection_search .field input::-webkit-input-placeholder,
+.b-shiki_editor .body .editor textarea::-webkit-input-placeholder,
+.b-shiki_editor .body .editor .prose-mirror::-webkit-input-placeholder,
+.b-shiki_editor .links .link-value::-webkit-input-placeholder,
+.b-shiki_editor .images .link-value::-webkit-input-placeholder,
+.b-shiki_editor .quotes .link-value::-webkit-input-placeholder,
+.b-shiki_editor .upload .link-value::-webkit-input-placeholder,
+.b-shiki_editor-v2 .app-placeholder .textarea::-webkit-input-placeholder,
+.p-animes_collection-index .pagination .no-hover input::-webkit-input-placeholder,
+.p-mangas_collection-index .pagination .no-hover input::-webkit-input-placeholder,
+.p-recommendations-index .pagination .no-hover input::-webkit-input-placeholder,
+.p-userlist_comparer-show .pagination .no-hover input::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder,
+input::-webkit-input-placeholder {
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 1;
 }
 
 .b-input input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not(:disabled):hover,
@@ -1314,12 +2234,33 @@ input::placeholder {
 .subheadline-input:hover,
 .b-collection_search .field input:hover,
 .b-shiki_editor .body .editor textarea:hover,
+input[type="text"]:not(:disabled):hover,
+input[type="password"]:not(:disabled):hover,
+input[type="email"]:not(:disabled):hover,
+input[type="number"]:not(:disabled):hover,
+input[type="search"]:not(:disabled):hover,
+input[type="url"]:not(:disabled):hover,
 textarea:not(:disabled):hover,
 select:not(:disabled):hover {
   border-color: var(--md-sys-color-on-surface);
 }
 
 .b-input input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):focus,
+.p-devise_sessions-new .b-form input[type="text"]:focus,
+.p-devise_sessions-new .b-form input[type="email"]:focus,
+.p-devise_sessions-new .b-form input[type="password"]:focus,
+.p-devise_registrations-new .b-form input[type="text"]:focus,
+.p-devise_registrations-new .b-form input[type="email"]:focus,
+.p-devise_registrations-new .b-form input[type="password"]:focus,
+.p-devise_passwords-new .b-form input[type="text"]:focus,
+.p-devise_passwords-new .b-form input[type="email"]:focus,
+.p-devise_passwords-new .b-form input[type="password"]:focus,
+.p-devise_passwords-edit .b-form input[type="text"]:focus,
+.p-devise_passwords-edit .b-form input[type="email"]:focus,
+.p-devise_passwords-edit .b-form input[type="password"]:focus,
+.p-confirmations-new .b-form input[type="text"]:focus,
+.p-confirmations-new .b-form input[type="email"]:focus,
+.p-confirmations-new .b-form input[type="password"]:focus,
 .b-input textarea:focus,
 .b-input select:focus,
 .subheadline-input:focus,
@@ -1330,6 +2271,7 @@ input[type="password"]:focus,
 input[type="email"]:focus,
 input[type="number"]:focus,
 input[type="search"]:focus,
+input[type="url"]:focus,
 textarea:focus,
 select:focus {
   border-color: var(--md-sys-color-primary);
@@ -1341,6 +2283,12 @@ select:focus {
 .b-input textarea:invalid,
 .b-input select:invalid {
   border-color: var(--md-sys-color-error);
+}
+
+.b-input select:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
 }
 
 .b-input input:disabled,
@@ -1355,12 +2303,12 @@ select:disabled {
   cursor: not-allowed;
 }
 
-/* Выпадающие списки <select> со стрелкой */
+/* Выпадающие списки <select> со стрелкой из тематического токена */
 select,
 .b-input select {
   padding-right: 36px;
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='%23938F99'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-image: var(--md-select-arrow);
   background-repeat: no-repeat;
   background-position: right 8px center;
   background-size: 20px 20px;
@@ -1390,17 +2338,25 @@ select optgroup,
   cursor: pointer;
 }
 
-/* Чекбоксы и радиокнопки MD3 */
+/* Чекбоксы и радиокнопки MD3: сохраняем отступ справа вне flex-контейнеров (.b-forums, .b-poll и т. д.) */
 input[type="checkbox"],
 input[type="radio"],
 .b-input input[type="checkbox"] {
-  width: 18px;
+  width: 18px !important;
   height: 18px;
   flex-shrink: 0;
-  margin: 0;
+  margin: 0 6px 0 0;
   accent-color: var(--md-sys-color-primary);
   cursor: pointer;
   vertical-align: middle;
+}
+
+.b-input.boolean input[type="checkbox"],
+.b-input .checkbox input[type="checkbox"],
+.b-input .radio input[type="radio"],
+.b-input label:has(> input[type="checkbox"]) > input[type="checkbox"],
+.b-input label:has(> input[type="radio"]) > input[type="radio"] {
+  margin: 0;
 }
 
 .b-radio input[type="radio"] + .radio-label::before {
@@ -1411,6 +2367,13 @@ input[type="radio"],
 .b-radio input[type="radio"]:checked + .radio-label::before {
   background-color: var(--md-sys-color-primary);
   border-color: var(--md-sys-color-primary);
+}
+
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible,
+.b-radio input[type="radio"]:focus-visible + .radio-label::before {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
 }
 
 /* Поле с чипами тегов (.vue-tags-input) */
@@ -1440,15 +2403,284 @@ input[type="radio"],
   font-weight: 500;
 }
 
-/* Редактор пользовательского CSS в настройках профиля (.b-edit_styles) */
+/* Редактор пользовательского CSS в настройках профиля (.b-edit_styles + CodeMirror) */
 .b-edit_styles textarea,
 .b-edit_styles .edit_style .style_css .CodeMirror,
-.b-edit_styles .new_style .style_css .CodeMirror {
+.b-edit_styles .new_style .style_css .CodeMirror,
+.CodeMirror {
   background-color: var(--md-sys-color-surface-container-lowest);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-medium);
   color: var(--md-sys-color-on-surface);
   font-family: var(--md-sys-typescale-font-mono);
+}
+
+.CodeMirror-gutters {
+  background-color: var(--md-sys-color-surface-container-low);
+  border-right: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.CodeMirror-linenumber,
+.CodeMirror-guttermarker-subtle {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.CodeMirror-guttermarker {
+  color: var(--md-sys-color-on-surface);
+}
+
+.CodeMirror-scrollbar-filler,
+.CodeMirror-gutter-filler {
+  background-color: var(--md-sys-color-surface-container-low);
+}
+
+.CodeMirror-cursor {
+  border-left: 1.5px solid var(--md-sys-color-primary);
+}
+
+.CodeMirror-activeline-background {
+  background-color: var(--md-state-on-surface-hover);
+}
+
+.CodeMirror-selected,
+.CodeMirror-focused .CodeMirror-selected {
+  background-color: var(--md-sys-color-primary-container);
+}
+
+.CodeMirror-line::selection,
+.CodeMirror-line > span::selection,
+.CodeMirror-line > span > span::selection {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.CodeMirror-hints {
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  box-shadow: var(--md-sys-elevation-2);
+}
+
+.CodeMirror-hint {
+  color: var(--md-sys-color-on-surface);
+}
+
+li.CodeMirror-hint-active {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.CodeMirror-dialog-top {
+  border-bottom-color: var(--md-sys-color-outline-variant);
+}
+
+.CodeMirror-dialog-bottom {
+  border-top-color: var(--md-sys-color-outline-variant);
+}
+
+.cm-s-default .cm-keyword,
+.cm-s-default .cm-def,
+.cm-s-default .cm-builtin,
+.cm-s-default .cm-header {
+  color: var(--md-sys-color-primary);
+}
+
+.cm-s-default .cm-atom,
+.cm-s-default .cm-number {
+  color: var(--md-sys-color-tertiary);
+}
+
+.cm-s-default .cm-string,
+.cm-s-default .cm-string-2,
+.cm-s-default .cm-tag,
+.cm-s-default .cm-quote,
+div.CodeMirror span.CodeMirror-matchingbracket {
+  color: var(--shiki-status-completed);
+}
+
+.cm-s-default .cm-variable-2,
+.cm-s-default .cm-attribute,
+.cm-s-default .cm-link {
+  color: var(--shiki-status-watching);
+}
+
+.cm-s-default .cm-variable-3,
+.cm-s-default .cm-type {
+  color: var(--shiki-status-rewatching);
+}
+
+.cm-s-default .cm-comment,
+.cm-s-default .cm-meta,
+.cm-s-default .cm-qualifier,
+.cm-s-default .cm-bracket,
+.cm-s-default .cm-hr {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.cm-s-default .cm-error,
+.cm-invalidchar,
+div.CodeMirror span.CodeMirror-nonmatchingbracket {
+  color: var(--md-sys-color-error);
+}
+
+/* Вспомогательные vendor-контролы (календарь Pikaday, ползунки noUiSlider, PerfectScrollbar) */
+.pika-single {
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  box-shadow: var(--md-sys-elevation-3);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-font);
+}
+
+.pika-label {
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+}
+
+.pika-prev,
+.pika-next {
+  filter: var(--shiki-invert-dark-icon);
+}
+
+.pika-table th,
+.pika-week {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.pika-button {
+  background-color: var(--md-sys-color-surface-container);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  color: var(--md-sys-color-on-surface);
+}
+
+.is-today .pika-button {
+  color: var(--md-sys-color-primary);
+}
+
+.is-selected .pika-button,
+.has-event .pika-button,
+.is-startrange .pika-button,
+.is-endrange .pika-button {
+  background-color: var(--md-sys-color-primary);
+  box-shadow: none;
+  color: var(--md-sys-color-on-primary);
+}
+
+.is-inrange .pika-button {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+.pika-button:hover,
+.pika-row.pick-whole-week:hover .pika-button {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.is-disabled .pika-button,
+.is-outside-current-month .pika-button {
+  color: var(--md-state-disabled-content);
+  opacity: 1;
+}
+
+.noUi-target {
+  background-color: var(--md-sys-color-surface-container-highest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+  box-shadow: none;
+}
+
+.noUi-connect {
+  background-color: var(--md-sys-color-primary);
+}
+
+.noUi-handle {
+  background-color: var(--md-sys-color-primary);
+  border: 2px solid var(--md-sys-color-on-primary);
+  border-radius: var(--md-sys-shape-corner-full);
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+.noUi-handle::before,
+.noUi-handle::after {
+  background-color: var(--md-sys-color-on-primary);
+}
+
+.noUi-tooltip {
+  background-color: var(--md-sys-color-inverse-surface);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  color: var(--md-sys-color-inverse-on-surface);
+}
+
+.ps .ps__rail-x:hover,
+.ps .ps__rail-x:focus,
+.ps .ps__rail-x.ps--clicking,
+.ps .ps__rail-y:hover,
+.ps .ps__rail-y:focus,
+.ps .ps__rail-y.ps--clicking {
+  background-color: var(--md-state-on-surface-hover);
+}
+
+.ps__thumb-x,
+.ps__thumb-y {
+  background-color: var(--md-sys-color-outline-variant);
+}
+
+.ps__rail-x:hover > .ps__thumb-x,
+.ps__rail-y:hover > .ps__thumb-y {
+  background-color: var(--md-sys-color-outline);
+}
+
+/* Выпадающий автокомплит jQuery (.ac_results / .completable-block) */
+.ac_results,
+.completable-block {
+  padding: var(--md-space-1);
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  box-shadow: var(--md-sys-elevation-2);
+  color: var(--md-sys-color-on-surface);
+}
+
+.ac_results li {
+  border-top-color: var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  color: var(--md-sys-color-on-surface);
+}
+
+.ac_odd {
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.ac_over {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.ac_results .name,
+.completable-block .name {
+  color: var(--md-sys-color-on-surface);
+}
+
+.ac_over .name {
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.ac_results .character-suggest .animes div,
+.completable-block .character-suggest .animes div,
+.ac_results .year,
+.ac_results .kind,
+.completable-block .year,
+.completable-block .kind {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.ac_over .character-suggest .animes div,
+.ac_over .year,
+.ac_over .kind {
+  color: var(--md-sys-color-on-secondary-container);
 }
 
 /* Информационные зелёные формы (.b-form.green-form) */
@@ -1458,6 +2690,13 @@ input[type="radio"],
   border: 0;
   border-radius: var(--md-sys-shape-corner-medium);
   color: var(--shiki-status-on-completed-container);
+}
+
+.b-form.green-form a,
+.b-form.green-form a:hover,
+.b-form.green-form a:active {
+  color: var(--shiki-status-on-completed-container);
+  text-decoration: underline;
 }
 
 /* --------------------------------------------------------------------------
@@ -1517,6 +2756,13 @@ input[type="radio"],
   color: var(--md-sys-color-on-surface);
 }
 
+.tooltip-inner .close:focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  color: var(--md-sys-color-on-surface);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
 .b-catalog_entry-tooltip .image {
   border-radius: var(--md-sys-shape-corner-small);
 }
@@ -1533,13 +2779,21 @@ input[type="radio"],
 }
 
 .b-catalog_entry-tooltip .inner .line .key,
-.b-catalog_entry-tooltip .inner .rating .text {
+.b-catalog_entry-tooltip .inner .rating .text,
+.b-catalog_entry-tooltip .inner .line.works .value a::after {
   color: var(--md-sys-color-on-surface-variant);
 }
 
 .b-catalog_entry-tooltip .inner .text,
-.b-catalog_entry-tooltip .inner .line .value {
+.b-catalog_entry-tooltip .inner .line .value,
+.b-catalog_entry-tooltip .inner .rating,
+.b-catalog_entry-tooltip .inner .additional-images .link .title {
   color: var(--md-sys-color-on-surface);
+}
+
+.b-catalog_entry-tooltip .inner .rating {
+  font-family: var(--md-sys-typescale-font);
+  font-weight: 500;
 }
 
 /* Шторка и кнопка сокращённого текста (.b-height_shortener) — цельная pill-кнопка со стрелкой внутри */
@@ -1574,6 +2828,14 @@ input[type="radio"],
   background-color: var(--md-sys-color-surface-container-highest);
   border-color: var(--md-sys-color-outline);
   color: var(--md-sys-color-primary);
+}
+
+.b-height_shortener .expand:focus-visible {
+  background-color: var(--md-sys-color-surface-container-highest);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
 }
 
 .b-height_shortener .expand span {
@@ -1614,6 +2876,32 @@ input[type="radio"],
   line-height: var(--md-sys-typescale-body-small-line);
 }
 
+/* Современные Popper-тултипы Shikimori (.b-tip, .b-tip--dark) */
+.b-tip {
+  padding: 6px 12px;
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  box-shadow: var(--md-sys-elevation-2);
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-tip > [data-popper-arrow]::before {
+  background: var(--md-sys-color-surface-container-high);
+}
+
+.b-tip--dark,
+.b-tip--is-loading.b-tip--dark {
+  background: var(--md-sys-color-inverse-surface);
+  border-color: transparent;
+  color: var(--md-sys-color-inverse-on-surface);
+}
+
+.b-tip--dark > [data-popper-arrow]::before,
+.b-tip--is-loading.b-tip--dark > [data-popper-arrow]::before {
+  background: var(--md-sys-color-inverse-surface);
+}
+
 /* Всплывающие уведомления (#toast-container) — MD3 Snackbar */
 #toast-container > div,
 .toast,
@@ -1634,6 +2922,34 @@ input[type="radio"],
   color: var(--md-sys-color-on-error-container);
 }
 
+/* Контрастные ссылки внутри инверсных контейнеров MD3 (inverse-primary на inverse-surface) */
+#toast-container > div:not(.toast-error) a,
+.toast:not(.toast-error) a,
+.b-tip--dark a,
+.tipsy-inner a {
+  color: var(--md-sys-color-inverse-primary);
+  text-decoration: underline;
+}
+
+#toast-container > div:not(.toast-error) a:hover,
+#toast-container > div:not(.toast-error) a:active,
+.toast:not(.toast-error) a:hover,
+.toast:not(.toast-error) a:active,
+.b-tip--dark a:hover,
+.b-tip--dark a:active,
+.tipsy-inner a:hover,
+.tipsy-inner a:active {
+  color: var(--md-sys-color-inverse-on-surface);
+}
+
+#toast-container > .toast-error a,
+.toast-error a,
+#toast-container > .toast-error a:hover,
+.toast-error a:hover {
+  color: var(--md-sys-color-on-error-container);
+  text-decoration: underline;
+}
+
 /* --------------------------------------------------------------------------
    9. ПАГИНАЦИЯ И «ПОКАЗАТЬ ЕЩЁ» (.pagination, .b-pages, .b-show_more)
    -------------------------------------------------------------------------- */
@@ -1645,6 +2961,26 @@ input[type="radio"],
 .pagination .no-hover {
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-label-large-size);
+}
+
+.p-animes_collection-index .pagination .no-hover input,
+.p-mangas_collection-index .pagination .no-hover input,
+.p-recommendations-index .pagination .no-hover input,
+.p-userlist_comparer-show .pagination .no-hover input {
+  background-color: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-small);
+  color: var(--md-sys-color-on-surface);
+  padding: 2px 4px;
+}
+
+/* Номер текущей страницы пагинации: перебиваем нативный 1px dotted #333333 (P1-2) */
+.p-animes_collection-index .pagination .no-hover .link-current:not(.active),
+.p-mangas_collection-index .pagination .no-hover .link-current:not(.active),
+.p-recommendations-index .pagination .no-hover .link-current:not(.active),
+.p-userlist_comparer-show .pagination .no-hover .link-current:not(.active) {
+  border-bottom: 1px dotted var(--md-sys-color-outline);
+  color: var(--md-sys-color-on-surface);
 }
 
 .pagination .link {
@@ -1663,6 +2999,13 @@ input[type="radio"],
   background-color: var(--md-state-primary-hover);
   color: var(--md-sys-color-primary);
   text-decoration: none;
+}
+
+.pagination .link:focus-visible {
+  background-color: var(--md-state-primary-focus);
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
 }
 
 .pagination .link:active {
@@ -1727,12 +3070,41 @@ input[type="radio"],
   text-decoration: none;
 }
 
+.b-show_more:focus-visible,
+.b-show_more-more .hide-more:focus-visible {
+  background-color: var(--md-state-primary-focus);
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
 .b-postloader {
   padding: var(--md-space-2) var(--md-space-4);
   background-color: var(--md-sys-color-surface-container-low);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-medium);
   color: var(--md-sys-color-on-surface-variant);
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-postloader:hover {
+  background-color: var(--md-sys-color-surface-container);
+  border-color: var(--md-sys-color-outline);
+  color: var(--md-sys-color-on-surface);
+}
+
+.b-postloader:focus-visible {
+  background-color: var(--md-sys-color-surface-container);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-surface);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.b-postloader:active {
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
 }
 
 .b-postloader a,
@@ -1758,6 +3130,11 @@ input[type="radio"],
    10. ПОДВАЛ (.l-footer) И PREFERS-REDUCED-MOTION
    -------------------------------------------------------------------------- */
 .l-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--md-space-2) var(--md-space-4);
   padding: var(--md-space-4) 0;
   margin-top: var(--md-space-6);
   border-top: 1px solid var(--md-sys-color-outline-variant);
@@ -1767,13 +3144,25 @@ input[type="radio"],
 }
 
 .l-footer::before {
-  content: "ShikiMD3 v0.2";
-  color: var(--md-sys-color-outline);
+  content: "ShikiMD3 v0.3";
+  order: 2;
+  color: var(--md-sys-color-on-surface-variant);
   font-weight: 500;
 }
 
 .l-footer .copyright {
+  order: 3;
+  float: none;
+  margin-left: auto;
   color: var(--md-sys-color-on-surface-variant);
+}
+
+.l-footer .links {
+  order: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-space-1) var(--md-space-2);
 }
 
 .l-footer .links a {

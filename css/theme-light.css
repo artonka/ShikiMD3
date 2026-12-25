@@ -9,25 +9,25 @@
   color-scheme: light;
 
   /* --- Основные акценты (Primary) --- */
-  --md-sys-color-primary: #6750A4;
+  --md-sys-color-primary: #5B4593;
   --md-sys-color-on-primary: #FFFFFF;
   --md-sys-color-primary-container: #EADDFF;
   --md-sys-color-on-primary-container: #21005D;
 
   /* --- Вторичные акценты (Secondary) --- */
-  --md-sys-color-secondary: #625B71;
+  --md-sys-color-secondary: #575064;
   --md-sys-color-on-secondary: #FFFFFF;
   --md-sys-color-secondary-container: #E8DEF8;
   --md-sys-color-on-secondary-container: #1D192B;
 
   /* --- Третичные акценты (Tertiary) --- */
-  --md-sys-color-tertiary: #7D5260;
+  --md-sys-color-tertiary: #6F4855;
   --md-sys-color-on-tertiary: #FFFFFF;
   --md-sys-color-tertiary-container: #FFD8E4;
   --md-sys-color-on-tertiary-container: #31111D;
 
   /* --- Ошибки (Error) --- */
-  --md-sys-color-error: #B3261E;
+  --md-sys-color-error: #A2221B;
   --md-sys-color-on-error: #FFFFFF;
   --md-sys-color-error-container: #F9DEDC;
   --md-sys-color-on-error-container: #410E0B;
@@ -59,66 +59,72 @@
   --md-sys-color-scrim: rgba(0, 0, 0, 0.36);
   --md-sys-color-shadow: #000000;
 
-  /* --- Полупрозрачные слои состояний (State Layers: 8% / 12% / 12% / 16%) --- */
+  /* --- Полупрозрачные слои состояний (State Layers: 8% / 10% / 10% / 16%) --- */
   --md-state-on-surface-hover: rgba(29, 27, 32, 0.08);
-  --md-state-on-surface-focus: rgba(29, 27, 32, 0.12);
-  --md-state-on-surface-pressed: rgba(29, 27, 32, 0.12);
+  --md-state-on-surface-focus: rgba(29, 27, 32, 0.10);
+  --md-state-on-surface-pressed: rgba(29, 27, 32, 0.10);
   --md-state-on-surface-dragged: rgba(29, 27, 32, 0.16);
 
-  --md-state-primary-hover: rgba(103, 80, 164, 0.08);
-  --md-state-primary-focus: rgba(103, 80, 164, 0.12);
-  --md-state-primary-pressed: rgba(103, 80, 164, 0.12);
+  --md-state-primary-hover: rgba(91, 69, 147, 0.08);
+  --md-state-primary-focus: rgba(91, 69, 147, 0.10);
+  --md-state-primary-pressed: rgba(91, 69, 147, 0.10);
 
   --md-state-on-primary-hover: rgba(255, 255, 255, 0.08);
-  --md-state-on-primary-focus: rgba(255, 255, 255, 0.12);
-  --md-state-on-primary-pressed: rgba(255, 255, 255, 0.12);
+  --md-state-on-primary-focus: rgba(255, 255, 255, 0.10);
+  --md-state-on-primary-pressed: rgba(255, 255, 255, 0.10);
 
   --md-state-on-primary-container-hover: rgba(33, 0, 93, 0.08);
-  --md-state-on-primary-container-focus: rgba(33, 0, 93, 0.12);
-  --md-state-on-primary-container-pressed: rgba(33, 0, 93, 0.12);
+  --md-state-on-primary-container-focus: rgba(33, 0, 93, 0.10);
+  --md-state-on-primary-container-pressed: rgba(33, 0, 93, 0.10);
 
   --md-state-on-secondary-container-hover: rgba(29, 25, 43, 0.08);
-  --md-state-on-secondary-container-focus: rgba(29, 25, 43, 0.12);
-  --md-state-on-secondary-container-pressed: rgba(29, 25, 43, 0.12);
+  --md-state-on-secondary-container-focus: rgba(29, 25, 43, 0.10);
+  --md-state-on-secondary-container-pressed: rgba(29, 25, 43, 0.10);
 
-  --md-state-error-hover: rgba(179, 38, 30, 0.08);
-  --md-state-error-focus: rgba(179, 38, 30, 0.12);
-  --md-state-error-pressed: rgba(179, 38, 30, 0.12);
+  --md-state-error-hover: rgba(162, 34, 27, 0.08);
+  --md-state-error-focus: rgba(162, 34, 27, 0.10);
+  --md-state-error-pressed: rgba(162, 34, 27, 0.10);
+
+  /* --- Полупрозрачный разделитель внутри цветных контейнеров и стрелка select --- */
+  --md-divider-subtle: rgba(29, 27, 32, 0.16);
+  --shiki-poster-scrim: rgba(20, 18, 24, 0.82);
+  --shiki-on-poster-scrim: #F5EFF7;
+  --md-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='%2349454F'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
 
   /* --- Состояние disabled по спецификации MD3 --- */
   --md-state-disabled-content: rgba(29, 27, 32, 0.38);
   --md-state-disabled-container: rgba(29, 27, 32, 0.12);
 
   /* --- Семантические статусы списков и бейджей Shikimori --- */
-  --shiki-status-watching: #0061A4;
+  --shiki-status-watching: #005691;
   --shiki-status-watching-container: #D1E4FF;
   --shiki-status-on-watching-container: #001D36;
 
-  --shiki-status-completed: #3B6926;
+  --shiki-status-completed: #345D21;
   --shiki-status-completed-container: #C1F0A2;
   --shiki-status-on-completed-container: #0A2000;
 
-  --shiki-status-planned: #6750A4;
+  --shiki-status-planned: #5B4593;
   --shiki-status-planned-container: #EADDFF;
   --shiki-status-on-planned-container: #21005D;
 
-  --shiki-status-on-hold: #79590C;
+  --shiki-status-on-hold: #6C4E0A;
   --shiki-status-on-hold-container: #FFDEA1;
   --shiki-status-on-on-hold-container: #261900;
 
-  --shiki-status-dropped: #B3261E;
+  --shiki-status-dropped: #A2221B;
   --shiki-status-dropped-container: #F9DEDC;
   --shiki-status-on-dropped-container: #410E0B;
 
-  --shiki-status-rewatching: #006A6A;
+  --shiki-status-rewatching: #005E5E;
   --shiki-status-rewatching-container: #9CF1F0;
   --shiki-status-on-rewatching-container: #002020;
 
   /* --- Маркеры комментариев/форума --- */
-  --shiki-marker-offtop: #7D5260;
-  --shiki-marker-offtop-bg: rgba(125, 82, 96, 0.12);
-  --shiki-marker-new: #0061A4;
-  --shiki-marker-new-bg: rgba(0, 97, 164, 0.12);
+  --shiki-marker-offtop: #6F4855;
+  --shiki-marker-offtop-bg: rgba(111, 72, 85, 0.12);
+  --shiki-marker-new: #005691;
+  --shiki-marker-new-bg: rgba(0, 86, 145, 0.12);
 
   /* --- Лёгкие тени для светлой темы --- */
   --md-sys-elevation-0: none;
@@ -126,6 +132,9 @@
   --md-sys-elevation-2: 0 1px 2px rgba(0, 0, 0, 0.16), 0 2px 6px 2px rgba(0, 0, 0, 0.09);
   --md-sys-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.10), 0 1px 3px rgba(0, 0, 0, 0.18);
 
-  /* --- Перекрашивание белого SVG-логотипа Shikimori под светлую шапку --- */
+  /* --- Перекрашивание белого SVG-логотипа Shikimori, тёмных PNG-иконок vendor и лого студий --- */
   --shiki-logo-filter: brightness(0) opacity(0.88);
+  --shiki-invert-dark-icon: none;
+  --shiki-studio-logo-bg: transparent;
+  --shiki-studio-logo-pad: 0;
 }

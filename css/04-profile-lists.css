@@ -13,11 +13,26 @@
   border-radius: var(--md-sys-shape-corner-full);
 }
 
+.p-profiles .profile-head .c-brief header h1.aliases::after {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
 .p-profiles .profile-head .c-brief header.head .misc,
-.p-profiles .profile-head .c-brief header.head .notice {
+.p-profiles .profile-head .c-brief header.head .notice,
+.p-profiles .profile-head .c-brief header .notice span::after,
+.p-profiles header.head .misc span::after,
+.p-profiles header.head .misc a::after,
+.p-profiles .profile-head .c-mobile-actions a::after,
+.p-profiles .profile-head .c-mobile-actions span::after,
+.p-profiles .profile-head .c-info .c-additionals div::after,
+.p-profiles .profile-head .c-info .c-lists-info .summary .last-online {
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-body-small-size);
   line-height: var(--md-sys-typescale-body-small-line);
+}
+
+.p-profiles header.head .misc .banned {
+  color: var(--md-sys-color-error);
 }
 
 .p-profiles .profile-head .c-brief header.head .notice a {
@@ -35,6 +50,14 @@
 .profile-actions > a:hover {
   background-color: var(--md-state-on-surface-hover);
   color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.profile-actions > a:focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
   text-decoration: none;
 }
 
@@ -81,10 +104,13 @@
 }
 
 .p-profiles .profile-head .c-history .subheadline {
-  padding: 2px 4px;
+  padding: 2px 0;
   margin-bottom: var(--md-space-2);
   background-color: transparent;
   font-size: var(--md-sys-typescale-title-small-size);
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: break-word;
 }
 
 .p-profiles .profile-head .c-history .subheadline > a {
@@ -122,13 +148,11 @@
   text-decoration: none;
 }
 
-.p-profiles .profile-head .c-history .entry .misc {
-  color: var(--md-sys-color-on-surface-variant);
-  font-size: var(--md-sys-typescale-body-small-size);
-}
-
+/* !important перебивает нативные !important-правила #7b8084 и #9da2a8 в .c-history */
+.p-profiles .profile-head .c-history .entry .misc,
 .p-profiles .profile-head .c-history .entry .misc.date {
-  color: var(--md-sys-color-outline);
+  color: var(--md-sys-color-on-surface-variant) !important;
+  font-size: var(--md-sys-typescale-body-small-size);
 }
 
 /* --------------------------------------------------------------------------
@@ -224,7 +248,7 @@
 
 .b-stats_bar .stat_names .stat_name::after {
   padding: 0 3px;
-  color: var(--md-sys-color-outline);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .b-stats_bar .stat_names .stat_name a {
@@ -244,6 +268,14 @@
 .b-stats_bar .stat_names .stat_name a:hover {
   background-color: var(--md-state-on-surface-hover);
   color: var(--md-sys-color-primary);
+  text-decoration: none;
+}
+
+.b-stats_bar .stat_names .stat_name a:focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
   text-decoration: none;
 }
 
@@ -274,6 +306,30 @@
 
 .b-stats_bar .compatibility a:hover {
   text-decoration: underline;
+}
+
+.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar .compatibility .rate::before,
+.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar .compatibility .rate::after,
+.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar .compatibility .text.zero,
+.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar .compatibility span.link-replacement .text.zero {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar .compatibility .text.weak,
+.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar .compatibility span.link-replacement .text.weak {
+  color: var(--shiki-status-on-hold);
+}
+
+.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar .compatibility .text.moderate,
+.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar .compatibility .text.high,
+.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar .compatibility span.link-replacement .text.moderate,
+.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar .compatibility span.link-replacement .text.high {
+  color: var(--shiki-status-completed);
+}
+
+.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar .compatibility .text.full,
+.p-profiles .profile-head .c-info .c-lists-info .b-stats_bar .compatibility span.link-replacement .text.full {
+  color: var(--shiki-status-watching);
 }
 
 /* Шкала «Время за аниме и мангой» (.lifetime) */
@@ -318,6 +374,12 @@
   background-color: var(--md-sys-color-primary);
 }
 
+.b-stats_bar.lifetime .bar .second {
+  height: 8px;
+  line-height: 8px;
+  background-color: var(--md-sys-color-primary-container);
+}
+
 .p-profiles-show .lifetime .cuts .cut {
   height: 8px;
   background-color: var(--md-sys-color-outline-variant);
@@ -337,6 +399,10 @@
   font-weight: 500;
 }
 
+.p-profiles-show .lifetime .times .time.checked::before {
+  color: var(--shiki-status-completed);
+}
+
 /* График «Активность на сайте» (.activity) */
 .p-profiles-show .profile-content .activity {
   padding: var(--md-space-4);
@@ -354,6 +420,10 @@
   text-transform: none;
 }
 
+.bar.vertical {
+  border-bottom-color: var(--md-sys-color-outline-variant);
+}
+
 .activity .bar.vertical .line .bar {
   background-color: var(--md-sys-color-primary-container);
   border-radius: var(--md-sys-shape-corner-extra-small) var(--md-sys-shape-corner-extra-small) 0 0;
@@ -364,9 +434,25 @@
   background-color: var(--md-sys-color-primary);
 }
 
-.bar.vertical .line .x_label {
+.bar.vertical .line .x_label,
+.bar.vertical .y_label {
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-label-small-size);
+}
+
+.bar.vertical .line .bar-container .value {
+  color: var(--md-sys-color-on-primary-container);
+  font-size: var(--md-sys-typescale-label-small-size);
+  font-weight: 500;
+}
+
+.activity .bar.vertical .line .bar:hover .value {
+  color: var(--md-sys-color-on-primary);
+}
+
+.bar.vertical .ruler {
+  background: var(--md-sys-color-outline-variant);
+  opacity: 0.5;
 }
 
 /* --------------------------------------------------------------------------
@@ -401,8 +487,14 @@
 }
 
 .b-user.detailed .info .last-online,
-.b-user.detailed .history .line .date {
+.b-user.detailed .history .line .date,
+.b-user.moderation .history .line .date {
   color: var(--md-sys-color-on-surface-variant);
+}
+
+.b-user.detailed .history .line .event,
+.b-user.moderation .history .line .event {
+  color: var(--md-sys-color-on-surface);
 }
 
 .b-club .logo img {
@@ -414,18 +506,24 @@
   font-weight: 500;
 }
 
-.b-club .info {
+.b-club .info,
+.b-club .info .number,
+.b-club .info .value,
+.b-club .info .grouped::after {
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-body-small-size);
 }
 
-/* Раздел «Обо мне» */
+/* Раздел «Обо мне» и редактирование избранного */
 .p-profiles-show .about {
   color: var(--md-sys-color-on-surface);
   line-height: 1.65;
 }
 
 .p-profiles-show .about .item-edit,
+.p-profiles-favorites .item-edit,
+.p-profiles-favorites .item-back,
+.p-club_pages-show .item-edit,
 .subheadline-buttons .item-edit {
   color: var(--md-sys-color-on-surface-variant) !important;
   border-radius: var(--md-sys-shape-corner-small);
@@ -435,12 +533,64 @@
 }
 
 .p-profiles-show .about .item-edit:hover,
+.p-profiles-favorites .item-edit:hover,
+.p-profiles-favorites .item-back:hover,
+.p-club_pages-show .item-edit:hover,
 .subheadline-buttons .item-edit:hover {
   background-color: var(--md-state-on-surface-hover);
   color: var(--md-sys-color-primary) !important;
 }
 
+.p-profiles-show .about .item-edit:focus-visible,
+.p-profiles-favorites .item-edit:focus-visible,
+.p-profiles-favorites .item-back:focus-visible,
+.p-club_pages-show .item-edit:focus-visible,
+.subheadline-buttons .item-edit:focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  color: var(--md-sys-color-primary) !important;
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.p-profiles-favorites .cc-favourites.sortable .b-catalog_entry::before,
+.p-profiles-favorites .cc-favourites.sortable.draggable .b-catalog_entry::before {
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  box-shadow: var(--md-sys-elevation-1);
+  color: var(--md-sys-color-on-surface) !important;
+}
+
+.p-club_pages .club_page-layout::before,
+.p-club_pages .club_page-layout::after,
+.p-club_pages .club_page-actions::before,
+.p-club_pages .club_page-actions::after,
+.p-clubs-edit .pages .club_page-layout::before,
+.p-clubs-edit .pages .club_page-layout::after,
+.p-clubs-edit .pages .club_page-actions::before,
+.p-clubs-edit .pages .club_page-actions::after {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.p-clubs header.head .non-thematic,
+.p-clubs header.head .shadowbanned {
+  color: var(--md-sys-color-error);
+}
+
+.p-clubs header.head .private {
+  color: var(--shiki-status-watching);
+}
+
+.p-clubs header.head .censored {
+  color: var(--md-sys-color-tertiary);
+}
+
 /* Достижения и значки (.b-achievement, .b-badge) */
+.p-profiles-show .achievements .header .title {
+  color: var(--md-sys-color-on-surface);
+  font-size: var(--md-sys-typescale-title-small-size);
+  font-weight: var(--md-sys-typescale-title-small-weight);
+}
+
 .b-achievement {
   background-color: var(--md-sys-color-surface-container-low);
   border: 1px solid var(--md-sys-color-outline-variant);
@@ -455,37 +605,87 @@
   border-color: var(--md-sys-color-outline);
 }
 
+/* Внутренний outline-offset гарантирует, что overflow: hidden на .b-achievement не обрезает :focus-visible */
+.b-achievement a:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Внутренние отступы для текстовых карточек достижений (убирает прилипание текста к рамке 0px) */
+.b-achievement:not(.is-badge) {
+  padding: var(--md-space-3);
+  box-sizing: border-box;
+}
+
+.b-achievement:not(.is-badge) .c-image .inner {
+  border-radius: var(--md-sys-shape-corner-medium);
+  overflow: hidden;
+}
+
+.b-achievement .gained {
+  background-color: var(--shiki-status-completed-container);
+  border-color: var(--shiki-status-completed);
+  color: var(--shiki-status-on-completed-container);
+}
+
 .b-achievement .c-image .inner a .border {
   border: 0;
 }
 
+.b-achievement .c-image .inner a .no-image {
+  background-color: var(--md-sys-color-surface-container-highest);
+}
+
+.b-achievement.is-badge::before,
+.b-achievement.is-badge::after,
+.b-badge::before {
+  background-color: var(--shiki-poster-scrim);
+  color: var(--shiki-on-poster-scrim);
+}
+
+.p-achievements-show header.head h1 .percent::before,
+.p-achievements-show header.head h1 .percent::after,
+.p-achievements .p-achievements-global .b-entry-info .value.thresholds > span::after,
+.p-achievements .p-achievements-global .b-entry-info .value.thresholds > span .gained::before,
+.p-achievements .p-achievements-global .b-entry-info .value.thresholds > span .gained::after,
+.p-achievements-group .p-achievements-global .incomplete .field::after {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
 .b-achievement .c-about .title,
-.b-achievement .c-about a.title {
+.b-achievement .c-about a.title,
+.b-achievement .about .title,
+.b-achievement .about a.title {
   color: var(--md-sys-color-on-surface);
   font-size: var(--md-sys-typescale-title-small-size);
   font-weight: var(--md-sys-typescale-title-small-weight);
 }
 
-.b-achievement .c-about a.title:hover {
+.b-achievement .c-about a.title:hover,
+.b-achievement .about a.title:hover {
   color: var(--md-sys-color-primary);
   text-decoration: none;
 }
 
 .b-achievement .c-about .percent,
 .b-achievement .c-about .hint,
-.b-achievement .c-about .text {
+.b-achievement .c-about .text,
+.b-achievement .about .percent,
+.b-achievement .about .hint,
+.b-achievement .about .text {
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-body-small-size);
 }
 
-.b-achievement .c-about .progress {
+.b-achievement .c-about .progress,
+.b-achievement .about .progress {
   height: 6px;
   background-color: var(--md-sys-color-surface-container-highest);
   border-radius: var(--md-sys-shape-corner-full);
   overflow: hidden;
 }
 
-.b-achievement .c-about .progress .bar {
+.b-achievement .c-about .progress .bar,
+.b-achievement .about .progress .bar {
   background-color: var(--md-sys-color-primary);
   border-radius: var(--md-sys-shape-corner-full);
 }
@@ -502,6 +702,37 @@
   border-radius: var(--md-sys-shape-corner-large);
   box-shadow: var(--md-sys-elevation-3);
   color: var(--md-sys-color-on-surface);
+}
+
+.b-achievements_notifier .achievement.gained {
+  background-color: var(--shiki-status-completed-container);
+  border-color: var(--shiki-status-completed);
+  color: var(--shiki-status-on-completed-container);
+}
+
+.b-achievements_notifier .achievement.gained a,
+.b-achievements_notifier .achievement.gained a:hover,
+.b-achievements_notifier .achievement.gained .title a,
+.b-achievements_notifier .achievement.gained .name a {
+  color: var(--shiki-status-on-completed-container);
+}
+
+.b-achievements_notifier .achievement.lost {
+  background-color: var(--md-sys-color-error-container);
+  border-color: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error-container);
+}
+
+.b-achievements_notifier .achievement.lost a,
+.b-achievements_notifier .achievement.lost a:hover,
+.b-achievements_notifier .achievement.lost .title a,
+.b-achievements_notifier .achievement.lost .name a {
+  color: var(--md-sys-color-on-error-container);
+}
+
+.b-achievements_notifier .achievement .content .name .level {
+  color: inherit;
+  opacity: 0.85;
 }
 
 /* --------------------------------------------------------------------------
@@ -525,11 +756,14 @@
 }
 
 .p-user_rates-index .l-menu .block .subheadline {
-  padding: 2px 4px;
+  padding: 2px 0;
   margin-bottom: var(--md-space-2);
   background-color: transparent;
   color: var(--md-sys-color-primary);
   font-size: var(--md-sys-typescale-title-small-size);
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: break-word;
 }
 
 .p-user_rates-index .l-menu .avatar img {
@@ -568,6 +802,15 @@
   text-decoration: none;
 }
 
+.p-user_rates-index .stat-categories .category:focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+  text-decoration: none;
+}
+
 .p-user_rates-index .stat-categories .category.active {
   background-color: var(--md-sys-color-secondary-container);
   border-color: transparent;
@@ -597,6 +840,13 @@
 .p-user_rates-index .l-content .order-control:hover {
   background-color: var(--md-state-on-surface-hover);
   color: var(--md-sys-color-on-surface);
+}
+
+.p-user_rates-index .l-content .order-control:focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  color: var(--md-sys-color-on-surface);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
 }
 
 .p-user_rates-index .l-content .order-control.active {
@@ -629,19 +879,23 @@
   font-size: var(--md-sys-typescale-label-medium-size);
 }
 
-.p-user_rates-index .list-lines tr .name a {
+.p-user_rates-index .list-lines tr .name a,
+.p-user_rates-index .list-lines tr td > a {
   color: var(--md-sys-color-on-surface);
   font-weight: 500;
   text-decoration: none;
 }
 
-.p-user_rates-index .list-lines tr .name a:hover {
+.p-user_rates-index .list-lines tr .name a:hover,
+.p-user_rates-index .list-lines tr td > a:hover {
   color: var(--md-sys-color-primary);
   text-decoration: none;
 }
 
 .p-user_rates-index .list-lines tr td .rate-text,
-.p-user_rates-index .list-lines tr td .episodes_total {
+.p-user_rates-index .list-lines tr td .episodes_total,
+.p-user_rates-index .list-lines tr td .episodes_total::before,
+.p-user_rates-index .list-lines tr td .episodes_total::after {
   color: var(--md-sys-color-on-surface-variant);
   font-size: var(--md-sys-typescale-body-small-size);
 }
@@ -655,8 +909,22 @@
   color: var(--md-sys-color-primary);
 }
 
+.p-user_rates-index .list-lines tr td .anime-status:focus-visible {
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+}
+
 .p-user_rates-index .list-lines tr td .anime-remove:hover {
   color: var(--md-sys-color-error);
+}
+
+.p-user_rates-index .list-lines tr td .anime-remove:focus-visible {
+  color: var(--md-sys-color-error);
+  outline: 2px solid var(--md-sys-color-error);
+  outline-offset: 2px;
+  border-radius: var(--md-sys-shape-corner-extra-small);
 }
 
 /* Статус-бейджи внутри строк списка (анонс, онгоинг, пересмотры) */
@@ -697,23 +965,204 @@
   border-radius: var(--md-sys-shape-corner-medium);
 }
 
-/* Итоговая строка под группой списка (.summary.lines) */
-.p-user_rates-index .list-groups .summary.lines {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--md-space-3);
+/* Итоговая строка под группой списка (.summary.lines и .summary.posters)
+   display: block сохраняет пары «метка + значение» слитными без лишнего flex-gap между ними;
+   специфичность (0,4,0) перебивает нативный border-top: 1px solid #eeeeee у .summary.lines.library. */
+.p-user_rates-index .list-groups .summary.lines,
+.p-user_rates-index .list-groups .summary.lines.list,
+.p-user_rates-index .list-groups .summary.lines.library,
+.p-user_rates-index .list-groups .summary.posters,
+.p-user_rates-index .list-groups .summary.posters.list,
+.p-user_rates-index .list-groups .summary.posters.library {
+  display: block;
   padding: var(--md-space-3) var(--md-space-4);
   margin-top: var(--md-space-2);
   background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-small);
   color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-font);
   font-size: var(--md-sys-typescale-body-small-size);
+  line-height: 1.6;
 }
 
-.p-user_rates-index .list-groups .summary.lines .stat-value {
+.p-user_rates-index .list-groups .summary.lines .stat-value,
+.p-user_rates-index .list-groups .summary.posters .stat-value {
   color: var(--md-sys-color-on-surface);
   font-weight: 500;
+}
+
+.p-user_rates-index .list-groups .summary .stat-value::after,
+.p-user_rates-index .l-content .b-options-floated span::before,
+.p-user_rates-index .l-content .b-options-floated span::after {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Турниры (/contests): даты, ссылки матчей, рейтинг, статусные иконки, сетка и полосы голосов */
+.p-contests .contest .date,
+.p-contests .results .cc-result .c-rounds .label,
+.b-contests-menu .b-options-floated.count,
+.p-contests .rating .member .position,
+.p-contests .match-day .date .from,
+.p-contests .match-day .date .to,
+.p-contests .match-day .match-link .matches-num,
+.p-contests .match-day .match-link .created::before,
+.p-contests .match-day .match-link.voted-abstain .started::before,
+.p-contests .match-day .match-link.voted-auto .started::before,
+.b-contest_match .prev-match,
+.b-contest_match .next-match,
+.b-contest_match .vs .invitation,
+.b-contest_match .vs .vote-voted,
+.b-contest_match .vs .vote-abstained,
+.b-contest_match .vs .thanks,
+.b-contest_match .vs .hint,
+.b-contest_match .vs .action,
+.b-contest_match .vs .not-selected {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.p-contests .match-day .match-link.active .matches-num {
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.p-contests .rating .member .progress.positive,
+.p-contests .match-day .match-link .winner::before,
+.p-contests-grid .round .match .winner::before {
+  color: var(--shiki-status-completed);
+}
+
+.p-contests .rating .member .progress.negative,
+.p-contests .match-day .match-link .loser::before,
+.p-contests-grid .round .match .loser::before {
+  color: var(--md-sys-color-error);
+}
+
+.p-contests-grid {
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+}
+
+.p-contests-grid .group-title,
+.p-contests-grid .round .match .matches-num .val {
+  color: var(--md-sys-color-on-surface);
+}
+
+.p-contests-grid .round .match p,
+.p-contests-grid .round .match .date a {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.p-contests-grid .round .match .grid,
+.p-contests-grid .double_elimination .round:last-child .entry,
+.p-contests-grid .final .left-border {
+  border-color: var(--md-sys-color-outline-variant);
+}
+
+.p-contests .match-day .match-link .started::before,
+.p-contests .match-day .match-link .freezed::before,
+.p-contests-grid .round .match .finalist::before,
+.b-contest_match .vs .label {
+  color: var(--md-sys-color-on-surface);
+}
+
+.p-contests .match-day .match-link {
+  border-radius: var(--md-sys-shape-corner-small);
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.p-contests .match-day .match-link:hover {
+  background-color: var(--md-state-on-surface-hover);
+}
+
+.p-contests .match-day .match-link:focus-visible {
+  background-color: var(--md-state-on-surface-focus);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: -2px;
+}
+
+/* !important перебивает нативное background-color: #e5e5e5 !important */
+.p-contests .match-day .match-link:active {
+  background-color: var(--md-state-on-surface-pressed) !important;
+}
+
+.p-contests .match-day .match-link.active {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+/* Перебиваем нативный тёмный #112233 на ссылках матчей без голоса / проигравших */
+.p-contests .match-day .match-link.voted-none > .c-column a,
+.p-contests .match-day .match-link.voted-left > .c-column:last-child a,
+.p-contests .match-day .match-link.voted-right > .c-column:first-child a,
+.p-contests .match-day .match-link .c-column.loser a,
+.p-contests .match-day .match-link .c-column.created a {
+  color: var(--md-sys-color-on-surface);
+}
+
+.p-contests .match-day .match-link.voted-none > .c-column a:hover,
+.p-contests .match-day .match-link.voted-left > .c-column:last-child a:hover,
+.p-contests .match-day .match-link.voted-right > .c-column:first-child a:hover,
+.p-contests .match-day .match-link .c-column.loser a:hover,
+.p-contests .match-day .match-link .c-column.created a:hover,
+.p-contests .match-day .match-link.voted-none > .c-column a:active,
+.p-contests .match-day .match-link.voted-left > .c-column:last-child a:active,
+.p-contests .match-day .match-link.voted-right > .c-column:first-child a:active,
+.p-contests .match-day .match-link .c-column.loser a:active,
+.p-contests .match-day .match-link .c-column.created a:active {
+  color: var(--md-sys-color-primary);
+}
+
+.b-contest_match .prev-match:hover,
+.b-contest_match .next-match:hover,
+.b-contest_match .prev-match:active,
+.b-contest_match .next-match:active {
+  color: var(--md-sys-color-primary);
+}
+
+.b-contest_match .prev-match:focus-visible,
+.b-contest_match .next-match:focus-visible {
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+  border-radius: var(--md-sys-shape-corner-small);
+}
+
+/* Полоса соотношения голосов в матче (.votes-percents): MD3 primary / tertiary контейнеры */
+.b-contest_match .votes-percents {
+  border-radius: var(--md-sys-shape-corner-small);
+  overflow: hidden;
+}
+
+.b-contest_match .votes-percents .left-part {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-contest_match .votes-percents .left-part:hover {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.b-contest_match .votes-percents .right-part {
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.b-contest_match .votes-percents .right-part::before {
+  border-right-color: var(--md-sys-color-tertiary-container);
+}
+
+.b-contest_match .votes-percents .left-part:hover .right-part {
+  background-color: var(--md-sys-color-tertiary);
+  color: var(--md-sys-color-on-tertiary);
+}
+
+.b-contest_match .votes-percents .left-part:hover .right-part::before {
+  border-right-color: var(--md-sys-color-tertiary);
 }
 
 /* Плиточный режим списка (.list-posters) */
@@ -725,6 +1174,37 @@
   font-size: var(--md-sys-typescale-body-small-size);
 }
 
+.p-user_rates-index .list-posters .user_rate > .text::before {
+  display: none;
+}
+
+.p-user_rates-index .list-posters .user_rate > .text .b-link {
+  color: var(--md-sys-color-primary);
+}
+
+.p-user_rates-index .list-posters .user_rate .edit-user_rate {
+  background-color: var(--shiki-poster-scrim);
+  color: var(--shiki-on-poster-scrim);
+  border-radius: var(--md-sys-shape-corner-small);
+}
+
+.p-user_rates-index .list-posters .user_rate .edit-user_rate::before {
+  display: none;
+}
+
+.p-user_rates-index .list-posters .user_rate .edit-user_rate:hover,
+.p-user_rates-index .list-posters .user_rate .edit-user_rate:active {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.p-user_rates-index .list-posters .user_rate .edit-user_rate:focus-visible {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
 /* --------------------------------------------------------------------------
    5. СРАВНЕНИЕ СПИСКОВ (.p-userlist_comparer) И НАСТРОЙКИ (.p-profiles-edit)
    -------------------------------------------------------------------------- */
@@ -732,13 +1212,19 @@
   background-color: var(--md-state-on-surface-hover);
 }
 
+.p-userlist_comparer .comparer table a,
 .p-userlist_comparer .comparer table .name a {
   color: var(--md-sys-color-on-surface);
   font-weight: 500;
 }
 
+.p-userlist_comparer .comparer table a:hover,
 .p-userlist_comparer .comparer table .name a:hover {
   color: var(--md-sys-color-primary);
+}
+
+.p-userlist_comparer .comparer table .notice {
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .p-userlist_comparer .comparer table .exact-same,
@@ -770,7 +1256,8 @@
 }
 
 /* Настройки профиля (.p-profiles-edit) */
-.p-profiles-edit .account .change-password a {
+.p-profiles-edit .account .change-password a,
+.p-profiles-edit .account .reset-password a {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -783,21 +1270,60 @@
   text-decoration: none;
 }
 
-.p-profiles-edit .account .change-password a:hover {
+.p-profiles-edit .account .change-password a:hover,
+.p-profiles-edit .account .reset-password a:hover {
+  background-color: var(--md-sys-color-secondary-container);
   background-image: linear-gradient(
     var(--md-state-on-secondary-container-hover),
     var(--md-state-on-secondary-container-hover)
   );
+  color: var(--md-sys-color-on-secondary-container);
   text-decoration: none;
 }
 
-.p-profiles-edit .list .profile-action a:not(.b-button) {
+.p-profiles-edit .account .change-password a:focus-visible,
+.p-profiles-edit .account .reset-password a:focus-visible {
+  background-color: var(--md-sys-color-secondary-container);
+  background-image: linear-gradient(
+    var(--md-state-on-secondary-container-focus),
+    var(--md-state-on-secondary-container-focus)
+  );
+  color: var(--md-sys-color-on-secondary-container);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.p-profiles-edit .misc .profile-action a:not(.b-button),
+.p-profiles-edit .misc .nickname-changes a:not(.b-button),
+.p-profiles-edit .list .profile-action a:not(.b-button),
+.p-profiles-edit .list .nickname-changes a:not(.b-button) {
   padding: 4px 10px;
   border-radius: var(--md-sys-shape-corner-full);
   color: var(--md-sys-color-primary);
 }
 
-.p-profiles-edit .list .profile-action a:not(.b-button):hover {
+.p-profiles-edit .misc .profile-action a:not(.b-button):hover,
+.p-profiles-edit .misc .nickname-changes a:not(.b-button):hover,
+.p-profiles-edit .list .profile-action a:not(.b-button):hover,
+.p-profiles-edit .list .nickname-changes a:not(.b-button):hover {
   background-color: var(--md-state-primary-hover);
+  color: var(--md-sys-color-primary);
   text-decoration: none;
+}
+
+.p-profiles-edit .misc .profile-action a:not(.b-button):focus-visible,
+.p-profiles-edit .misc .nickname-changes a:not(.b-button):focus-visible,
+.p-profiles-edit .list .profile-action a:not(.b-button):focus-visible,
+.p-profiles-edit .list .nickname-changes a:not(.b-button):focus-visible {
+  background-color: var(--md-state-primary-focus);
+  color: var(--md-sys-color-primary);
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+.p-profiles-edit .misc .profile-action .warn,
+.p-profiles-edit .misc .nickname-changes .warn,
+.p-profiles-edit .list .profile-action .warn,
+.p-profiles-edit .list .nickname-changes .warn {
+  color: var(--md-sys-color-error);
 }

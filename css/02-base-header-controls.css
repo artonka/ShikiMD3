@@ -2324,7 +2324,15 @@ select optgroup,
 }
 
 /* Поле выбора файла */
-.b-input input[type="file"]::file-selector-button {
+.b-input input[type="file"],
+input[type="file"] {
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+}
+
+.b-input input[type="file"]::file-selector-button,
+input[type="file"]::file-selector-button {
   height: 34px;
   padding: 0 14px;
   margin-right: 10px;
@@ -2403,29 +2411,43 @@ input[type="radio"]:focus-visible,
   font-weight: 500;
 }
 
-/* Редактор пользовательского CSS в настройках профиля (.b-edit_styles + CodeMirror) */
+/* Редактор пользовательского CSS в настройках профиля (.b-edit_styles + CodeMirror / cm-s-solarized) */
 .b-edit_styles textarea,
 .b-edit_styles .edit_style .style_css .CodeMirror,
 .b-edit_styles .new_style .style_css .CodeMirror,
-.CodeMirror {
+.CodeMirror,
+.cm-s-solarized.CodeMirror,
+.cm-s-solarized.cm-s-light,
+.cm-s-solarized.cm-s-dark {
   background-color: var(--md-sys-color-surface-container-lowest);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-medium);
+  box-shadow: none;
   color: var(--md-sys-color-on-surface);
   font-family: var(--md-sys-typescale-font-mono);
 }
 
-.CodeMirror-gutters {
+.CodeMirror-gutters,
+.cm-s-solarized .CodeMirror-gutters,
+.cm-s-solarized.cm-s-light .CodeMirror-gutters,
+.cm-s-solarized.cm-s-dark .CodeMirror-gutters {
   background-color: var(--md-sys-color-surface-container-low);
   border-right: 1px solid var(--md-sys-color-outline-variant);
 }
 
 .CodeMirror-linenumber,
-.CodeMirror-guttermarker-subtle {
+.CodeMirror-guttermarker-subtle,
+.cm-s-solarized .CodeMirror-linenumber,
+.cm-s-solarized.cm-s-light .CodeMirror-linenumber,
+.cm-s-solarized.cm-s-dark .CodeMirror-linenumber,
+.cm-s-solarized .CodeMirror-guttermarker-subtle,
+.cm-s-solarized .CodeMirror-gutter .CodeMirror-gutter-text {
   color: var(--md-sys-color-on-surface-variant);
 }
 
-.CodeMirror-guttermarker {
+.CodeMirror-guttermarker,
+.cm-s-solarized.cm-s-light .CodeMirror-guttermarker,
+.cm-s-solarized.cm-s-dark .CodeMirror-guttermarker {
   color: var(--md-sys-color-on-surface);
 }
 
@@ -2434,22 +2456,33 @@ input[type="radio"]:focus-visible,
   background-color: var(--md-sys-color-surface-container-low);
 }
 
-.CodeMirror-cursor {
+.CodeMirror-cursor,
+.cm-s-solarized .CodeMirror-cursor {
   border-left: 1.5px solid var(--md-sys-color-primary);
 }
 
-.CodeMirror-activeline-background {
+.CodeMirror-activeline-background,
+.cm-s-solarized.cm-s-light .CodeMirror-activeline-background,
+.cm-s-solarized.cm-s-dark .CodeMirror-activeline-background {
   background-color: var(--md-state-on-surface-hover);
 }
 
 .CodeMirror-selected,
-.CodeMirror-focused .CodeMirror-selected {
+.CodeMirror-focused .CodeMirror-selected,
+.cm-s-solarized.cm-s-light div.CodeMirror-selected,
+.cm-s-solarized.cm-s-dark div.CodeMirror-selected {
   background-color: var(--md-sys-color-primary-container);
 }
 
 .CodeMirror-line::selection,
 .CodeMirror-line > span::selection,
-.CodeMirror-line > span > span::selection {
+.CodeMirror-line > span > span::selection,
+.cm-s-solarized.cm-s-light .CodeMirror-line::selection,
+.cm-s-solarized.cm-s-light .CodeMirror-line > span::selection,
+.cm-s-solarized.cm-s-light .CodeMirror-line > span > span::selection,
+.cm-s-solarized.cm-s-dark .CodeMirror-line::selection,
+.cm-s-solarized.cm-s-dark .CodeMirror-line > span::selection,
+.cm-s-solarized.cm-s-dark .CodeMirror-line > span > span::selection {
   background-color: var(--md-sys-color-primary-container);
   color: var(--md-sys-color-on-primary-container);
 }
@@ -2481,12 +2514,18 @@ li.CodeMirror-hint-active {
 .cm-s-default .cm-keyword,
 .cm-s-default .cm-def,
 .cm-s-default .cm-builtin,
-.cm-s-default .cm-header {
+.cm-s-default .cm-header,
+.cm-s-solarized .cm-keyword,
+.cm-s-solarized .cm-def,
+.cm-s-solarized .cm-builtin,
+.cm-s-solarized .cm-header {
   color: var(--md-sys-color-primary);
 }
 
 .cm-s-default .cm-atom,
-.cm-s-default .cm-number {
+.cm-s-default .cm-number,
+.cm-s-solarized .cm-atom,
+.cm-s-solarized .cm-number {
   color: var(--md-sys-color-tertiary);
 }
 
@@ -2494,18 +2533,30 @@ li.CodeMirror-hint-active {
 .cm-s-default .cm-string-2,
 .cm-s-default .cm-tag,
 .cm-s-default .cm-quote,
+.cm-s-solarized .cm-string,
+.cm-s-solarized .cm-string-2,
+.cm-s-solarized .cm-tag,
+.cm-s-solarized .cm-quote,
+.cm-s-solarized .CodeMirror-matchingbracket,
 div.CodeMirror span.CodeMirror-matchingbracket {
   color: var(--shiki-status-completed);
 }
 
 .cm-s-default .cm-variable-2,
 .cm-s-default .cm-attribute,
-.cm-s-default .cm-link {
+.cm-s-default .cm-link,
+.cm-s-solarized .cm-variable-2,
+.cm-s-solarized .cm-property,
+.cm-s-solarized .cm-attribute,
+.cm-s-solarized .cm-link {
   color: var(--shiki-status-watching);
 }
 
 .cm-s-default .cm-variable-3,
-.cm-s-default .cm-type {
+.cm-s-default .cm-type,
+.cm-s-solarized .cm-variable-3,
+.cm-s-solarized .cm-type,
+.cm-s-solarized .cm-operator {
   color: var(--shiki-status-rewatching);
 }
 
@@ -2513,11 +2564,19 @@ div.CodeMirror span.CodeMirror-matchingbracket {
 .cm-s-default .cm-meta,
 .cm-s-default .cm-qualifier,
 .cm-s-default .cm-bracket,
-.cm-s-default .cm-hr {
+.cm-s-default .cm-hr,
+.cm-s-solarized .cm-variable,
+.cm-s-solarized .cm-comment,
+.cm-s-solarized .cm-meta,
+.cm-s-solarized .cm-qualifier,
+.cm-s-solarized .cm-bracket,
+.cm-s-solarized .cm-hr {
   color: var(--md-sys-color-on-surface-variant);
 }
 
 .cm-s-default .cm-error,
+.cm-s-solarized .cm-error,
+.cm-s-solarized .CodeMirror-nonmatchingbracket,
 .cm-invalidchar,
 div.CodeMirror span.CodeMirror-nonmatchingbracket {
   color: var(--md-sys-color-error);

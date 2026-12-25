@@ -452,6 +452,17 @@
     min-height: 44px;
   }
 
+  /* Мобильные кнопки тулбара ProseMirror: увеличиваем зону нажатия до 44px без переопределения display */
+  .b-shiki_editor-v2 .menubar .menu_group .mobile_placeholder,
+  .b-shiki_editor-v2 .menubar .icon {
+    min-width: 44px;
+    width: auto;
+    min-height: 44px;
+    height: 44px;
+    line-height: 44px;
+    box-sizing: border-box;
+  }
+
   /* Вкладки отзывов на всех смартфонах (<= 767px): зона нажатия не ниже 44×44px */
   .b-reviews_navigation .navigation-node,
   .b-reviews_navigation .navigation-node.is-active,

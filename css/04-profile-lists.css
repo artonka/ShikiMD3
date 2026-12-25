@@ -1188,8 +1188,9 @@
   border-radius: var(--md-sys-shape-corner-small);
 }
 
+/* Снимаем только нативную белесую подложку ::before, сохраняя саму иконку карандаша (\e842) */
 .p-user_rates-index .list-posters .user_rate .edit-user_rate::before {
-  display: none;
+  background: none;
 }
 
 .p-user_rates-index .list-posters .user_rate .edit-user_rate:hover,
@@ -1253,6 +1254,35 @@
   background-color: var(--md-sys-color-error-container);
   border-radius: var(--md-sys-shape-corner-extra-small);
   color: var(--md-sys-color-on-error-container);
+}
+
+/* Легенда в описании сравнения (.p-userlist_comparer .notice): перебиваем инлайн-фоны #f2fff2/#fff2f2 и color: red */
+.p-userlist_comparer .notice span[style*="#f2fff2"],
+.p-userlist_comparer .notice span[style*="#e6ffe6"],
+.p-userlist_comparer-show .notice span[style*="#f2fff2"],
+.p-userlist_comparer-show .notice span[style*="#e6ffe6"] {
+  padding: 1px 6px !important;
+  background-color: var(--shiki-status-completed-container) !important;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  color: var(--shiki-status-on-completed-container) !important;
+}
+
+.p-userlist_comparer .notice span[style*="#fff2f2"],
+.p-userlist_comparer .notice span[style*="#ffe6e6"],
+.p-userlist_comparer-show .notice span[style*="#fff2f2"],
+.p-userlist_comparer-show .notice span[style*="#ffe6e6"] {
+  padding: 1px 6px !important;
+  background-color: var(--md-sys-color-error-container) !important;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  color: var(--md-sys-color-on-error-container) !important;
+}
+
+.p-userlist_comparer .notice span[style*="color: red"],
+.p-userlist_comparer .notice span[style*="color:red"],
+.p-userlist_comparer-show .notice span[style*="color: red"],
+.p-userlist_comparer-show .notice span[style*="color:red"] {
+  color: var(--md-sys-color-error) !important;
+  font-weight: 600;
 }
 
 /* Настройки профиля (.p-profiles-edit) */

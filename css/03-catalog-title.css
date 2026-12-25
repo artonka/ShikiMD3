@@ -189,18 +189,25 @@
 /* --------------------------------------------------------------------------
    2. СТАТУС-БЕЙДЖИ (.b-anime_status_tag) И ЧИПЫ-ТЕГИ (.b-tag, .tag-link)
    -------------------------------------------------------------------------- */
-.b-anime_status_tag {
+/* Высокая специфичность [class] перебивает нативные .b-anime_status_tag.<variant>
+   (display: inline-block; padding: 0 5px; line-height: 1.4; border: 1px solid) */
+.b-anime_status_tag,
+.b-anime_status_tag[class] {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   vertical-align: middle;
+  box-sizing: border-box;
+  min-height: 20px;
   padding: 2px 8px;
   border: 0;
   border-radius: var(--md-sys-shape-corner-small);
   font-family: var(--md-sys-typescale-font);
   font-size: var(--md-sys-typescale-label-medium-size);
   font-weight: var(--md-sys-typescale-label-medium-weight);
-  line-height: 1.35;
+  line-height: 1.25;
   letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+  text-align: center;
   background-color: var(--md-sys-color-surface-container-highest);
   color: var(--md-sys-color-on-surface);
   transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
@@ -365,10 +372,13 @@
   text-decoration: none;
 }
 
-/* Жанровые и тематические чипы (.b-tag) — MD3 Assist Chips */
-.b-tag {
+/* Жанровые и тематические чипы (.b-tag) — MD3 Assist Chips
+   Селектор .b-tag[href] перебивает нативный синий border-bottom-color из application.css */
+.b-tag,
+.b-tag[href] {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 24px;
   padding: 2px var(--md-space-3);
   margin: 2px 4px 2px 0;
@@ -379,7 +389,7 @@
   color: var(--md-sys-color-on-surface);
   font-size: var(--md-sys-typescale-label-medium-size);
   font-weight: var(--md-sys-typescale-label-medium-weight);
-  line-height: 18px;
+  line-height: 1.25;
   text-decoration: none;
   transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
               border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
@@ -434,6 +444,30 @@
     flex: 1 1 0;
     width: auto;
   }
+
+  /* Выравниваем сетку тегов по левому краю заголовков и ставим кнопку «Форум» в ритм второго ряда чипов */
+  .p-dashboards-show .v2 .fc-user-sections .f-sections .fc-tags .f-tags .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+  }
+
+  .p-dashboards-show .v2 .fc-user-sections .f-sections .fc-tags .f-tags .tags .tag-link {
+    margin: 0;
+  }
+
+  .p-dashboards-show .v2 .fc-user-sections .f-tags.ranobe-tags .forum-container {
+    margin-top: 6px;
+  }
+
+  .p-dashboards-show .v2 .fc-user-sections .f-tags.ranobe-tags .forum-container .b-link_button {
+    min-height: 28px;
+    height: 28px;
+    padding: 4px 16px;
+    font-size: var(--md-sys-typescale-label-medium-size);
+    line-height: 1.25;
+  }
 }
 
 /* Теги-чипы на главной (.fc-user-sections .tag-link: Аниме / Манга / Ранобэ)
@@ -445,8 +479,11 @@
 .p-dashboards-show .v2 .fc-user-sections .tag-link.ranobe-tag {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 28px;
   padding: 4px 12px;
-  margin: 6px 6px 0 0;
+  margin: 8px 0 0 10px;
   background-color: var(--md-sys-color-surface-container-high);
   border: 1px solid var(--md-sys-color-outline-variant);
   border-radius: var(--md-sys-shape-corner-small);
@@ -454,7 +491,7 @@
   font-family: var(--md-sys-typescale-font);
   font-size: var(--md-sys-typescale-label-medium-size);
   font-weight: var(--md-sys-typescale-label-medium-weight);
-  line-height: 18px;
+  line-height: 1.25;
   text-decoration: none;
   transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
               border-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
@@ -1668,6 +1705,28 @@ img.studio-logo {
 
 .b-db_entry-variant-list_item > .info .line .key {
   color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Единый flex-ритм и высота 24px для чипов (.b-tag и .b-anime_status_tag) в связанных тайтлах */
+.b-db_entry-variant-list_item > .info .line .value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.b-db_entry-variant-list_item > .info .line .value > a,
+.b-db_entry-variant-list_item > .info .line .value > div,
+.b-db_entry-variant-list_item > .info .line .value > span,
+.b-db_entry-variant-list_item > .info .line .b-anime_status_tag,
+.b-db_entry-variant-list_item > .info .line .b-anime_status_tag + .b-anime_status_tag {
+  margin: 0;
+}
+
+.b-db_entry-variant-list_item > .info .line .b-anime_status_tag {
+  min-height: 24px;
+  padding: 2px 10px;
 }
 
 .b-db_entry-note {

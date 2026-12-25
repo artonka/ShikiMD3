@@ -900,6 +900,54 @@
   font-size: var(--md-sys-typescale-body-small-size);
 }
 
+/* Инлайн-инпут оценки/эпизодов и кнопка «+» по вертикальному центру ячейки */
+.p-user_rates-index .list-lines tr td .new-value {
+  top: 50%;
+  transform: translateY(-50%);
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.p-user_rates-index .list-lines tr td .new-value input {
+  display: inline-block;
+  vertical-align: middle;
+  width: 42px;
+  height: 24px;
+  padding: 0 4px;
+  border-color: var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: 22px;
+  text-align: center;
+}
+
+.p-user_rates-index .list-lines tr td .new-value .item-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  width: 24px;
+  height: 24px;
+  margin-left: 2px !important;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface-variant);
+  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
+              color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+}
+
+.p-user_rates-index .list-lines tr td .new-value .item-add:hover {
+  background-color: var(--md-state-primary-hover);
+  color: var(--md-sys-color-primary);
+}
+
+.p-user_rates-index .list-lines tr td .new-value .item-add::before {
+  position: static;
+  margin: 0;
+  width: auto;
+  height: auto;
+  line-height: 1;
+}
+
 .p-user_rates-index .list-lines tr td .anime-status,
 .p-user_rates-index .list-lines tr td .anime-remove {
   color: var(--md-sys-color-on-surface-variant);

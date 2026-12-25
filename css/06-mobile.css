@@ -411,9 +411,23 @@
 
   .b-options-floated a,
   .b-options-floated .link,
-  .b-options-floated .action {
+  .b-options-floated .action,
+  .p-user_rates-index .l-content .b-options-floated span.action {
     min-height: 44px;
     padding: var(--md-space-2) var(--md-space-3);
+    box-sizing: border-box;
+  }
+
+  .b-options-floated:not(.mobile-phone):not(.mobile-tablet):not(.mobile-desktop) {
+    min-height: 44px;
+  }
+
+  .b-options-floated:not(.mobile-phone):not(.mobile-tablet):not(.mobile-desktop) + .headline,
+  .b-options-floated:not(.mobile-phone):not(.mobile-tablet):not(.mobile-desktop) + .midheadline,
+  .b-options-floated:not(.mobile-phone):not(.mobile-tablet):not(.mobile-desktop) + .subheadline {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
     box-sizing: border-box;
   }
 
@@ -763,6 +777,10 @@
   header.head h1 {
     font-size: 1.25rem;
     line-height: 1.625rem;
+  }
+
+  .p-dashboards-show .v2 .fc-user-sections .midheadline > a {
+    padding-right: 0;
   }
 
   /* Профиль на узких экранах: точное центрирование аватара 80×80 над заголовком */

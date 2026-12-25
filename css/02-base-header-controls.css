@@ -383,6 +383,9 @@ header.head h2 a.back:hover {
 .midheadline.red > a,
 .midheadline.blue > a,
 .midheadline.green > a {
+  display: flex;
+  align-items: center;
+  padding-right: 0;
   color: var(--md-sys-color-on-surface);
   text-decoration: none;
   border-radius: var(--md-sys-shape-corner-extra-small);
@@ -411,6 +414,15 @@ header.head h2 a.back:hover {
 .headline > a::before,
 .midheadline > a::before,
 .subheadline > a::before {
+  order: 1;
+  position: static;
+  right: auto;
+  margin-left: auto;
+  padding-left: var(--md-space-2);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
   color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -426,6 +438,7 @@ header.head h2 a.back:hover {
 
 /* Плавающие ссылки-опции справа от заголовков (.b-options-floated, .misc-links) */
 .b-options-floated,
+.b-options-floated.for-headline,
 .headline .misc-links,
 .midheadline .misc-links,
 .subheadline .misc-links {
@@ -442,6 +455,17 @@ header.head h2 a.back:hover {
   color: var(--md-sys-color-on-surface-variant);
 }
 
+/* Вертикальное центрирование абсолютно позиционированных .b-options-floated относительно 36px плашки заголовка */
+.b-options-floated:not(.mobile-desktop) {
+  min-height: 36px;
+  right: 6px;
+}
+
+.l-menu .block .b-options-floated {
+  min-height: 28px;
+  right: 0;
+}
+
 .headline:has(> .misc-links) > .misc-links,
 .midheadline:has(> .misc-links) > .misc-links,
 .subheadline:has(> .misc-links) > .misc-links {
@@ -451,16 +475,20 @@ header.head h2 a.back:hover {
 .b-options-floated a,
 .b-options-floated .link,
 .b-options-floated .action,
+.p-user_rates-index .l-content .b-options-floated span.action,
 .headline .misc-links > a,
 .midheadline .misc-links > a,
 .subheadline .misc-links > a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 24px;
   padding: 2px var(--md-space-3);
   box-sizing: border-box;
+  border-bottom: 0;
   border-radius: var(--md-sys-shape-corner-full);
   color: var(--md-sys-color-primary);
+  line-height: 1.3;
   text-decoration: none;
   transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
               color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
@@ -484,10 +512,12 @@ header.head h2 a.back:hover {
 .b-options-floated a:hover,
 .b-options-floated .link:hover,
 .b-options-floated .action:hover,
+.b-options-floated .action:active,
 .headline .misc-links > a:hover,
 .midheadline .misc-links > a:hover,
 .subheadline .misc-links > a:hover {
   background-color: var(--md-state-primary-hover);
+  border-bottom: 0;
   color: var(--md-sys-color-primary);
   text-decoration: none;
 }
@@ -1131,6 +1161,14 @@ a.b-button + .b-js-link,
   display: flex;
   width: 100%;
   box-sizing: border-box;
+}
+
+/* Убираем нативный padding-left у стрелки .arrow-right (зазор уже задаёт flex gap) */
+.b-link_button.arrow-right::after {
+  padding-left: 0;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
 }
 
 /* Компактная .mini-кнопка (в т.ч. .subheadline-buttons «Написать новость» внутри 36px .headline) */
@@ -1865,24 +1903,77 @@ body .social .b-oauth_token:active {
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 0 10px;
+  gap: 4px;
+  padding: 0 10px 0 8px;
 }
 
 .b-add_to_list .trigger .text {
+  min-width: 0;
+  line-height: 1.3;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.b-add_to_list .trigger .plus,
+.b-add_to_list .trigger .edit {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.b-add_to_list .trigger .plus::before,
+.b-add_to_list .trigger .edit::before,
+.b-add_to_list .trigger-arrow::before {
+  float: none;
+  margin: 0;
+  line-height: 1;
+}
+
 .b-add_to_list .trigger-arrow {
   order: 2;
-  flex: 0 0 34px;
+  flex: 0 0 32px;
   margin: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   border-left: 1px solid var(--md-divider-subtle);
+}
+
+/* Перебиваем нативные max-width: 180px и padding: 0 4px в связанных тайтлах и отзывах,
+   чтобы статусы («Прочитано – 9», «Просмотрено – 10», «Запланировано», «Пересматриваю») не обрезались */
+.b-db_entry-variant-list_item > .info .b-user_rate .b-add_to_list {
+  display: inline-block;
+  min-width: min(216px, 100%);
+  max-width: 100%;
+}
+
+.b-db_entry-variant-list_item > .info .b-user_rate .b-add_to_list .trigger,
+.b-db_entry-variant-list_item > .info .b-user_rate .b-add_to_list .option {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: 1.3;
+}
+
+.b-db_entry-variant-list_item > .info .b-user_rate .b-add_to_list .expanded-options .option {
+  padding: 8px var(--md-space-3);
+  font-size: var(--md-sys-typescale-body-medium-size);
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-info .user-rate .b-add_to_list .trigger,
+.b-review-topic.is-review_review_author_details > .inner .review-info .user-rate .b-add_to_list .option {
+  max-width: 227px;
+  padding: 0;
+  border: 0;
+  line-height: 1.3;
+}
+
+.b-review-topic.is-review_review_author_details > .inner .review-info .user-rate .b-add_to_list .expanded-options .option {
+  padding: 8px var(--md-space-3);
 }
 
 .b-add_to_list .trigger .add-trigger,

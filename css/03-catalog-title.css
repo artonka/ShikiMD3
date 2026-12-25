@@ -412,6 +412,30 @@
   color: var(--md-sys-color-on-primary-container);
 }
 
+/* Скрываем виджет «Мой список» (.my-list) на главной и растягиваем секции Аниме / Манга / Ранобэ на всю ширину
+   (блок авторизации .devise для гостей в .f-user при этом сохраняется). */
+.p-dashboards-show .v2 .fc-user-sections .f-user:has(> .my-list),
+.p-dashboards-show .v2 .my-list {
+  display: none;
+}
+
+.p-dashboards-show .v2 .fc-user-sections:has(> .f-user > .my-list) > .f-sections {
+  width: 100%;
+  flex: 1 1 100%;
+}
+
+.p-dashboards-show .v2 .fc-user-sections:has(> .f-user > .my-list) .f-sections .fc-headlines .f-headline {
+  flex: 1 1 0;
+  width: auto;
+}
+
+@media screen and (min-width: 1024px) {
+  .p-dashboards-show .v2 .fc-user-sections:has(> .f-user > .my-list) .f-sections .fc-tags .f-tags {
+    flex: 1 1 0;
+    width: auto;
+  }
+}
+
 /* Теги-чипы на главной (.fc-user-sections .tag-link: Аниме / Манга / Ранобэ)
    Высокая специфичность перебивает нативные пастельные фоны с контрастом 1.84:1. */
 .f-tags .tags .tag-link,

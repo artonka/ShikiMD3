@@ -1616,43 +1616,9 @@ a.b-button + .b-js-link:active,
   opacity: 1;
 }
 
-/* Боковая кнопка обратной связи («Сообщить об ошибке») */
-body[data-locale] .b-feedback > .marker-positioner > .marker-text,
-.b-feedback .marker-positioner .marker-text {
-  background-color: var(--md-sys-color-surface-container-high);
-  background-image: none;
-  border: 1px solid var(--md-sys-color-outline-variant);
-  border-top: 0;
-  border-radius: 0 0 var(--md-sys-shape-corner-small) var(--md-sys-shape-corner-small);
-  box-shadow: none;
-  color: var(--md-sys-color-on-surface-variant);
-  transition: background-color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard),
-              color var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
-}
-
-.b-feedback .marker-positioner .marker-text::after {
-  color: inherit;
-}
-
-body[data-locale] .b-feedback > .marker-positioner:hover > .marker-text,
-.b-feedback .marker-positioner:hover .marker-text,
-.b-feedback > .marker-positioner > .marker-text:hover {
-  background-color: var(--md-sys-color-surface-container-highest);
-  background-image: none;
-  color: var(--md-sys-color-on-surface);
-}
-
-body[data-locale] .b-feedback > .marker-positioner > .marker-text:active,
-.b-feedback > .marker-positioner > .marker-text:active {
-  background-color: var(--md-sys-color-secondary-container);
-  background-image: none;
-  color: var(--md-sys-color-on-secondary-container);
-}
-
-body[data-locale] .b-feedback > .marker-positioner > .marker-text:focus-visible,
-.b-feedback > .marker-positioner > .marker-text:focus-visible {
-  outline: 2px solid var(--md-sys-color-primary);
-  outline-offset: -2px;
+/* Боковая кнопка обратной связи («Сообщить об ошибке»): скрыта по умолчанию */
+.b-feedback {
+  display: none !important;
 }
 
 /* Полоса «Темы дня» под шапкой (.b-hot_topics-v2): одна строка с тонким скроллбаром и fade-подсказкой справа (P1-6) */

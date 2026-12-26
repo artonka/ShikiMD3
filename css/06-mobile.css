@@ -662,6 +662,10 @@
     font-size: var(--md-sys-typescale-body-small-size);
   }
 
+  .p-user_rates-index .list-lines tr td .new-value {
+    top: 6px;
+  }
+
   .p-user_rates-index .list-lines tr.edit-form form {
     padding: var(--md-space-3);
   }
@@ -842,6 +846,10 @@
   .p-user_rates-index .list-lines tr th,
   .p-user_rates-index .list-lines tr td {
     padding: 6px 4px;
+  }
+
+  .p-user_rates-index .list-lines tr td .new-value {
+    top: 4px;
   }
 
   /* Полноширинные спойлеры на узких экранах */

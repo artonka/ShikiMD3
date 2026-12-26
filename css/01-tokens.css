@@ -212,6 +212,7 @@
   --shiki-invert-dark-icon: invert(1);
   --shiki-studio-logo-bg: #E6E0E9;
   --shiki-studio-logo-pad: 6px 10px;
+  --shiki-studio-logo-filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.85)) drop-shadow(0 0 4px rgba(255, 255, 255, 0.25));
 }
 
 /* --------------------------------------------------------------------------

@@ -931,10 +931,10 @@
   font-size: var(--md-sys-typescale-body-small-size);
 }
 
-/* Инлайн-инпут оценки/эпизодов и кнопка «+» по вертикальному центру ячейки */
+/* Инлайн-инпут оценки/эпизодов и кнопка «+» на уровне первой строки ячейки (td имеет vertical-align: top) */
 .p-user_rates-index .list-lines tr td .new-value {
-  top: 50%;
-  transform: translateY(-50%);
+  top: 8px;
+  transform: none;
   line-height: 24px;
   white-space: nowrap;
 }

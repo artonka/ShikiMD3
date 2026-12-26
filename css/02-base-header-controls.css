@@ -734,8 +734,14 @@ header.head h2 a.back:hover {
 .l-top_menu-v2 .menu-dropdown.profile > span {
   display: inline-flex;
   align-items: center;
-  gap: var(--md-space-2);
   padding: 0 var(--md-space-3);
+}
+
+.l-top_menu-v2 .menu-dropdown.profile > span > a.submenu-triangle {
+  display: flex;
+  align-items: center;
+  gap: var(--md-space-2);
+  flex: 1 1 auto;
 }
 
 .l-top_menu-v2 .menu-dropdown.profile > span img,
@@ -758,11 +764,18 @@ header.head h2 a.back:hover {
   line-height: 1.2;
 }
 
-/* Убираем избыточный нативный разрыв (margin-right: 25px + width: 190px) между названием раздела и ▾ (P1-7) */
-.l-top_menu-v2 .menu-dropdown.main > span.submenu-triangle {
-  width: auto;
-  min-width: 0;
-  padding-right: var(--md-space-3);
+/* Ширина главного выпадающего меню на десктопе/планшете: расширяем вправо за счёт поиска, чтобы длинные пункты не обрезались */
+@media screen and (min-width: 768px) {
+  .l-top_menu-v2 .menu-dropdown.main > span:not(.mobile),
+  .l-top_menu-v2 .menu-dropdown.main > span.submenu-triangle {
+    min-width: 210px;
+    padding-right: var(--md-space-3);
+  }
+
+  .l-top_menu-v2 .menu-dropdown.main .submenu-triangle::after,
+  .l-top_menu-v2 .menu-dropdown.profile .submenu-triangle::after {
+    margin-left: auto;
+  }
 }
 
 .l-top_menu-v2 .menu-dropdown.main > span > span {

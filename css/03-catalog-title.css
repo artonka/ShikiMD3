@@ -1448,13 +1448,13 @@ select.c-filter-select {
   color: var(--md-sys-color-tertiary);
 }
 
-/* Логотип студии (прозрачные тёмные PNG вроде Madhouse получают мягкую светлую подложку в тёмной теме) */
+/* Логотип студии: прозрачный фон + мягкий светлый контур в тёмной теме для читаемости чёрных PNG */
 .b-db_entry img.studio-logo,
 img.studio-logo {
-  padding: var(--shiki-studio-logo-pad);
-  background-color: var(--shiki-studio-logo-bg);
-  border-radius: var(--md-sys-shape-corner-small);
-  box-sizing: border-box;
+  padding: 0;
+  background-color: transparent;
+  border-radius: 0;
+  filter: var(--shiki-studio-logo-filter);
 }
 
 /* Блок описания (.c-description) */
